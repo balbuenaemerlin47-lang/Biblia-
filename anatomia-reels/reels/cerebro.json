@@ -1,0 +1,59 @@
+{
+  "titulo": "El cerebro: las células que nunca dejan de hablar",
+  "duracion": 35,
+  "fps": 30,
+  "estilo": "azul",
+  "tipoImagen": "grabado",
+  "voz": "",
+  "capas": [
+    {"id": "organo", "img": "cerebro/organo.png", "x": 540, "y": 900, "w": 820, "aparece": [-1, 5.3], "respira": true},
+    {"id": "red", "img": "cerebro/celula.png", "x": 0, "y": 0, "w": 70, "aparece": [24.8, 33.4], "fundido": 0.8,
+      "copias": [[505, 760, 62, -14], [775, 770, 66, 12], [560, 920, 58, 168], [720, 935, 64, -172], [470, 870, 50, 40], [805, 880, 52, -35], [585, 680, 48, 20], [700, 990, 50, 5]]},
+    {"id": "celula", "img": "cerebro/celula.png", "x": 640, "y": 820, "w": 70, "aparece": [4.7, 33.4]},
+    {"id": "organo_fin", "img": "cerebro/organo.png", "x": 540, "y": 900, "w": 820, "aparece": [32.4, 40], "respira": true}
+  ],
+  "camara": [
+    {"t": 0, "x": 540, "y": 900, "zoom": 1},
+    {"t": 3.9, "x": 560, "y": 880, "zoom": 1.12},
+    {"t": 5.4, "x": 640, "y": 800, "zoom": 8.5, "curva": "entra"},
+    {"t": 8.5, "x": 640, "y": 788, "zoom": 9.6},
+    {"t": 13, "x": 640, "y": 795, "zoom": 10},
+    {"t": 17, "x": 640, "y": 858, "zoom": 10},
+    {"t": 25.2, "x": 642, "y": 852, "zoom": 10.4},
+    {"t": 28.8, "x": 640, "y": 830, "zoom": 3.1},
+    {"t": 32.4, "x": 640, "y": 835, "zoom": 2.8},
+    {"t": 33.6, "x": 540, "y": 900, "zoom": 1.0, "curva": "sale"},
+    {"t": 35, "x": 540, "y": 900, "zoom": 1.0}
+  ],
+  "saltos": [5.0, 32.5],
+  "constelaciones": [
+    {"t0": 1.5, "t1": 4.6, "puntos": [[330, 800], [450, 700], [600, 720], [730, 810], [640, 905], [480, 930], [380, 1010]]}
+  ],
+  "etiquetas": [
+    {"t0": 6.0, "t1": 8.6, "texto": "NEURONA", "ancla": [640, 785], "dx": -170, "dy": -230},
+    {"t0": 9.0, "t1": 12.6, "texto": "DENDRITAS", "ancla": [621, 766], "dx": -120, "dy": -170},
+    {"t0": 14.4, "t1": 17.4, "texto": "AXÓN", "ancla": [640, 840], "dx": 200, "dy": -120},
+    {"t0": 17.6, "t1": 19.6, "texto": "TERMINAL", "ancla": [640, 870], "dx": 210, "dy": -90}
+  ],
+  "pulsos": [
+    {"t0": 8.7, "t1": 10.2, "ruta": [[619, 765], [628, 774], [640, 785]]},
+    {"t0": 9.3, "t1": 10.8, "ruta": [[662, 766], [652, 776], [640, 785]]},
+    {"t0": 9.9, "t1": 11.3, "ruta": [[640, 760], [640, 785]]},
+    {"t0": 13.2, "t1": 16.9, "ruta": [[640, 790], [641, 810], [639, 830], [641, 850], [640, 871]], "linea": true}
+  ],
+  "anillos": [{"t0": 10.6, "t1": 13.0, "ancla": [640, 785], "r": 115}],
+  "lupas": [{"t0": 19.4, "t1": 25.2, "img": "cerebro/lupa.png", "ancla": [640, 872], "pos": [540, 1330], "r": 270, "texto": "SINAPSIS"}],
+  "contadores": [{"t0": 29.0, "t1": 32.6, "valor": 86000000000, "prefijo": "≈ ", "rotulo": "neuronas en tu cerebro", "y": 1440}],
+  "sonidos": [
+    {"t": 0, "tipo": "drone", "vol": 0.5},
+    {"t": 1.6, "tipo": "ping"}, {"t": 2.0, "tipo": "ping"}, {"t": 2.4, "tipo": "ping"}, {"t": 2.8, "tipo": "ping"},
+    {"t": 3.9, "tipo": "riser"}, {"t": 4.6, "tipo": "whoosh"}, {"t": 5.0, "tipo": "boom", "vol": 0.7},
+    {"t": 6.0, "tipo": "clac"}, {"t": 9.0, "tipo": "clac"},
+    {"t": 8.7, "tipo": "ping"}, {"t": 9.3, "tipo": "ping"}, {"t": 9.9, "tipo": "ping"}, {"t": 11.0, "tipo": "zap"},
+    {"t": 13.2, "tipo": "zumbido"}, {"t": 14.4, "tipo": "clac"}, {"t": 17.6, "tipo": "clac"},
+    {"t": 19.6, "tipo": "boom", "vol": 0.5}, {"t": 25.3, "tipo": "whoosh"},
+    {"t": 29.0, "tipo": "clics"}, {"t": 31.6, "tipo": "boom", "vol": 0.45},
+    {"t": 32.1, "tipo": "riser"}, {"t": 32.5, "tipo": "whoosh"}
+  ],
+  "subtitulos": []
+}

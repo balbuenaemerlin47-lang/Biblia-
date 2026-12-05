@@ -1,0 +1,23 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Reel} from './Reel';
+import type {Reel as ReelT} from './tipos';
+import cerebro from '../reels/cerebro.json';
+
+// Una sola composición. El reel a renderizar se pasa con --props=reels/<tema>.json
+export const Root: React.FC = () => (
+  <Composition
+    id="Reel"
+    component={Reel as unknown as React.FC<Record<string, unknown>>}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={30 * 35}
+    defaultProps={cerebro as unknown as Record<string, unknown>}
+    calculateMetadata={({props}) => {
+      const r = props as unknown as ReelT;
+      const fps = r.fps ?? 30;
+      return {fps, durationInFrames: Math.round(r.duracion * fps)};
+    }}
+  />
+);
