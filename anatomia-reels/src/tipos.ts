@@ -56,6 +56,8 @@ export type Lupa = {
   pos?: Punto; // centro del círculo en pantalla (540, 1250 por defecto)
   r?: number; // radio en pantalla (300)
   texto?: string; // etiqueta grande bajo la lupa
+  lluvia?: [number, number]; // segundos en que caen partículas dentro de la lupa
+  bandaLluvia?: [number, number]; // franja vertical (0 = arriba del círculo, 1 = abajo)
 };
 
 export type Contador = {

@@ -74,6 +74,7 @@ npm run sfx          # genera los efectos de sonido (whoosh, boom, ping…) por 
    ```bash
    npm run render -- corazon --fotos     # out/corazon-XXXX.jpg
    npm run render -- corazon             # out/corazon.mp4 con voz + efectos mezclados
+   npm run render -- corazon --solo-audio  # rehace solo la mezcla de sonido
    npm run studio                        # vista previa interactiva (sin audio)
    ```
 

@@ -246,6 +246,8 @@ const Etiquetas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel})
       const entra = clamp((t - e.t0) / 0.45);
       const letras = Math.ceil(e.texto.length * clamp((t - e.t0) / 0.5));
       const tam = e.tam ?? 58;
+      // Medio ancho aproximado del texto (letra negra + espaciado) para que nunca se salga de pantalla.
+      const mitad = Math.min((e.texto.length * tam * 0.95) / 2, W / 2 - 60);
       return (
         <React.Fragment key={k}>
           <svg width={W} height={H} style={{position: 'absolute', inset: 0, opacity: op}}>
@@ -257,7 +259,7 @@ const Etiquetas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel})
             style={{
               ...LETRA,
               position: 'absolute',
-              left: Math.min(Math.max(tx, 70), W - 70),
+              left: Math.min(Math.max(tx, mitad + 60), W - mitad - 60),
               top: Math.min(Math.max(ty, 130), H - 200),
               fontSize: tam,
               letterSpacing: `${0.3 - 0.1 * entra}em`,
@@ -272,6 +274,25 @@ const Etiquetas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel})
     })}
   </>
 );
+
+// ---------- Lluvia de partículas dentro de la lupa (p. ej. neurotransmisores cruzando la sinapsis) ----------
+const Lluvia: React.FC<{t: number; t0: number; t1: number; R: number; banda: [number, number]}> = ({t, t0, t1, R, banda}) => {
+  const gotas = useMemo(() => {
+    const r = azar(99);
+    return Array.from({length: 46}, () => ({x: 0.22 + r() * 0.56, d: r(), v: 0.6 + r() * 0.8, s: 3 + r() * 4}));
+  }, []);
+  const op = tramo(t, t0, t1, 0.4);
+  if (op <= 0) return null;
+  const alto = (banda[1] - banda[0]) * 2 * R;
+  return (
+    <svg width={2 * R} height={2 * R} style={{position: 'absolute', inset: 0, opacity: op}}>
+      {gotas.map((g, i) => {
+        const f = ((t - t0) * g.v * 0.9 + g.d) % 1;
+        return <circle key={i} cx={g.x * 2 * R} cy={banda[0] * 2 * R + f * alto} r={g.s} fill="#dff0ff" opacity={Math.sin(Math.PI * f)} />;
+      })}
+    </svg>
+  );
+};
 
 // ---------- Lupa: círculo que cuelga de un hilo y muestra el detalle ----------
 const Lupas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel}) => (
@@ -321,6 +342,7 @@ const Lupas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel}) => 
                 filter: invertir ? 'invert(1) drop-shadow(0 0 12px rgba(120,170,255,0.6))' : undefined,
               }}
             />
+            {l.lluvia && <Lluvia t={t} t0={l.lluvia[0]} t1={l.lluvia[1]} R={R} banda={l.bandaLluvia ?? [0.5, 0.66]} />}
           </div>
           {l.texto && (
             <div
