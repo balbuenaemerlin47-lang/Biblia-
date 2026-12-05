@@ -352,9 +352,9 @@ const Lupas: React.FC<{t: number; cam: Cam; reel: ReelT}> = ({t, cam, reel}) => 
                 left: cx,
                 top: cy + R + 40,
                 fontSize: 74,
-                letterSpacing: `${0.25 - 0.08 * abre}em`,
+                letterSpacing: `${0.25 - 0.08 * clamp((t - (l.textoDesde ?? l.t0 + 0.7)) / 0.6)}em`,
                 transform: 'translateX(-50%)',
-                opacity: clamp((t - l.t0 - 0.7) / 0.3) * cierra,
+                opacity: clamp((t - (l.textoDesde ?? l.t0 + 0.7)) / 0.3) * cierra,
               }}
             >
               {l.texto}
