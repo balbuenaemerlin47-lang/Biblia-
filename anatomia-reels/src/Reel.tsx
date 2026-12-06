@@ -52,7 +52,12 @@ const ImagenCapa: React.FC<{c: Capa; t: number; reel: ReelT}> = ({c, t, reel}) =
   if (op <= 0) return null;
   const azul = (reel.estilo ?? 'azul') === 'azul';
   const invertir = c.invertir ?? (azul && (reel.tipoImagen ?? 'grabado') === 'grabado');
-  const esc = c.respira ? 1 + 0.03 * (0.5 - 0.5 * Math.cos(t * 1.3)) : 1;
+  let esc = c.respira ? 1 + (c.respiraAmp ?? 0.03) * (0.5 - 0.5 * Math.cos(t * 1.3)) : 1;
+  for (const tt of c.tirones ?? []) {
+    const u = t - tt;
+    if (u >= 0 && u < 0.8) esc *= 1 + 0.09 * Math.exp(-u * 7) * Math.cos(u * 24);
+  }
+  if (c.crece) esc *= 1 + (c.crece[2] - 1) * clamp((t - c.crece[0]) / (c.crece[1] - c.crece[0]));
   // Entrada: la capa nueva entra un poco pequeña y crece.
   const pop = c.aparece ? 0.9 + 0.1 * clamp((t - c.aparece[0]) / (f * 2)) : 1;
   // El halo azul se aplica una sola vez en pantalla (ver Reel): aquí solo se invierte la tinta.
@@ -82,21 +87,22 @@ const ImagenCapa: React.FC<{c: Capa; t: number; reel: ReelT}> = ({c, t, reel}) =
 };
 
 // ---------- Líneas de velocidad + destello en cada salto ----------
-const Saltos: React.FC<{t: number; saltos: number[]}> = ({t, saltos}) => {
+type SaltoN = {t: number; flash: number; lineas: boolean};
+const Saltos: React.FC<{t: number; saltos: SaltoN[]}> = ({t, saltos}) => {
   const lineas = useMemo(() => {
     const r = azar(42);
     return Array.from({length: 60}, () => ({a: r() * Math.PI * 2, d: 0.15 + r() * 0.6, l: 0.2 + r() * 0.5, w: 1 + r() * 2.5}));
   }, []);
   return (
     <>
-      {saltos.map((s, k) => {
-        const u = t - s;
+      {saltos.map((sal, k) => {
+        const u = t - sal.t;
         if (u < -0.45 || u > 0.6) return null;
-        const flash = u >= 0 ? Math.exp(-u * 9) : 0;
+        const flash = u >= 0 ? Math.exp(-u * 9) * sal.flash : 0;
         const vel = clamp(1 - Math.abs(u) / 0.5);
         return (
           <AbsoluteFill key={k} style={{pointerEvents: 'none'}}>
-            <svg width={W} height={H} style={{opacity: vel}}>
+            <svg width={W} height={H} style={{opacity: sal.lineas ? vel : 0}}>
               {lineas.map((l, i) => {
                 const R = Math.hypot(W, H) / 2;
                 const avance = ((u + 0.45) * 2.2 + l.d) % 1;
@@ -397,6 +403,44 @@ const Contadores: React.FC<{t: number; reel: ReelT}> = ({t, reel}) => (
   </>
 );
 
+// ---------- Rótulos: el texto grande de cada escena ----------
+const Rotulos: React.FC<{t: number; reel: ReelT}> = ({t, reel}) => (
+  <>
+    {(reel.rotulos ?? []).map((r, k) => {
+      if (t < r.t0 || t > r.t1) return null;
+      const u = t - r.t0;
+      const sale = clamp((r.t1 - t) / 0.18);
+      // Entrada con rebote: 0.7 -> 1.08 -> 1 (o más fuerte si es un golpe)
+      const ini = r.golpe ? 1.9 : 0.7;
+      const pop = u < 0.12 ? ini + (1.08 - ini) * (u / 0.12) : 1 + 0.08 * Math.exp(-(u - 0.12) * 12) * Math.cos((u - 0.12) * 30);
+      const tam = r.tam ?? 84;
+      const rebote = 14 * Math.abs(Math.sin(t * 5));
+      return (
+        <div key={k} style={{position: 'absolute', left: 60, right: 60, top: r.y ?? 1420, textAlign: 'center', opacity: sale * clamp(u / 0.06)}}>
+          <div
+            style={{
+              ...LETRA,
+              fontSize: tam,
+              lineHeight: 1.12,
+              whiteSpace: 'normal',
+              letterSpacing: '0.03em',
+              transform: `scale(${pop * (0.94 + 0.06 * sale)})`,
+              textShadow: '0 0 4px #000a3a, 0 0 14px rgba(0,10,60,0.9), 0 0 30px rgba(120,170,255,0.6), 0 6px 0 rgba(0,8,50,0.7)',
+            }}
+          >
+            {r.texto}
+          </div>
+          {r.flecha && (
+            <svg width={110} height={130} style={{marginTop: 18 + rebote, filter: 'drop-shadow(0 0 12px rgba(120,170,255,0.8))'}}>
+              <path d="M55 8 L55 100 M18 66 L55 108 L92 66" stroke="white" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+            </svg>
+          )}
+        </div>
+      );
+    })}
+  </>
+);
+
 // ---------- Subtítulos (opcionales) ----------
 const Subtitulos: React.FC<{t: number; reel: ReelT}> = ({t, reel}) => {
   const s = (reel.subtitulos ?? []).find((x) => t >= x.t0 && t <= x.t1);
@@ -416,11 +460,16 @@ export const Reel: React.FC<ReelT> = (reel) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const saltos = reel.saltos ?? [];
-  const cam = camaraEn(reel.camara, t, saltos);
-  const cam2 = camaraEn(reel.camara, t + 1 / fps, saltos);
+  const saltos: SaltoN[] = (reel.saltos ?? []).map((x) =>
+    typeof x === 'number' ? {t: x, flash: 1, lineas: true} : {t: x.t, flash: x.flash ?? 1, lineas: x.lineas ?? true},
+  );
+  const sacudidas = [...saltos.map((x) => x.t), ...(reel.golpes ?? [])];
+  const cam = camaraEn(reel.camara, t, sacudidas);
+  const cam2 = camaraEn(reel.camara, t + 1 / fps, sacudidas);
   // Desenfoque de movimiento proporcional a la velocidad del zoom.
-  const velZoom = Math.abs(Math.log(cam2.zoom / cam.zoom)) * fps;
+  // (en un corte seco no hay desenfoque: el salto es instantáneo)
+  const enCorte = reel.camara.some((k) => k.corte && k.t > t && k.t <= t + 1 / fps);
+  const velZoom = enCorte ? 0 : Math.abs(Math.log(cam2.zoom / cam.zoom)) * fps;
   const desenfoque = clamp((velZoom - 0.8) * 1.6, 0, 7);
 
   return (
@@ -460,6 +509,7 @@ export const Reel: React.FC<ReelT> = (reel) => {
       <Lupas t={t} cam={cam} reel={reel} />
       <Contadores t={t} reel={reel} />
       <Subtitulos t={t} reel={reel} />
+      <Rotulos t={t} reel={reel} />
       <Saltos t={t} saltos={saltos} />
       <Grano frame={frame} />
 

@@ -23,9 +23,11 @@ export const camaraEn = (claves: ClaveCamara[], t: number, saltos: number[] = []
   else if (t >= ks[ks.length - 1].t) base = ks[ks.length - 1];
   else {
     let i = 0;
-    while (ks[i + 1].t < t) i++;
+    while (ks[i + 1].t <= t) i++;
     const a = ks[i];
     const b = ks[i + 1];
+    // Corte: la cámara se queda en la toma anterior y salta de golpe al llegar a la clave.
+    if (b.corte) return conDeriva(a, t, saltos);
     const p = curvas[b.curva ?? 'suave']((t - a.t) / (b.t - a.t));
     // El zoom se interpola en escala logarítmica: los acercamientos grandes se sienten parejos.
     const zoom = a.zoom * Math.pow(b.zoom / a.zoom, p);
@@ -33,6 +35,10 @@ export const camaraEn = (claves: ClaveCamara[], t: number, saltos: number[] = []
     const q = a.zoom === b.zoom ? p : (1 / a.zoom - 1 / zoom) / (1 / a.zoom - 1 / b.zoom);
     base = {x: a.x + (b.x - a.x) * q, y: a.y + (b.y - a.y) * q, zoom};
   }
+  return conDeriva(base, t, saltos);
+};
+
+const conDeriva = (base: Cam, t: number, saltos: number[]): Cam => {
   // Deriva lenta (≈30 px de pantalla) y golpe de cámara en los saltos.
   let dx = (ruido(t, 1) * 18) / base.zoom;
   let dy = (ruido(t, 5) * 18) / base.zoom;

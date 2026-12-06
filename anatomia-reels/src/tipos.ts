@@ -16,6 +16,9 @@ export type Capa = {
   fundido?: number; // duración del fundido en segundos (0.4 por defecto)
   invertir?: boolean; // tinta negra -> tinta blanca (estilo azul). Por defecto: lo decide "tipoImagen"
   respira?: boolean; // escala lenta 1 -> 1.03
+  respiraAmp?: number; // amplitud de la respiración (0.03 por defecto)
+  tirones?: number[]; // segundos con un tirón brusco de escala (p. ej. el diafragma en el hipo)
+  crece?: [number, number, number]; // [desde, hasta, factor]: la imagen se infla poco a poco
   copias?: Array<[number, number, number, number?]>; // [x, y, w, rot] para hacer redes de células
 };
 
@@ -25,6 +28,7 @@ export type ClaveCamara = {
   y: number;
   zoom: number;
   curva?: 'suave' | 'lineal' | 'entra' | 'sale';
+  corte?: boolean; // corte seco: la cámara salta aquí sin viajar desde la clave anterior
 };
 
 export type Etiqueta = {
@@ -95,7 +99,19 @@ export type Reel = {
   lupas?: Lupa[];
   contadores?: Contador[];
   constelaciones?: Constelacion[];
-  saltos?: number[]; // segundos: destello + líneas de velocidad + golpe de cámara
+  saltos?: Array<number | {t: number; flash?: number; lineas?: boolean}>; // destello + líneas de velocidad + golpe
+  golpes?: number[]; // solo sacudida de cámara (sin destello)
+  rotulos?: Rotulo[]; // texto grande de cada escena
   sonidos?: Sonido[];
   subtitulos?: Subtitulo[];
+};
+
+export type Rotulo = {
+  t0: number;
+  t1: number;
+  texto: string;
+  y?: number; // en pantalla (1420 por defecto)
+  tam?: number; // tamaño de letra (84)
+  flecha?: boolean; // flecha animada hacia abajo (para pedir comentarios)
+  golpe?: boolean; // entra con un golpe grande (para palabras como ¡HIC!)
 };
