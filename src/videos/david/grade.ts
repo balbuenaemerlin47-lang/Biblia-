@@ -167,6 +167,10 @@ export const GRADE_GOLDEN2: GradeParams = {
   vig: [0.2, 0.4],
 };
 export const GRADES: Record<"day" | "golden", GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2 };
+// «David y Goliat»: deeper darks and a firmer S than GRADE_DAY2 (the first cut measured 0.157 contrast vs 0.183 reference);
+// the duel gets the hardest curve and a heavier vignette.
+export const GRADE_DAY3: GradeParams = { ky: [0, 0.075, 0.245, 0.59, 0.85, 0.96, 1], sat: [1.0, 1.07, 1.0], tintS: [0.012, 0.002], tintM: [0, 0], tintH: [0.006, 0], vig: [0.16, 0.42] };
+export const GRADE_DUEL: GradeParams = { ky: [0, 0.065, 0.225, 0.58, 0.865, 0.968, 1], sat: [1.0, 1.06, 0.98], tintS: [0.016, 0.003], tintM: [0, 0], tintH: [0.004, 0], vig: [0.22, 0.38] };
 /** One strength (0..1, the effect's `amount`) per preset, set against the NEW world (bridge_world, 2026-10-31): full-strength
  *  presets overshot (day median Y' .59-.67 vs target .571, golden .58 vs .52); day 0.65 / golden 0.45 land at
  *  .54-.62 / ~.52. Re-fit the presets (grade.md 5.C) after the merge and raise these again. */

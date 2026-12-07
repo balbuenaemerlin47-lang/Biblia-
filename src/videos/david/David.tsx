@@ -1,6 +1,6 @@
 // «David y Goliat» short; based on the "Alejandro Magno" short in the flat-characters-in-a-3D-toon-world style, with the template's post
-// chain: InkPass -> lens blur pre + main -> bloom -> NEUTRAL tone map -> grade, MSAA 4. Shot changes crossfade by
-// stacking a second canvas. Captions and voice are added afterwards with ffmpeg (one word at a time).
+// chain: InkPass -> lens blur pre + main -> bloom -> NEUTRAL tone map -> grade, MSAA 4. Shots chain by glides (6-frame dissolve
+// over a continuous camera), whip pans (horizontal blur) or 4-frame white flashes. Captions and voice are added afterwards with ffmpeg (one word at a time).
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, getInputProps } from "remotion";
@@ -10,8 +10,8 @@ import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, Ton
 import { World } from "./world";
 import { InkPass, noInkFallback } from "./ink";
 import { LensBlur } from "./lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
-import { layersAt, dofAt, MARKS, smooth, SHOTS } from "./story";
+import { GradeEffect, GRADES, GRADE_DAY3, GRADE_DUEL } from "./grade";
+import { layersAt, dofAt, MARKS, smooth, timeOf, transFx, shakeAt } from "./story";
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -30,7 +30,7 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
     bloom: makeBloom(),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
-    grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
+    grade: new GradeEffect(GRADE_DAY3, 1),
   }), [camera, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   // the R3F <EffectComposer> (3.2.x) rendered blank under Remotion here: drive postprocessing's composer by hand
@@ -53,8 +53,14 @@ const Inner: React.FC<{ id: number }> = ({ id }) => {
   if (d.focus) fpt.set(...d.focus); else fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
   fx.lens.cInf = d.cInf;
-  gradeFor(fx.grade, "day");
-  fx.grade.amount = SHOTS[id - 1].place === "noche" ? 0.6 : 1;
+  // grade follows the time of day of the shot (set once per shot: Inner is per shot)
+  const T = timeOf(id), tag = fx.grade as unknown as { _t?: string };
+  if (tag._t !== T) {
+    tag._t = T;
+    if (T === "golden") fx.grade.set(GRADES.golden); else if (T === "duel") fx.grade.set(GRADE_DUEL);
+    else if (T === "morning") fx.grade.set(GRADE_DAY3, GRADES.golden, 0.3); else fx.grade.set(GRADE_DAY3);
+  }
+  fx.grade.amount = T === "night" ? 0.6 : 1;
   return <primitive object={world.root} dispose={null} />;
 };
 
@@ -93,9 +99,18 @@ const Marks: React.FC<{ f: number }> = ({ f }) => {
 
 export const DavidShort: React.FC = () => {
   const f = useCurrentFrame();
+  const { flash, blur } = transFx(f), sh = shakeAt(f);
+  // whip pans: horizontal-only blur (SVG filter on the shot layers); impacts: the frame shakes, scaled up 3 % to hide the edges
+  const moved = sh.x || sh.y || sh.r;
   return (
     <AbsoluteFill style={{ background: "#b8d0ec" }}>
-      {layersAt(f).map((l) => <ShotView key={`shot${l.id}`} id={l.id} alpha={l.alpha} />)}
+      <svg width={0} height={0} style={{ position: "absolute" }}>
+        <filter id="whip" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter>
+      </svg>
+      <AbsoluteFill style={{ filter: blur > 0.5 ? "url(#whip)" : undefined, transform: moved ? `translate(${sh.x}px, ${sh.y}px) rotate(${sh.r}deg) scale(1.03)` : undefined }}>
+        {layersAt(f).map((l) => <ShotView key={`shot${l.id}`} id={l.id} alpha={l.alpha} />)}
+      </AbsoluteFill>
+      {flash > 0 && <AbsoluteFill style={{ background: "#fffaf0", opacity: flash }} />}
       <Marks f={f} />
       {!(getInputProps() as { mute?: boolean }).mute && <Audio src={staticFile("david/voz.wav")} />}
     </AbsoluteFill>

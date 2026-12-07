@@ -11,7 +11,7 @@ import { NOINK } from "./ink";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { cloudHD, rep, ctex, CLOUD_DAY } from "./paint";
-import { FPS, SHOTS, camAt, smooth, gait, worldF, EV, GOLIATH, GOL_SCALE, stoneU, clamp01, V3 } from "./story";
+import { FPS, SHOTS, camAt, smooth, gait, worldF, EV, GOLIATH, GOL_SCALE, stoneU, clamp01, V3, timeOf, Time, QUOTES, mouthOpen, SPEAR_UP } from "./story";
 
 // ---------------- light: warm late-morning day in the valley; blue night for the explanation ----------------
 const DAY: LightPreset = { ...LIGHTS.day, el: 40, sunCol: "#fff0d8" };
@@ -19,6 +19,26 @@ const DAYK: WorldLook = { ...LOOK.day, sat: 1.0 };
 const NIGHT: LightPreset = { ...LIGHTS.day, el: 35, lit: [0.42, 0.52, 0.95], shade: [0.08, 0.1, 0.22], lift: [0.03, 0.04, 0.1],
   charTint: [0.62, 0.72, 1.05], charShade: 0.8, fog: "#1d2a55", sunCol: "#a9c1ff", sunI: 1.6, sky: "#2a3d78", ground: "#1a2238", hemiI: 0.35 };
 const NIGHTK: WorldLook = { ...LOOK.day, sky: { c: ["#2c3f78", "#22336a", "#1a2858", "#131e45", "#0c1432"], e: [0, 4, 10, 20, 40] }, sat: 0.9 };
+/** blend two presets field by field (numbers, number arrays, #colours, nested objects) */
+const mixP = <T,>(a: T, b: T, t: number): T => {
+  const m = (x: unknown, y: unknown): unknown => {
+    if (typeof x === "number" && typeof y === "number") return x + (y - x) * t;
+    if (typeof x === "string" && typeof y === "string" && x.startsWith("#")) return "#" + new THREE.Color(x).lerp(new THREE.Color(y), t).getHexString();
+    if (Array.isArray(x) && Array.isArray(y)) return x.map((v, i) => m(v, y[i]));
+    if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, m(v, (y as Record<string, unknown>)[k])]));
+    return x;
+  };
+  return m(a, b) as T;
+};
+const GOLD: LightPreset = { ...LIGHTS.golden, el: 22, sunI: 4.6, shade: [0.32, 0.26, 0.36], lift: [0.06, 0.06, 0.1] };
+const GOLDK: WorldLook = { ...LOOK.golden };
+const TIME_L: Record<Time, [LightPreset, WorldLook]> = {
+  morning: [{ ...mixP(DAY, GOLD, 0.32), el: 24 }, mixP(DAYK, GOLDK, 0.3)],
+  day: [DAY, DAYK],
+  duel: [{ ...DAY, el: 58, lit: [1.72, 1.6, 1.38], shade: [0.22, 0.22, 0.3], lift: [0.03, 0.04, 0.09], sunI: 3.1 }, { ...DAYK, sat: 1.05 }],
+  night: [NIGHT, NIGHTK],
+  golden: [GOLD, GOLDK],
+};
 
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const hh = (i: number, s = 0) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -49,7 +69,12 @@ const FOOTBALLER: Outfit = { jacket: "#f4f1ea", pants: "#1f3b7a", boots: "#14141
 const ISR_FRONT = Array.from({ length: 22 }, (_, k) => ({ x: -13.2 + k * 1.25 + (hh(k, 1) - 0.5) * 0.3, z: -60.4 - (k % 2) * 0.7, v: (k * 5) % 12, i: k }))
   .filter((s) => Math.abs(s.x) > 1.1 && !(s.x > 0.6 && s.x < 4.2));
 const PHI_FRONT = Array.from({ length: 24 }, (_, k) => ({ x: -14 + k * 1.2 + (hh(k, 2) - 0.5) * 0.3, z: 60.5 + (k % 2) * 0.7, v: (k * 7) % 12, i: k }));
-const RUNNERS = Array.from({ length: 46 }, (_, k) => ({ x: -16 + hh(k, 30) * 32, z0: 2 + hh(k, 31) * 22, sp: 4.5 + hh(k, 32) * 2.5, v: k % 12, i: k }));
+// spread across the camera's (narrow, vertical) view cone at shot 14's midpoint (camera near z 21), so the near ones stay in frame
+const RUNNERS = Array.from({ length: 52 }, (_, k) => {
+  const z0 = -6 + hh(k, 31) * 22, sp = 6 + hh(k, 32) * 2.5, zMid = z0 + sp * 0.7, side = hh(k, 30) - 0.5;
+  const x = 1.5 + side * 0.85 * Math.max(2.5, 21 - zMid) + Math.sign(side) * 0.6;
+  return { x, z0, sp, v: k % 12, i: k };
+});
 const grid = (x0: number, x1: number, z0: number, z1: number, step: number, seed: number) => {
   const out: { x: number; z: number; y: number }[] = [];
   let i = 0;
@@ -92,6 +117,7 @@ export class World {
   private clouds: THREE.Mesh[] = [];
   private israel: Crowd; private phil: Crowd; private charge: Crowd;
   private moon: THREE.Mesh;
+  private smoke: { m: THREE.Mesh; x: number; y: number; z: number; j: number }[] = [];
   private sunCache = new Map<number, THREE.Vector3>();
   private frustum = new THREE.Frustum(); private m4 = new THREE.Matrix4(); private sph = new THREE.Sphere(); private v = new THREE.Vector3();
 
@@ -127,16 +153,27 @@ export class World {
     // ground: dry Judean grass (painted grass, warmed), one displaced plane for the valley and both ridges
     const geo = new THREE.PlaneGeometry(1600, 1600, 560, 560).rotateX(-Math.PI / 2);
     const pa = geo.attributes.position;
-    for (let i = 0; i < pa.count; i++) pa.setY(i, ground(pa.getX(i), pa.getZ(i)));
+    const vc = new Float32Array(pa.count * 3);
+    for (let i = 0; i < pa.count; i++) {
+      const x = pa.getX(i), z = pa.getZ(i);
+      pa.setY(i, ground(x, z));
+      // broad patches (tens of metres) of greener / paler / warmer grass break the texture's repeat
+      const n = 0.5 * Math.sin(x * 0.043 + Math.sin(z * 0.031) * 2) + 0.35 * Math.sin(z * 0.057 + x * 0.021) + 0.25 * Math.sin((x - z) * 0.11);
+      const w = 0.5 * Math.sin(x * 0.017 - z * 0.023 + 1.3);
+      vc[i * 3] = 1 + 0.07 * n + 0.05 * w; vc[i * 3 + 1] = 1 + 0.06 * n; vc[i * 3 + 2] = 1 - 0.02 * n - 0.06 * w;
+    }
+    geo.setAttribute("color", new THREE.BufferAttribute(vc, 3));
     geo.computeVertexNormals();
     const grass = ctex("dryGrass", 1024, 1024, (g, r) => { // dry Judean grass: olive-gold, broad soft patches, sparse tufts
       g.fillStyle = "#b9ad5e"; g.fillRect(0, 0, 1024, 1024);
-      for (let i = 0; i < 40; i++) { const x = r() * 1024, y = r() * 1024, rr = 80 + r() * 240, gr = g.createRadialGradient(x, y, 0, x, y, rr);
-        const c = ["205,186,112", "150,160,80", "176,150,86", "128,142,70"][i % 4]; gr.addColorStop(0, `rgba(${c},0.45)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); }
+      for (let i = 0; i < 40; i++) { const x0 = r() * 1024, y0 = r() * 1024, rr = 80 + r() * 240, c = ["205,186,112", "150,160,80", "176,150,86", "128,142,70"][i % 4];
+        for (const ox of [-1024, 0, 1024]) for (const oy of [-1024, 0, 1024]) { // wrapped, so the tile has no seams
+          const x = x0 + ox, y = y0 + oy, gr = g.createRadialGradient(x, y, 0, x, y, rr);
+          gr.addColorStop(0, `rgba(${c},0.45)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - rr, y - rr, 2 * rr, 2 * rr); } }
       g.lineWidth = 2; g.lineCap = "round";
       for (let i = 0; i < 1600; i++) { const x = r() * 1024, y = r() * 1024, h = 6 + r() * 10; g.strokeStyle = r() < 0.5 ? "rgba(225,205,130,0.45)" : "rgba(110,120,55,0.4)"; g.beginPath(); g.moveTo(x - 3, y - h); g.lineTo(x, y); g.lineTo(x + 3, y - h * 0.8); g.stroke(); }
     });
-    const groundM = lam({ map: rep(grass, 170, 170), color: "#ffffff" });
+    const groundM = lam({ map: rep(grass, 130, 130), color: "#ffffff", vertexColors: true });
     const land = new THREE.Mesh(geo, groundM); land.receiveShadow = true; R.add(land);
     // the brook: a ribbon of water with pale pebble banks
     const water = ctex("brook", 512, 128, (g, r) => {
@@ -174,6 +211,36 @@ export class World {
       m.position.set(t.x, y + 1.7, t.z); m.rotation.y = Math.PI / 4 + hh(k, 54) * 0.4; m.castShadow = true; R.add(m);
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.2, 6), trunkM); pole.position.set(t.x, y + 3.8, t.z); R.add(pole);
     }
+    // set dressing on the valley floor and slopes: bushes, boulders (inked solids), kept out of the shots' lanes
+    const bushM = [lam({ color: "#6d8a3a" }), lam({ color: "#7f9443" }), lam({ color: "#5a7532" })], rockM = [lam({ color: "#bfb49a" }), lam({ color: "#a99f88" }), lam({ color: "#d2c8af" })];
+    const clear = (x: number, z: number) => (x > -11 && x < 15 && z > -17 && z < 13) || (Math.abs(x) < 7 && z > 12 && z < 30) || (x > 395 && x < 425);
+    for (let k = 0; k < 260; k++) {
+      const x = -90 + hh(k, 70) * 180, z = -52 + hh(k, 71) * 104;
+      if (clear(x, z)) continue;
+      const y = ground(x, z), s = 0.5 + hh(k, 72) * 0.9;
+      if (k % 3) { // a bush: two or three squashed blobs
+        for (let j = 0; j < 2 + (k % 2); j++) {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(s * (1 - j * 0.2), 12, 8), bushM[(k + j) % 3]);
+          b.position.set(x + (j - 0.8) * s * 0.9, y + s * 0.45, z + (hh(k, 73 + j) - 0.5) * s); b.scale.y = 0.7; b.castShadow = true; R.add(b);
+        }
+      } else { // a boulder
+        const b = new THREE.Mesh(new THREE.DodecahedronGeometry(s * 0.9, 0), rockM[k % 3]);
+        b.position.set(x, y + s * 0.25, z); b.scale.set(1.2, 0.65, 1); b.rotation.set(hh(k, 74) * 3, hh(k, 75) * 3, 0); b.castShadow = true; R.add(b);
+      }
+    }
+    // standards over both armies (poles with cloth), camp fires with smoke in Israel's camp
+    for (let k = 0; k < 14; k++) for (const side of [-1, 1]) {
+      const x = -58 + k * 9 + hh(k, 80 + side) * 4, z = side * (66 + hh(k, 82) * 16), y = ground(x, z);
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 5.2, 6), trunkM); pole.position.set(x, y + 2.6, z); R.add(pole);
+      const cloth = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.9), lam({ color: side < 0 ? ["#c0353a", "#2f5fae", "#6a3a96"][k % 3] : PHI_COL[k % 6] }));
+      cloth.position.set(x + 0.72, y + 4.6, z); if (side > 0) cloth.rotation.y = Math.PI; R.add(cloth);
+    }
+    const fireM = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.1, 0.3) });
+    for (let k = 0; k < 7; k++) {
+      const x = -48 + k * 15 + hh(k, 90) * 5, z = -104 - hh(k, 91) * 10, y = ground(x, z);
+      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.1, 8), fireM); fire.position.set(x, y + 0.55, z); fire.layers.set(NOINK); R.add(fire);
+      for (let j = 0; j < 6; j++) { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: "#f2ece2", transparent: true, depthWrite: false, fog: true })); m.layers.set(NOINK); R.add(m); this.smoke.push({ m, x, y, z, j }); }
+    }
     // distant hills all around
     const hillM = lam({ map: rep(grass, 30, 10), color: "#e8dcc0" });
     for (let k = 0; k < 18; k++) {
@@ -204,7 +271,7 @@ export class World {
     let fx = 0, fz = 0;
     for (let f = s.a; f < s.b; f += 3) { const c = camAt(id, f), x = c.look[0] - c.pos[0], z = c.look[2] - c.pos[2], n = Math.hypot(x, z) || 1; fx += x / n; fz += z / n; }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(id % 2 ? 62 : -62), el = THREE.MathUtils.degToRad(L.el);
+    const az = THREE.MathUtils.degToRad((id % 2 ? 1 : -1) * (timeOf(id) === "golden" ? 135 : 62)), el = THREE.MathUtils.degToRad(L.el);
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     v = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize();
     this.sunCache.set(id, v);
@@ -215,7 +282,7 @@ export class World {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const fw = worldF(f), t = fw / FPS, S = SHOTS[id - 1], night = S.place === "noche";
-    const L = night ? NIGHT : DAY, K = night ? NIGHTK : DAYK;
+    const [L, K] = TIME_L[timeOf(id)];
     const c = camAt(id, f);
     const pos: V3 = [...c.pos], look: V3 = [...c.look];
     // the explanation follows the ball
@@ -249,6 +316,11 @@ export class World {
     for (const m of this.clouds) { m.quaternion.copy(cam.quaternion); m.visible = !night; }
     this.moon.visible = night; this.moon.position.set(cam.position.x - 260, cam.position.y + 300, cam.position.z - 700); this.moon.lookAt(cam.position);
     this.charge.mesh.visible = id >= 14;
+    for (const p of this.smoke) { // puffs rise, swell and drift with the wind, looping every 4 s
+      const u = (((t / 4 + p.j / 6 + hh(p.x, 3)) % 1) + 1) % 1, r = 0.4 + u * 1.3;
+      p.m.position.set(p.x + u * 4, p.y + 1.0 + u * 9, p.z - u * 1.5); p.m.scale.setScalar(r); p.m.visible = !night;
+      (p.m.material as THREE.MeshBasicMaterial).opacity = 0.5 * smooth(u / 0.15) * (1 - smooth((u - 0.4) / 0.6));
+    }
 
     // ---- cast ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
@@ -279,12 +351,13 @@ export class World {
     {
       const hit = f >= EV.hit && id >= 10 && id !== 13, fallK = id === 13 ? 0 : id >= 11 ? 1 : id === 10 ? smooth((f - EV.fall) / 12) ** 1.6 : 0;
       let expr: Expr = "stern";
-      if (id === 4) expr = "shout";
-      if (id === 9) expr = f > EV.laughAt + 4 ? "laugh" : "stern";
+      if (id === 4) expr = mouthOpen(f, QUOTES.gol1) ? "shout" : f >= SPEAR_UP ? "stern" : "neutral";
+      if (id === 9) expr = mouthOpen(f, QUOTES.gol2) ? "laugh" : f > EV.laughAt + 4 && f < QUOTES.gol2[0] ? "grin" : "stern";
+      const raise = id === 4 ? smooth((f - SPEAR_UP) / 8) : id === 3 ? 0 : 0;
       if (hit) expr = "dazed";
       const shake = hit && fallK < 0.05 ? Math.sin(f * 2.7) * 2 * (1 - smooth((f - EV.hit) / 10)) : 0;
-      const g = id === 13 ? { x: GOLIATH.x, z: GOLIATH.z - 5 } : GOLIATH;
-      if (!(id === 13 && false)) person("goliat", GOLIATH_O, g.x, g.z, { mode: "stand", expr, facing: 0, tilt: shake, stone: hit, headTilt: id === 9 && expr === "laugh" ? -6 : 0 }, 1, GOL_SCALE,
+      const g = id === 13 ? { x: GOLIATH.x, z: GOLIATH.z - 3 } : GOLIATH;
+      if (!(id === 13 && false)) person("goliat", GOLIATH_O, g.x, g.z, { mode: "stand", expr, facing: 0, tilt: shake, stone: hit, raise, headTilt: id === 9 && expr === "laugh" ? -6 : id === 4 && expr === "shout" ? -3 : 0 }, 1, GOL_SCALE,
         fallK > 0 ? { fall: fallK * Math.PI * 0.49, fallDir: [0, -1] } : {});
       if (id === 10 && f >= EV.fall + 10 && f < EV.fall + 26) {
         const u = (f - EV.fall - 10) / 16;
@@ -299,11 +372,12 @@ export class World {
       if (isShot(5, 6)) {
         const S6 = SHOTS[5], k = id === 6 ? smooth((f - S6.a) / ((EV.yoVoy - S6.a) * 0.9)) : 0;
         const walking = id === 6 && k < 1;
-        dv(id === 5 ? 14 : 9.5 - 6.5 * k, -58.6, { mode: walking ? "stroll" : "stand", phase: gait(t, 1.6), expr: id === 6 && f >= EV.yoVoy ? "smile" : "neutral", prop: "basket" });
+        const talk = id === 6 && mouthOpen(f, QUOTES.david);
+        dv(id === 5 ? 14 : 7.5 - 6 * k, -58.6, { mode: walking ? "stroll" : "stand", phase: gait(t, 1.7), expr: talk ? "relief_open" : id === 6 && f >= EV.yoVoy ? "smile" : "neutral", prop: "basket" });
       }
       if (id === 7) {
         const on = f < EV.armorOff, wob = on ? Math.sin(f * 0.45) * 5 : 0;
-        dv(1.4, -58.6, { mode: on ? "stroll" : "stand", phase: on ? gait(t, 0.9) : 0, expr: on ? "nervous" : "relief", tilt: wob, _o: on ? { bigArmor: true } : {} } as FrontOpts);
+        dv(1.5, -58.6, { mode: on ? "stroll" : "stand", phase: on ? gait(t, 0.9) : 0, expr: on ? "nervous" : "relief", tilt: wob, _o: on ? { bigArmor: true } : {} } as FrontOpts);
       }
       if (id === 8) dv(-6.5, -1.6, { mode: "stand", expr: "stern", prop: f >= EV.slingOut - 20 ? ["sling", -1] : null, look: f < EV.slingOut - 40 ? -0.6 : 0 });
       if (id === 10) {
@@ -324,14 +398,14 @@ export class World {
       st.fx.push({ key: `burst|${Math.round(u * 8)}`, cw: 256, ch: 256, draw: (p) => { p.g.scale(256 / 500, 256 / 500); fxBurst(p, u, "#fff3b0", 10, 30, 230); }, x: 0, y: 2.62, z: GOLIATH.z - 0.3, w: 2.2, h: 2.2, soft: true });
     }
     // Saul: the tallest man in Israel, afraid
-    if (isShot(2, 5, 6, 7)) person("saul", SAUL, id === 7 ? -0.5 : 0, id === 7 ? -59.2 : -60.6, { mode: "stand", expr: id === 7 ? "neutral" : "nervous", facing: 0, look: id === 7 ? 0.8 : 0 }, 3, 1.16);
+    if (isShot(2, 5, 6, 7)) person("saul", SAUL, 0, -59.6, { mode: "stand", expr: id === 7 ? "neutral" : "nervous", facing: 0, look: id === 7 ? 0.8 : 0 }, 3, 1.16);
     // Israel's front rank (nervous) and the Philistine front rank
     if (isShot(2, 5, 6, 7)) for (const s of ISR_FRONT) person(`i${s.v}`, israelite(s.v), s.x, s.z, { mode: "stand", expr: s.i % 3 ? "nervous" : "shock", facing: 0 }, s.i + 10);
     if (isShot(2, 3)) for (const s of PHI_FRONT) person(`p${s.v}`, philistine(s.v), s.x, s.z, { mode: "stand", expr: "grin", facing: 0, raise: 1 }, s.i + 100);
     // the rout: Philistines run toward us, terrified
     if (id === 14) for (const r of RUNNERS) {
       const z = r.z0 + r.sp * Math.max(0, t - EV.flee / FPS);
-      person(`run${r.v}`, philistine(r.v), r.x, z, { mode: "march", phase: gait(t + r.i * 0.13, 2.2), lift: 80, expr: "shock", facing: 0 }, r.i + 200);
+      person(`run${r.v}`, philistine(r.v), r.x, z, { mode: "march", phase: gait(t + r.i * 0.13, 2.9), lift: 95, expr: "shock", facing: 0, tilt: r.i % 2 ? 4 : -4 }, r.i + 200);
     }
     // the explanation: a footballer kicks, the ball flies past ... and turns to stone
     if (night) {
