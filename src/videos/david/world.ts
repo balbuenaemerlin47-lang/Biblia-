@@ -11,6 +11,7 @@ import { NOINK } from "./ink";
 import { LIGHTS, LOOK, LightPreset, WorldLook } from "./lights";
 import { TONE, CHAR, twoTone, untone } from "./shade";
 import { cloudHD, rep, ctex, CLOUD_DAY } from "./paint";
+import { act } from "./act";
 import { FPS, SHOTS, camAt, smooth, gait, worldF, EV, GOLIATH, GOL_SCALE, stoneU, clamp01, V3, timeOf, Time, QUOTES, mouthOpen, SPEAR_UP } from "./story";
 
 // ---------------- light: warm late-morning day in the valley; blue night for the explanation ----------------
@@ -288,7 +289,7 @@ export class World {
     // the explanation follows the ball
     const ballX = night ? 400.7 + 17 * clamp01((f - EV.kick) / (S.b - 8 - EV.kick)) ** 0.9 : 0;
     if (night && f > EV.kick) { const k = smooth((f - EV.kick) / 10); pos[0] += (ballX - 400.7) * k; look[0] += (ballX - 400.7) * k; }
-    cam.position.set(...pos); cam.up.set(0, 1, 0); cam.lookAt(...look);
+    cam.position.set(...pos); cam.up.set(0, 1, 0); cam.lookAt(...look); if (c.roll) cam.rotateZ(THREE.MathUtils.degToRad(c.roll));
     cam.fov = c.fov; cam.near = 0.15; cam.far = 5000; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     const focus = V(...look), dist = cam.position.distanceTo(focus), sunDir = this.shotSun(id, L);
@@ -333,15 +334,15 @@ export class World {
       return 0;
     };
     const visible = (x: number, y: number, z: number, r: number) => this.frustum.intersectsSphere(this.sph.set(this.v.set(x, y, z), r));
-    type Pose = { fall?: number; fallDir?: [number, number] };
+    type Pose = { fall?: number; fallDir?: [number, number]; dy?: number };
     const person = (who: string, o: Outfit, x: number, z: number, opts: FrontOpts, i: number, scale = 1, pose: Pose = {}) => {
-      const y = ground(x, z);
+      const gy = ground(x, z), y = gy + (pose.dy ?? 0);
       if (!visible(x, y + 1.1 * scale, z, 3.5 * scale)) return;
       const d = cam.position.distanceTo(this.v.set(x, y + 1.2 * scale, z)) / scale, [w, h, k] = tier(d), near = d < 16;
       const o2 = { ...opts, light, seed: opts.seed ?? (i * 5 + 3) % 7 + 1, blink: near ? (opts.blink ?? lidAt(i)) : 0 };
       if (!near && !opts.expr?.startsWith("shock")) o2.expr = o2.expr === "shout" ? "shout" : "neutral";
       st.places.push({ key: `${who}|${JSON.stringify(o2)}`, x, y, z, size: [w, h, k], scale, draw: (p: Pen) => bodyFront(p, o, o2), ...pose } as never);
-      if (!pose.fall && d * scale < 60) blob(st, sunDir, x, y, z, scale);
+      if (!pose.fall && d * scale < 60) blob(st, sunDir, x, gy, z, scale);
     };
     const S1 = SHOTS;
     void S1;
@@ -350,14 +351,15 @@ export class World {
     // Goliath: stands in the middle until the stone; falls forward (toward David, -z) on «cae»
     {
       const hit = f >= EV.hit && id >= 10 && id !== 13, fallK = id === 13 ? 0 : id >= 11 ? 1 : id === 10 ? smooth((f - EV.fall) / 12) ** 1.6 : 0;
-      let expr: Expr = "stern";
-      if (id === 4) expr = mouthOpen(f, QUOTES.gol1) ? "shout" : f >= SPEAR_UP ? "stern" : "neutral";
-      if (id === 9) expr = mouthOpen(f, QUOTES.gol2) ? "laugh" : f > EV.laughAt + 4 && f < QUOTES.gol2[0] ? "grin" : "stern";
-      const raise = id === 4 ? smooth((f - SPEAR_UP) / 8) : id === 3 ? 0 : 0;
+      const A = act("goliat", f);
+      let expr: Expr = A.expr ?? "stern";
+      if (id === 4 && mouthOpen(f, QUOTES.gol1)) expr = "shout";
+      if (id === 9 && mouthOpen(f, QUOTES.gol2)) expr = "laugh";
+      const raise = id === 4 ? Math.max(A.raise ?? 0, smooth((f - SPEAR_UP) / 6)) : A.raise ?? 0;
       if (hit) expr = "dazed";
       const shake = hit && fallK < 0.05 ? Math.sin(f * 2.7) * 2 * (1 - smooth((f - EV.hit) / 10)) : 0;
       const g = id === 13 ? { x: GOLIATH.x, z: GOLIATH.z - 3 } : GOLIATH;
-      if (!(id === 13 && false)) person("goliat", GOLIATH_O, g.x, g.z, { mode: "stand", expr, facing: 0, tilt: shake, stone: hit, raise, headTilt: id === 9 && expr === "laugh" ? -6 : id === 4 && expr === "shout" ? -3 : 0 }, 1, GOL_SCALE,
+      if (!(id === 13 && false)) person("goliat", GOLIATH_O, g.x, g.z, { mode: "stand", expr, facing: 0, tilt: shake + (hit ? 0 : A.tilt ?? 0), stone: hit, raise: hit ? 0 : raise, look: hit ? 0 : A.look, headTilt: hit ? 0 : (A.headTilt ?? 0) + (expr === "shout" ? -3 : 0) }, 1, GOL_SCALE,
         fallK > 0 ? { fall: fallK * Math.PI * 0.49, fallDir: [0, -1] } : {});
       if (id === 10 && f >= EV.fall + 10 && f < EV.fall + 26) {
         const u = (f - EV.fall - 10) / 16;
@@ -367,26 +369,32 @@ export class World {
     }
     // David
     {
-      const dv = (x: number, z: number, opts: FrontOpts, pose: Pose = {}) => person("david", { ...DAVID, ...(opts as { _o?: Partial<Outfit> })._o }, x, z, opts, 2, 1, pose);
-      if (isShot(1, 2, 3)) dv(0.8, 3.2, { mode: "stand", expr: "neutral", prop: "basket", look: 0.6, headTilt: -4 });
+      const A = act("david", f);
+      // the acting beat fills in whatever the shot does not set itself
+      const dv = (x: number, z: number, opts: FrontOpts, pose: Pose = {}) => {
+        const o: FrontOpts = { expr: A.expr, headTilt: A.headTilt, look: A.look, wave: opts.prop ? undefined : A.wave, ...opts };
+        if (opts.expr === undefined) o.expr = A.expr;
+        person("david", { ...DAVID, ...(opts as { _o?: Partial<Outfit> })._o }, x, z, o, 2, 1, { dy: A.dy, ...pose });
+      };
+      if (isShot(1, 2, 3)) dv(0.8, 3.2, { mode: "stand", prop: "basket" });
       if (isShot(5, 6)) {
         const S6 = SHOTS[5], k = id === 6 ? smooth((f - S6.a) / ((EV.yoVoy - S6.a) * 0.9)) : 0;
         const walking = id === 6 && k < 1;
         const talk = id === 6 && mouthOpen(f, QUOTES.david);
-        dv(id === 5 ? 14 : 7.5 - 6 * k, -58.6, { mode: walking ? "stroll" : "stand", phase: gait(t, 1.7), expr: talk ? "relief_open" : id === 6 && f >= EV.yoVoy ? "smile" : "neutral", prop: "basket" });
+        dv(id === 5 ? 14 : 7.5 - 6 * k, -58.6, { mode: walking ? "stroll" : "stand", phase: gait(t, 1.7), expr: talk ? "relief_open" : undefined, prop: walking ? "basket" : A.wave ? null : "basket" });
       }
       if (id === 7) {
         const on = f < EV.armorOff, wob = on ? Math.sin(f * 0.45) * 5 : 0;
-        dv(1.5, -58.6, { mode: on ? "stroll" : "stand", phase: on ? gait(t, 0.9) : 0, expr: on ? "nervous" : "relief", tilt: wob, _o: on ? { bigArmor: true } : {} } as FrontOpts);
+        dv(1.5, -58.6, { mode: on ? "stroll" : "stand", phase: on ? gait(t, 0.9) : 0, tilt: wob, _o: on ? { bigArmor: true } : {} } as FrontOpts);
       }
-      if (id === 8) dv(-6.5, -1.6, { mode: "stand", expr: "stern", prop: f >= EV.slingOut - 20 ? ["sling", -1] : null, look: f < EV.slingOut - 40 ? -0.6 : 0 });
+      if (id === 8) dv(-6.5, -1.6, { mode: "stand", prop: f >= EV.slingOut - 20 ? ["sling", -1] : null, });
       if (id === 10) {
         const k = clamp01((f - EV.run) / (EV.release - EV.run));
         const whirl = f < EV.release ? ((fw / 7) % 1) : 0.75;
         dv(-0.3, -6.5 + 3.6 * smooth(k), { mode: f < EV.release ? "march" : "stand", phase: gait(t, 2.4), lift: 70, expr: "stern", prop: ["sling", whirl] });
       }
-      if (id === 13) dv(0.3, -13.5, { mode: "stand", expr: "stern", prop: ["sling", -1] });
-      if (id >= 14) dv(0, -8, { mode: "stand", expr: f >= EV.crown ? "smile_closed" : "smile", prop: "basket", _o: f >= EV.crown ? { hat: "crown" } : {} } as FrontOpts);
+      if (id === 13) dv(0.3, -13.5, { mode: "stand", prop: ["sling", -1] });
+      if (id >= 14) dv(0, -8, { mode: "stand", prop: A.wave ? null : "basket", _o: f >= EV.crown ? { hat: "crown" } : {} } as FrontOpts);
     }
     // the stone in flight (shot 10), from the sling to the giant's forehead
     if (id === 10 && f >= EV.release - 1 && f < EV.hit) {
@@ -398,19 +406,20 @@ export class World {
       st.fx.push({ key: `burst|${Math.round(u * 8)}`, cw: 256, ch: 256, draw: (p) => { p.g.scale(256 / 500, 256 / 500); fxBurst(p, u, "#fff3b0", 10, 30, 230); }, x: 0, y: 2.62, z: GOLIATH.z - 0.3, w: 2.2, h: 2.2, soft: true });
     }
     // Saul: the tallest man in Israel, afraid
-    if (isShot(2, 5, 6, 7)) person("saul", SAUL, 0, -59.6, { mode: "stand", expr: id === 7 ? "neutral" : "nervous", facing: 0, look: id === 7 ? 0.8 : 0 }, 3, 1.16);
+    if (isShot(2, 5, 6, 7)) { const A = act("saul", f); person("saul", SAUL, 0, -59.6, { mode: "stand", expr: A.expr, facing: 0, look: A.look, headTilt: A.headTilt, tilt: A.tilt }, 3, 1.16); }
     // Israel's front rank (nervous) and the Philistine front rank
-    if (isShot(2, 5, 6, 7)) for (const s of ISR_FRONT) person(`i${s.v}`, israelite(s.v), s.x, s.z, { mode: "stand", expr: s.i % 3 ? "nervous" : "shock", facing: 0 }, s.i + 10);
-    if (isShot(2, 3)) for (const s of PHI_FRONT) person(`p${s.v}`, philistine(s.v), s.x, s.z, { mode: "stand", expr: "grin", facing: 0, raise: 1 }, s.i + 100);
+    if (isShot(2, 5, 6, 7)) for (const s of ISR_FRONT) { const A = act("rank", f - (s.i % 3), s.i % 2 ? 1 : -0.7); person(`i${s.v}`, israelite(s.v), s.x, s.z, { mode: "stand", expr: s.i % 3 ? "nervous" : "shock", facing: 0, headTilt: A.headTilt, tilt: A.tilt, look: A.look }, s.i + 10, 1, { dy: A.dy }); }
+    if (isShot(2, 3)) for (const s of PHI_FRONT) { const A = act("phil", f - (s.i % 4), s.i % 2 ? 1 : -1); person(`p${s.v}`, philistine(s.v), s.x, s.z, { mode: "stand", expr: A.expr, facing: 0, raise: A.raise, headTilt: A.headTilt }, s.i + 100, 1, { dy: A.dy }); }
     // the rout: Philistines run toward us, terrified
     if (id === 14) for (const r of RUNNERS) {
       const z = r.z0 + r.sp * Math.max(0, t - EV.flee / FPS);
-      person(`run${r.v}`, philistine(r.v), r.x, z, { mode: "march", phase: gait(t + r.i * 0.13, 2.9), lift: 95, expr: "shock", facing: 0, tilt: r.i % 2 ? 4 : -4 }, r.i + 200);
+      person(`run${r.v}`, philistine(r.v), r.x, z, { mode: "march", phase: gait(t + r.i * 0.13, 2.9), lift: 95, expr: "shock", facing: 0, tilt: r.i % 2 ? 4 : -4, wave: r.i % 3 === 0 ? 0.5 + 0.5 * Math.sin(t * 14 + r.i) : undefined }, r.i + 200);
     }
     // the explanation: a footballer kicks, the ball flies past ... and turns to stone
     if (night) {
       const kick = smooth((f - EV.kick + 6) / 6) - smooth((f - EV.kick - 6) / 8);
-      person("foot", FOOTBALLER, 400, 0, { mode: "march", phase: 0.25 * kick, lift: 130 * kick, expr: f > EV.kick ? "grin" : "stern", facing: 0 }, 5);
+      const A = act("foot", f);
+      person("foot", FOOTBALLER, 400, 0, { mode: "march", phase: 0.25 * kick, lift: 130 * kick, expr: A.expr, headTilt: A.headTilt, wave: A.wave, facing: 0 }, 5, 1, { dy: A.dy });
       const stone = f >= EV.toStone, bx = f < EV.kick ? 400.6 : ballX, by = f < EV.kick ? 0.12 : 0.12 + 0.9 * Math.sin(Math.min(1, (bx - 400.7) / 17) * Math.PI * 0.8);
       st.fx.push({ key: `ball|${stone}`, cw: 256, ch: 128, draw: ballDraw(stone), x: bx, y: by, z: 0.3, w: f < EV.kick ? 0.0001 : 0.9, h: 0.45 } as never);
       if (f < EV.kick) st.fx.push({ key: "ball|rest", cw: 128, ch: 128, draw: (p) => { p.ell(64, 64, 52, 52, "#f7f5ef", 8); for (const [x, y, r] of [[64, 64, 15], [32, 44, 10], [96, 44, 10], [40, 96, 10], [88, 96, 10]] as const) p.ell(x, y, r, r, "#1c1c22", 0); }, x: 400.55, y: 0.11, z: 0.35, w: 0.24, h: 0.24 });

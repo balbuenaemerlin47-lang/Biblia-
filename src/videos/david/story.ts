@@ -31,7 +31,7 @@ export const TOTAL = Math.round(WORDS[WORDS.length - 1].e * FPS) + 3;
 // out (leaves at speed, after a glide), lin. enter = how the shot comes in: glide (the camera carries on from the
 // previous shot's last pose, 6-frame dissolve), whip (fast pan with directional blur), flash (4-frame white flash).
 type Ease = "s" | "in" | "out" | "lin";
-type Key = { t: number; pos: V3; look: V3; fov: number; e?: Ease };
+type Key = { t?: number; f?: number; pos: V3; look: V3; fov: number; roll?: number; e?: Ease }; // f = absolute frame, roll in degrees
 export type Place = "valle" | "noche";
 export type Enter = "glide" | "whip" | "flash";
 export type ShotDef = { id: number; a: number; b: number; place: Place; keys: Key[]; enter: Enter; dir: number };
@@ -39,96 +39,136 @@ const G = { x: 0, z: 9 }; // Goliath's spot in the valley (the brook runs along 
 export const GOLIATH = G;
 export const GOL_SCALE = 1.7;
 const RAW: { start: number; place?: Place; enter?: Enter; dir?: number; keys: Key[] }[] = [
-  // 1 · El guerrero más temido ... entregar quesos: push in on the giant's face, pull back and down to the boy with the cheeses
+  // 1 · El guerrero más temido ... entregar quesos: low dutch close-up of the giant, punch in on «temido», swing on
+  // «perdió», then crane back and down past the boy to his basket of cheeses on «quesos»
   { start: 0, keys: [
-    { t: 0, pos: [0.3, 2.5, 4.6], look: [0, 2.42, 9], fov: 30 },
-    { t: 0.2, pos: [0.32, 2.48, 5.1], look: [0, 2.42, 9], fov: 27, e: "lin" },
-    { t: 0.8, pos: [1.25, 1.15, -1.2], look: [0.5, 1.55, 9], fov: 44 },
-    { t: 1, pos: [1.35, 1.12, -1.75], look: [0.5, 1.5, 9], fov: 43, e: "out" },
+    { f: 0, pos: [0.25, 2.0, 5.0], look: [0, 2.45, 9], fov: 36, roll: -5 },
+    { f: 16, pos: [0.25, 2.05, 5.3], look: [0, 2.45, 9], fov: 34, roll: -5, e: "lin" },
+    { f: 32, pos: [0.2, 2.25, 6.1], look: [0, 2.42, 9], fov: 25, roll: 1 },
+    { f: 52, pos: [0.15, 2.28, 6.2], look: [0, 2.42, 9], fov: 24, roll: 2, e: "lin" },
+    { f: 66, pos: [-0.4, 2.1, 5.6], look: [0, 2.4, 9], fov: 30, roll: 6 },
+    { f: 102, pos: [1.3, 1.15, -0.8], look: [0.6, 1.4, 6], fov: 42, roll: 0 },
+    { f: 132, pos: [1.15, 0.85, 1.6], look: [0.8, 0.6, 3.2], fov: 36, roll: -3 },
+    { f: 146, pos: [1.1, 0.8, 1.85], look: [0.8, 0.58, 3.2], fov: 32, roll: -4, e: "lin" },
   ] },
-  // 2 · Valle de Elá ... los filisteos en la otra: over the shoulders of Israel's army, craning up over the valley
+  // 2 · Valle de Elá ... los filisteos en la otra: over the shoulders of Israel's army; zoom across to the Philistines
   { start: W("Valle"), enter: "flash", keys: [
-    { t: 0, pos: [-6, 23.0, -80], look: [-6, 19, -30], fov: 46 },
-    { t: 0.45, pos: [-4.6, 25.6, -68], look: [-1, 11, 16], fov: 48, e: "lin" },
-    { t: 1, pos: [-2.2, 31, -50], look: [0, 6, 30], fov: 48, e: "in" },
+    { f: W("Valle"), pos: [-6, 23.0, -80], look: [-6, 19, -30], fov: 46, roll: 3 },
+    { f: W("Israel") - 2, pos: [-5.2, 24.2, -73], look: [-3, 15, -8], fov: 47, roll: 1, e: "lin" },
+    { f: W("filisteos") - 6, pos: [-4.2, 26, -66], look: [0, 10, 20], fov: 46, roll: -1 },
+    { f: W("otra") - 4, pos: [-3.8, 26.6, -63], look: [0, 14, 70], fov: 30, roll: -3 },
+    { f: W("medio") - 8, pos: [-2.6, 30, -54], look: [0, 6, 30], fov: 44, roll: 0, e: "in" },
   ] },
-  // 3 · Y en medio, Goliat ... sesenta kilos: the crane carries on down from the ridge to the giant in the middle
+  // 3 · Y en medio, Goliat ... sesenta kilos: dive down to the giant, low crane along the armour, snap zoom on «sesenta»
   { start: W("medio") - 8, enter: "glide", keys: [
-    { t: 0, pos: [-2.2, 31, -50], look: [0, 6, 30], fov: 48 },
-    { t: 0.6, pos: [3.3, 1.05, 0.6], look: [0, 2.1, 9], fov: 40, e: "out" },
-    { t: 1, pos: [3.0, 0.95, 1.9], look: [0, 2.25, 9], fov: 39, e: "in" },
+    { f: W("medio") - 8, pos: [-2.6, 30, -54], look: [0, 6, 30], fov: 44, roll: 0 },
+    { f: W("Goliat") + 14, pos: [3.3, 1.05, 0.6], look: [0, 2.1, 9], fov: 40, roll: 3, e: "out" },
+    { f: W("armadura") + 4, pos: [1.7, 0.45, 5.2], look: [0, 1.5, 9], fov: 38, roll: -4 },
+    { f: W("sesenta") + 2, pos: [1.5, 0.6, 5.5], look: [0, 1.75, 9], fov: 34, roll: -3, e: "lin" },
+    { f: W("sesenta") + 12, pos: [1.4, 0.7, 5.6], look: [0, 1.8, 9], fov: 25, roll: 2 },
+    { f: W("Durante"), pos: [1.5, 0.75, 5.5], look: [0, 1.95, 9], fov: 27, roll: 2, e: "in" },
   ] },
-  // 4 · Durante cuarenta días grita ... seremos sus esclavos: low arc around the shouting giant, then a push-in
+  // 4 · Durante cuarenta días grita ... seremos sus esclavos: low arc round the shouting giant, punch-ins on his lines
   { start: W("Durante"), enter: "glide", keys: [
-    { t: 0, pos: [3.0, 0.95, 1.9], look: [0, 2.25, 9], fov: 39 },
-    { t: 0.45, pos: [-1.3, 0.95, 2.9], look: [0, 2.35, 9], fov: 42, e: "out" },
-    { t: 1, pos: [-0.6, 1.15, 4.9], look: [0, 2.5, 9], fov: 38, e: "in" },
+    { f: W("Durante"), pos: [1.5, 0.75, 5.5], look: [0, 1.95, 9], fov: 27, roll: 2 },
+    { f: W("grita") + 6, pos: [-1.3, 0.95, 2.9], look: [0, 2.35, 9], fov: 42, roll: 4 },
+    { f: W("Mándenme") + 10, pos: [-0.8, 1.35, 5.4], look: [0, 2.45, 9], fov: 33, roll: -2 },
+    { f: W("seremos") - 4, pos: [-0.7, 1.4, 5.6], look: [0, 2.45, 9], fov: 31, roll: -3, e: "lin" },
+    { f: W("seremos") + 12, pos: [0.6, 1.0, 4.6], look: [0, 2.5, 9], fov: 30, roll: 6 },
+    { f: W("Nadie"), pos: [0.5, 1.05, 4.9], look: [0, 2.5, 9], fov: 27, roll: 7, e: "lin" },
   ] },
-  // 5 · Nadie se mueve ... el hombre más alto de Israel: along Israel's front rank to Saul
+  // 5 · Nadie se mueve ... el hombre más alto de Israel: along the frightened front rank, to Saul, tilt up to his crown
   { start: W("Nadie"), enter: "whip", dir: 1, keys: [
-    { t: 0, pos: [-5.0, 21.6, -53.8], look: [-4.2, 21.2, -60], fov: 42 },
-    { t: 0.7, pos: [-1.2, 21.7, -54.6], look: [-0.3, 21.5, -60.3], fov: 40, e: "lin" },
-    { t: 1, pos: [0.2, 21.75, -56.2], look: [0, 21.7, -60.3], fov: 40, e: "in" },
+    { f: W("Nadie"), pos: [-5.0, 21.6, -53.8], look: [-4.2, 21.2, -60], fov: 42, roll: -3 },
+    { f: W("rey") - 4, pos: [-1.6, 21.65, -54.4], look: [-0.8, 21.4, -60.2], fov: 40, roll: 0, e: "lin" },
+    { f: W("hombre") - 8, pos: [0.3, 20.8, -56.6], look: [0, 20.9, -59.6], fov: 40, roll: 3 },
+    { f: W("Israel", 2) + 4, pos: [0.25, 20.95, -57.2], look: [0, 22.0, -59.6], fov: 40, roll: 5 },
+    { f: W("Entonces"), pos: [0.25, 21.0, -57.0], look: [0, 22.0, -59.6], fov: 40, roll: 4, e: "in" },
   ] },
-  // 6 · Entonces llega David ... «Yo voy»: the camera leaves Saul, finds the boy with his basket, says it to the camera
+  // 6 · Entonces llega David ... «Yo voy»: the boy walks in, push in to the cheeses, snap zoom on «Yo voy»
   { start: W("Entonces"), enter: "glide", keys: [
-    { t: 0, pos: [0.2, 21.75, -56.2], look: [0, 21.7, -60.3], fov: 40 },
-    { t: 0.3, pos: [1.6, 21.6, -55.2], look: [1.9, 21.2, -60], fov: 41, e: "out" },
-    { t: 0.62, pos: [2.3, 21.3, -53.8], look: [2.1, 20.95, -58.6], fov: 42 },
-    { t: 0.88, pos: [1.75, 21.05, -55.9], look: [1.5, 21.0, -58.6], fov: 40 },
-    { t: 1, pos: [1.7, 21.05, -56.1], look: [1.5, 21.0, -58.6], fov: 40, e: "in" },
+    { f: W("Entonces"), pos: [0.25, 21.0, -57.0], look: [0, 22.0, -59.6], fov: 40, roll: 4 },
+    { f: W("menor"), pos: [2.6, 21.5, -54.0], look: [4.6, 21.0, -58.6], fov: 42, roll: 0 },
+    { f: W("quesos", 2) - 4, pos: [2.7, 20.8, -55.8], look: [2.85, 20.55, -58.6], fov: 34, roll: -3 },
+    { f: W("reto") + 2, pos: [2.4, 21.1, -55.9], look: [2.1, 21.0, -58.6], fov: 38, roll: 2 },
+    { f: W("Yo") - 2, pos: [2.0, 21.05, -56.1], look: [1.6, 21.0, -58.6], fov: 37, roll: 2, e: "lin" },
+    { f: W("Yo") + 8, pos: [1.75, 21.05, -56.4], look: [1.5, 21.05, -58.6], fov: 27, roll: -4 },
+    { f: W("Saúl", 2), pos: [1.75, 21.05, -56.4], look: [1.5, 21.05, -58.6], fov: 26, roll: -4, e: "in" },
   ] },
-  // 7 · Saúl le presta su armadura ... y se la quita: pull back to the two of them
+  // 7 · Saúl le presta su armadura ... y se la quita: pull back to both, dutch swings while he staggers, push on «quita»
   { start: W("Saúl", 2), enter: "glide", keys: [
-    { t: 0, pos: [1.7, 21.05, -56.1], look: [1.5, 21.0, -58.6], fov: 40 },
-    { t: 0.55, pos: [0.8, 21.3, -53.8], look: [0.75, 21.0, -59], fov: 46, e: "out" },
-    { t: 1, pos: [1.1, 21.15, -54.8], look: [1.0, 20.95, -58.8], fov: 42 },
+    { f: W("Saúl", 2), pos: [1.75, 21.05, -56.4], look: [1.5, 21.05, -58.6], fov: 26, roll: -4 },
+    { f: W("armadura", 2), pos: [0.8, 21.3, -53.8], look: [0.75, 21.0, -59], fov: 46, roll: 0, e: "out" },
+    { f: W("pasos"), pos: [1.2, 21.0, -55.2], look: [1.4, 20.9, -58.6], fov: 38, roll: -6 },
+    { f: W("quita") + 2, pos: [1.3, 21.1, -55.7], look: [1.5, 21.0, -58.6], fov: 32, roll: 4 },
+    { f: W("Baja"), pos: [1.3, 21.1, -55.9], look: [1.5, 21.0, -58.6], fov: 30, roll: 4, e: "lin" },
   ] },
-  // 8 · Baja al arroyo ... saca su honda: low over the brook, five smooth stones, up to the boy
+  // 8 · Baja al arroyo ... saca su honda: at water level along the brook, extreme close-up of the stones, tilt up to the sling
   { start: W("Baja"), enter: "flash", keys: [
-    { t: 0, pos: [-9.8, 0.5, 4.4], look: [-6.4, 0.15, 0.2], fov: 42 },
-    { t: 0.45, pos: [-8.9, 0.85, 3.7], look: [-6.5, 0.55, -0.6], fov: 40 },
-    { t: 1, pos: [-8.0, 1.25, 2.2], look: [-6.5, 1.2, -1.6], fov: 38 },
+    { f: W("Baja"), pos: [-10.6, 0.3, 3.4], look: [-6.4, 0.25, 0], fov: 40, roll: 3 },
+    { f: W("escoge"), pos: [-9.0, 0.35, 2.4], look: [-6.5, 0.2, -0.8], fov: 38, roll: 1, e: "lin" },
+    { f: W("piedras") + 2, pos: [-7.35, 0.32, 0.5], look: [-6.5, 0.04, -1.0], fov: 34, roll: -2 },
+    { f: W("saca") - 10, pos: [-7.25, 0.36, 0.35], look: [-6.5, 0.05, -1.0], fov: 32, roll: -3, e: "lin" },
+    { f: W("Goliat", 2), pos: [-7.7, 0.75, 1.0], look: [-6.5, 1.05, -1.6], fov: 36, roll: 3 },
   ] },
-  // 9 · Goliat se burla ... con palos: the giant laughs, low angle arc
+  // 9 · Goliat se burla ... con palos: low angle, punch-ins and dutch on his taunt
   { start: W("Goliat", 2), enter: "whip", dir: -1, keys: [
-    { t: 0, pos: [2.4, 0.9, 3.0], look: [0, 2.35, 9], fov: 42 },
-    { t: 1, pos: [-0.5, 1.2, 4.9], look: [0, 2.5, 9], fov: 37 },
+    { f: W("Goliat", 2), pos: [2.4, 0.9, 3.0], look: [0, 2.35, 9], fov: 42, roll: -2 },
+    { f: W("Soy") - 2, pos: [1.6, 0.9, 3.6], look: [0, 2.4, 9], fov: 40, roll: 0, e: "lin" },
+    { f: W("perro") + 6, pos: [0.6, 1.2, 5.4], look: [0, 2.45, 9], fov: 32, roll: -6 },
+    { f: W("palos") - 2, pos: [0.45, 1.25, 5.6], look: [0, 2.45, 9], fov: 31, roll: -7, e: "lin" },
+    { f: W("palos") + 8, pos: [0.4, 1.3, 5.7], look: [0, 2.45, 9], fov: 23, roll: 4 },
+    { f: W("David", 3), pos: [0.4, 1.3, 5.7], look: [0, 2.45, 9], fov: 22, roll: 4, e: "lin" },
   ] },
   // 10 · David corre, gira la honda ... cae de cara: run beside him, turn with the stone (slow motion), rise for the fall
   { start: W("David", 3), enter: "flash", keys: [
     { t: 0, pos: [4.2, 1.1, -9.6], look: [-0.3, 1.0, -5.6], fov: 44 },
     { t: 0.22, pos: [3.5, 1.22, -7.0], look: [-0.2, 1.25, -3.0], fov: 44, e: "lin" },
     { t: 0.62, pos: [2.5, 1.5, -4.6], look: [0, 2.4, 9], fov: 34, e: "lin" },
-    { t: 0.88, pos: [7.4, 2.3, -1.5], look: [0, 1.3, 7.5], fov: 44 },
+    { t: 0.88, pos: [7.4, 2.3, -1.5], look: [0, 1.3, 7.5], fov: 44, roll: 5 },
     { t: 1, pos: [8.3, 2.7, -1.1], look: [0, 0.9, 7.2], fov: 46, e: "in" },
   ] },
-  // 11 · Por suerte ... Por desgracia, casi: over the fallen giant, push in to the stone in his forehead
+  // 11 · Por suerte ... Por desgracia, casi: over the fallen giant, snap zoom to the stone in his forehead on «casi»
   { start: W("Por"), enter: "glide", keys: [
     { t: 0, pos: [8.3, 2.7, -1.1], look: [0, 0.9, 7.2], fov: 46 },
-    { t: 0.4, pos: [2.4, 4.8, 4.4], look: [0, 0.3, 7.3], fov: 44, e: "out" },
-    { t: 1, pos: [0.95, 4.0, 5.5], look: [0, 0.3, 6.9], fov: 40 },
+    { f: W("armadura", 3), pos: [2.4, 4.8, 4.4], look: [0, 0.3, 7.3], fov: 44, roll: 3, e: "out" },
+    { f: W("Por", 2), pos: [1.3, 4.2, 5.2], look: [0, 0.3, 6.95], fov: 42, roll: -2, e: "lin" },
+    { f: W("desgracia") + 4, pos: [1.15, 4.1, 5.35], look: [0, 0.3, 6.9], fov: 36, roll: -2 },
+    { f: W("casi", 3) + 6, pos: [0.95, 4.0, 5.5], look: [0, 0.3, 6.9], fov: 24, roll: 5 },
+    { f: W("Fíjate"), pos: [0.95, 4.0, 5.5], look: [0, 0.3, 6.9], fov: 23, roll: 5, e: "lin" },
   ] },
-  // 12 · Fíjate ... ese balón hecho de piedra: night, a footballer, the ball (then the stone) flies past
+  // 12 · Fíjate ... ese balón hecho de piedra: night, a footballer; push on «ciento veinte», back for the kick, in on «imagina»
   { start: W("Fíjate"), place: "noche", enter: "whip", dir: 1, keys: [
-    { t: 0, pos: [404.2, 1.2, 6.6], look: [400.4, 1.0, 0], fov: 46 },
-    { t: 0.45, pos: [401.9, 1.35, 4.4], look: [400.7, 1.0, 0], fov: 39, e: "lin" },
-    { t: 1, pos: [401.6, 1.5, 4.9], look: [401.0, 0.95, 0], fov: 42 },
+    { f: W("Fíjate"), pos: [404.2, 1.2, 6.6], look: [400.4, 1.0, 0], fov: 46, roll: -3 },
+    { f: W("unos", 2), pos: [402.4, 1.3, 4.8], look: [400.6, 1.0, 0], fov: 40, roll: 0, e: "lin" },
+    { f: W("veinte") + 8, pos: [401.8, 1.1, 3.3], look: [400.5, 0.9, 0], fov: 33, roll: 3 },
+    { f: W("como") + 4, pos: [402.6, 1.4, 5.2], look: [400.7, 1.0, 0], fov: 42, roll: -2 },
+    { f: W("imagina") - 4, pos: [402.2, 1.5, 4.9], look: [401.0, 0.95, 0], fov: 42, roll: -2, e: "lin" },
+    { f: W("ese") + 6, pos: [401.9, 1.3, 3.9], look: [401.0, 0.9, 0], fov: 34, roll: 4 },
+    { f: W("piedra", 3) + 6, pos: [401.8, 1.25, 3.7], look: [401.0, 0.9, 0], fov: 28, roll: -2 },
+    { f: W("Goliat", 4), pos: [401.8, 1.25, 3.7], look: [401.0, 0.9, 0], fov: 27, roll: -2, e: "lin" },
   ] },
-  // 13 · Goliat iba vestido para pelear de cerca. David nunca pensó acercarse: over the boy's shoulder, the whole gap to the giant
+  // 13 · Goliat iba vestido para pelear de cerca. David nunca pensó acercarse: tight on the armoured giant, then a fast
+  // crane back across the whole gap to over the boy's shoulder
   { start: W("Goliat", 4), enter: "whip", dir: -1, keys: [
-    { t: 0, pos: [0.95, 1.15, -18.2], look: [0.1, 2.3, 6], fov: 34 },
-    { t: 1, pos: [0.6, 1.5, -16.2], look: [0, 2.0, 6], fov: 38 },
+    { f: W("Goliat", 4), pos: [1.0, 1.9, 1.6], look: [0, 2.3, 6], fov: 36, roll: 4 },
+    { f: W("cerca") - 4, pos: [0.7, 2.0, 2.6], look: [0, 2.35, 6], fov: 32, roll: -2, e: "lin" },
+    { f: W("nunca") + 10, pos: [0.95, 1.15, -18.2], look: [0.1, 2.3, 6], fov: 34, roll: 0 },
+    { f: W("Los", 2), pos: [0.6, 1.5, -16.2], look: [0, 2.0, 6], fov: 30, roll: -3, e: "lin" },
   ] },
-  // 14 · Los filisteos huyen, Israel gana: they run at us, the camera backs away in front of them
+  // 14 · Los filisteos huyen, Israel gana: they run at us, the camera backs away and tilts up to Israel pouring down
   { start: W("Los", 2), enter: "flash", keys: [
-    { t: 0, pos: [0.6, 1.25, 18.6], look: [0, 1.05, 2], fov: 50 },
-    { t: 1, pos: [3.0, 1.7, 22.8], look: [0, 1.2, 4], fov: 54, e: "lin" },
+    { f: W("Los", 2), pos: [0.6, 1.25, 18.6], look: [0, 1.05, 2], fov: 50, roll: 4 },
+    { f: W("huyen") + 4, pos: [1.2, 1.4, 20.0], look: [0, 1.2, 3], fov: 52, roll: 0, e: "lin" },
+    { f: W("gana", 2), pos: [2.0, 2.3, 21.6], look: [0, 3.0, -12], fov: 44, roll: -4 },
+    { f: W("muchacho", 2) - 6, pos: [2.4, 2.6, 22.4], look: [0, 3.4, -18], fov: 42, roll: -5, e: "lin" },
   ] },
-  // 15 · y el muchacho de los quesos termina coronado rey: the boy, a crown, the basket
+  // 15 · y el muchacho de los quesos termina coronado rey: the boy, snap in as the crown lands, settle on his smile
   { start: W("muchacho", 2) - 6, enter: "flash", keys: [
-    { t: 0, pos: [1.1, 1.6, -3.6], look: [0, 1.25, -8], fov: 44 },
-    { t: 1, pos: [0.25, 1.45, -5.6], look: [0, 1.32, -8], fov: 36 },
+    { t: 0, pos: [1.3, 1.6, -3.4], look: [0, 1.25, -8], fov: 46, roll: -3 },
+    { f: W("coronado") - 4, pos: [0.6, 1.5, -4.6], look: [0, 1.3, -8], fov: 40, roll: 0, e: "lin" },
+    { f: W("coronado") + 8, pos: [0.3, 1.45, -5.4], look: [0, 1.35, -8], fov: 31, roll: 4 },
+    { t: 1, pos: [0.25, 1.45, -5.6], look: [0, 1.35, -8], fov: 29, roll: 3, e: "lin" },
   ] },
 ];
 export const XFADE = 6;
@@ -152,18 +192,19 @@ const whipYaw = (id: number, f: number) => {
   if (S.enter === "whip" && f < S.a + WHIP) a -= S.dir * WHIP_A * (1 - clamp01((f - S.a) / WHIP)) ** 3;
   return a;
 };
-const baseCam = (id: number, f: number) => {
-  const S = SHOTS[id - 1], k = S.keys, at = (t: number) => S.a + t * (S.b - S.a - (SHOTS[id]?.enter === "glide" ? XFADE : 0));
-  if (f <= at(k[0].t)) return { pos: k[0].pos, look: k[0].look, fov: k[0].fov };
-  for (let i = 1; i < k.length; i++) if (f <= at(k[i].t)) {
-    const u = (f - at(k[i - 1].t)) / (at(k[i].t) - at(k[i - 1].t)), t = EASE[k[i].e ?? "s"](u);
-    return { pos: lerp3(k[i - 1].pos, k[i].pos, t), look: lerp3(k[i - 1].look, k[i].look, t), fov: lerp(k[i - 1].fov, k[i].fov, t) };
+const baseCam = (id: number, f: number): { pos: V3; look: V3; fov: number; roll: number } => {
+  const S = SHOTS[id - 1], k = S.keys, len = S.b - S.a - (SHOTS[id]?.enter === "glide" ? XFADE : 0);
+  const at = (q: Key) => q.f ?? S.a + (q.t ?? 0) * len, R = (q: Key) => q.roll ?? 0;
+  if (f <= at(k[0])) return { pos: k[0].pos, look: k[0].look, fov: k[0].fov, roll: R(k[0]) };
+  for (let i = 1; i < k.length; i++) if (f <= at(k[i])) {
+    const u = (f - at(k[i - 1])) / (at(k[i]) - at(k[i - 1])), t = EASE[k[i].e ?? "s"](u);
+    return { pos: lerp3(k[i - 1].pos, k[i].pos, t), look: lerp3(k[i - 1].look, k[i].look, t), fov: lerp(k[i - 1].fov, k[i].fov, t), roll: lerp(R(k[i - 1]), R(k[i]), t) };
   }
   // past the last key (the dissolve into a glide): keep going at the last segment's end speed
   const l = k[k.length - 1], p = k[k.length - 2], e = l.e ?? "s";
-  if (!p || e === "s" || e === "out") return { pos: l.pos, look: l.look, fov: l.fov };
-  const v = EASE_D[e](1) * (f - at(l.t)) / (at(l.t) - at(p.t));
-  return { pos: lerp3(l.pos, lerp3(p.pos, l.pos, 1 + v), 1), look: lerp3(l.look, lerp3(p.look, l.look, 1 + v), 1), fov: l.fov + (l.fov - p.fov) * v };
+  if (!p || e === "s" || e === "out") return { pos: l.pos, look: l.look, fov: l.fov, roll: R(l) };
+  const v = EASE_D[e](1) * (f - at(l)) / (at(l) - at(p));
+  return { pos: lerp3(l.pos, lerp3(p.pos, l.pos, 1 + v), 1), look: lerp3(l.look, lerp3(p.look, l.look, 1 + v), 1), fov: l.fov + (l.fov - p.fov) * v, roll: R(l) + (R(l) - R(p)) * v };
 };
 export const camAt = (id: number, f: number) => {
   const c = baseCam(id, f), w = whipYaw(id, f);
