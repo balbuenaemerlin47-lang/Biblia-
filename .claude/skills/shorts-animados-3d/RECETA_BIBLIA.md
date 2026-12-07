@@ -1,0 +1,50 @@
+# Receta fija: shorts bíblicos (aprobada con «David y Goliat» v3)
+
+Esta es la edición que el dueño del canal aprobó («ahora sí estamos hablando»). **Cada tema nuevo se hace igual**, sin
+preguntar de nuevo por estilo, ritmo o movimientos. La plantilla de código es `src/videos/david/` (cópiala a
+`src/videos/<tema>/` y cambia solo historia, personajes y escenario).
+
+## Formato
+- Vertical 1080x1920, 30 fps, 55-65 s, español neutro, voz ElevenLabs (George `JBFqnCBsd6RMkjVDRZzb`,
+  eleven_multilingual_v2, con timestamps). Gancho en las primeras palabras, sin saludos, sin «hola».
+- Guion de ~200 palabras con esta forma: gancho paradójico (1 frase) → contexto con 1-2 cifras → conflicto →
+  giro/acción → **dato curioso explicado con una comparación moderna** (escena aparte, p. ej. de noche) → remate que
+  vuelve al gancho. Cita la fuente bíblica en GUION.md.
+- 3-4 rótulos discretos arriba (cifras: lugar/fecha, peso, días, velocidad).
+- Antes del render final: mostrar guion + fotogramas de prueba y esperar OK.
+
+## Cámara (lo que hizo la diferencia en la v3)
+- Unos **7 movimientos cada 10 s** (referencia: 6). Cada toma tiene 3-6 claves (`{ f: W("palabra") ± n, pos, look, fov, roll, e }`),
+  ancladas a palabras.
+- **Golpes de zoom** (fov −8..−12 en 10-14 cuadros) en cada palabra fuerte del guion (cifras, nombres, el remate).
+- **Inclinación (roll)** de ±3..7° en casi todas las claves, cambiando de signo entre golpes.
+- Planos variados: primerísimo plano de cara, contrapicado a ras de suelo, objeto en detalle (quesos, piedras),
+  subida de pies a cabeza, sobre el hombro, grúa amplia sobre el ejército.
+- Cambios de toma: **deslizamiento** (la cámara sigue, 6 cuadros de fundido), **látigo** (paneo con desenfoque
+  horizontal) o **destello blanco** de 4 cuadros. Nunca fundidos lentos.
+- **Temblor** de imagen en cada impacto (signo alterno cada cuadro, 7-9 cuadros).
+- Comprueba sin renderizar: `node scripts/medir_camara.mjs src/videos/<tema>/story.ts` → objetivo: mueve ≥ 70 %,
+  mediana 4-5 px/f, picos ≤ ~80 px/f, ninguna toma «quieta» > 10 %. Ojo: `W("palabra", n)` cuenta apariciones;
+  un número mal puesto desordena las claves (síntoma: toma con mediana 0 o «quieta» alta).
+
+## Personajes (gestos en casi cada frase)
+- `act.ts`: una pista de «beats» por personaje: `[W(palabra) - 2, { expr, headTilt, tilt, look, wave, raise, hop }]`.
+  Cambio instantáneo 0-3 cuadros antes de la palabra. Cada frase del narrador sobre un personaje = un gesto nuevo.
+- Los que «hablan» en citas mueven la boca palabra por palabra (`mouthOpen(f, QUOTES.x)`).
+- Saltitos (`hop` 0.05-0.14 m) en alegría/sorpresa; brazo arriba (`wave`) en «Yo voy», victorias, saludos.
+- Grupos (filas de soldados, multitudes) reaccionan al mismo beat con desfase de 0-3 cuadros y lado alterno.
+- Caminar con rebote (bob 3.5 %/2.4 %), corredores rápidos con brazos agitados. Parpadeos cada 0.5-2.3 s.
+
+## Luz y color
+- Arco del día por toma (`timeOf`): mañana cálida → día → mediodía duro (conflicto) → noche (dato curioso) →
+  atardecer dorado (victoria/final). Grade con más contraste (GRADE_DAY3 / GRADE_DUEL).
+- Escenario lleno: arbustos, rocas, estandartes, fogatas con humo, campamentos; hierba sin repetición visible.
+
+## Sonido y entrega
+- `scripts/voz_corrida.py` (recorta pausas), `scripts/sonido_<tema>.py` (música + efectos anclados a palabras:
+  whoosh en cada cambio de toma, golpes en impactos), `scripts/mezcla_<tema>.sh` (−14 LUFS, −1.5 dBTP).
+- Render: `REMOTION_CHROME=/opt/pw-browsers/chromium_headless_shell bash scripts/render_paralelo.sh <Comp> <cuadros> 6 out/video.mp4`
+  (lánzalo en segundo plano con timeout largo; si se corta, vuelve a renderizar solo los tramos que faltan).
+- Mezcla final con ffmpeg (`-fps_mode passthrough`, CRF 19-20, < 100 MB) en `salidas/<tema>.mp4`, push a la rama.
+- Entregar también: título (3 opciones), descripción con cita bíblica y pregunta para comentarios, 8 hashtags
+  (#Shorts primero) y portada vertical 1080x1920 con el gancho en texto grande (Inter Display Black, borde negro).

@@ -9,6 +9,8 @@ description: >-
 
 # Shorts animados 3D (three.js + Remotion)
 
+> **Shorts bíblicos de este canal:** usa la receta aprobada en [RECETA_BIBLIA.md](RECETA_BIBLIA.md) y la plantilla `src/videos/david/`.
+
 ## Primero: elige el estilo y acompaña a la persona
 
 Cuando alguien abra la skill por primera vez o no haya elegido un estilo, explica de forma breve que este paquete incluye dos caminos y muestra los dos ejemplos **antes de pedir que elija**:
