@@ -14,7 +14,7 @@ src = open(f"{d}/story.ts").read()
 starts = []
 for m in re.finditer(r"\{ start: (0|W\(\"([^\"]+)\"(?:, (\d))?\)(?: - (\d+))?)", src):
     starts.append(0 if m.group(1) == "0" else wf(m.group(2), int(m.group(3) or 1)) - int(m.group(4) or 0))
-total = round(W[-1]["e"] * 30) + 8
+total = round(W[-1]["e"] * 30) + 3
 for i, a in enumerate(starts):
     b = starts[i + 1] if i + 1 < len(starts) else total
     print(i + 1, a, b, "mid", (a + b) // 2)

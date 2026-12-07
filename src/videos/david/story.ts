@@ -24,7 +24,7 @@ export const W = (word: string, n = 1, end = false) => {
   throw new Error(`palabra no encontrada: ${word} #${n}`);
 };
 /** the video ends on the last word */
-export const TOTAL = Math.round(WORDS[WORDS.length - 1].e * FPS) + 8;
+export const TOTAL = Math.round(WORDS[WORDS.length - 1].e * FPS) + 3;
 
 // ---- shots: [first word, place]; camera keys at fractions t of the shot ----
 type Key = { t: number; pos: V3; look: V3; fov: number; glide?: boolean };
