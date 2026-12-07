@@ -1,9 +1,15 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Prueba } from "./videos/prueba/Prueba";
+import { AlexShort } from "./videos/alejandro/Alex";
+import { TOTAL as ALEX_TOTAL } from "./videos/alejandro/story";
+import { DavidShort } from "./videos/david/David";
+import { TOTAL as DAVID_TOTAL } from "./videos/david/story";
 // Registra cada short nuevo aquí, con su propio id.
 export const Root: React.FC = () => (
   <>
     <Composition id="Prueba" component={Prueba} durationInFrames={60} fps={30} width={1080} height={1920} />
+    <Composition id="Alejandro" component={AlexShort} durationInFrames={ALEX_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="David" component={DavidShort} durationInFrames={DAVID_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
