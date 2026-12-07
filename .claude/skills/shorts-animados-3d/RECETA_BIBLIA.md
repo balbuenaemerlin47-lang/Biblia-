@@ -57,3 +57,10 @@ preguntar de nuevo por estilo, ritmo o movimientos. La plantilla de código es `
 - **Fondo casi nítido:** desenfoque suave (`cInf` ≈ 3) y 0 en planos generales; nada de fondos muy borrosos.
 - Con varios personajes, que no queden en los bordes ni uno tapando a otro: comprobarlo proyectando sus cabezas
   (x, y normalizados en ±1) antes de renderizar, y revisar hojas de fotos de prueba.
+
+## Comprobaciones antes de entregar (errores del short de la Torre Eiffel)
+- **La voz debe durar lo mismo que palabras.json:** la duración de `voz.wav` ≈ fin de la última palabra. Si se usó
+  tempo en `voz_corrida.py`, el script ya acelera el audio; si no coinciden, el audio se desfasa y se corta al final.
+- **Nada de efectos de voz sintéticos** (oof, whoa, murmullo de gente/babble): suenan raros. Silbatos con tono real
+  (~2,6 kHz con trino), no con instrumentos musicales.
+- **Paredes que parpadean = dos caras en el mismo plano (z-fighting).** Si se mueve un edificio, recortar el vecino.

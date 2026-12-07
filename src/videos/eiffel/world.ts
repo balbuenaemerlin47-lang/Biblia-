@@ -283,13 +283,16 @@ export class World {
     const stoneM = lam({ color: "#d9cfb8" }), slateM = lam({ map: rep(roofHD("#5a6070", true), 3, 1) }), chimM = lam({ color: "#b9714e" });
     for (const s of [-1, 1]) for (let k = 0; k < 11; k++) {
       const zc = -70 + k * 12.4, police = s === 1 && Math.abs(zc - POLICE.z) < 6.5;
-      const z = police ? POLICE.z : zc, h = 18 + hh(k, s + 9) * 3, fac = lam({ map: hausFacade((police ? "P" : "") + k + (s > 0 ? "e" : "w"), 4, police) });
+      // a neighbour that overlaps the moved police block is trimmed, or the two fronts z-fight (flicker)
+      let z0 = zc - 6.1, z1 = zc + 6.1;
+      if (s === 1 && !police) { const p0 = POLICE.z - 6.1, p1 = POLICE.z + 6.1; if (z1 > p0 && z0 < p1) { if (zc > POLICE.z) z0 = p1; else z1 = p0; } }
+      if (z1 - z0 < 0.5) continue;
+      const z = police ? POLICE.z : (z0 + z1) / 2, dz = police ? 12.2 : z1 - z0, h = 18 + hh(k, s + 9) * 3, fac = lam({ map: hausFacade((police ? "P" : "") + k + (s > 0 ? "e" : "w"), 4, police) });
       const mats = [stoneM, stoneM, stoneM, stoneM, stoneM, stoneM];
       mats[s > 0 ? 1 : 0] = fac; // street face (-x for the east side, +x for the west side)
-      box(12, h, 12.2, mats, s * 18, h / 2, z, false);
-      const roofB = box(10.6, 3.6, 11.4, slateM, s * 18.4, h + 1.8, z, false); roofB.scale.set(1, 1, 1);
-      box(1.2, 2, 0.8, chimM, s * 20, h + 4, z + 3, false);
-      for (let d = -1; d <= 1; d += 2) box(1.1, 1.3, 1.2, slateM, s * 12.9, h + 1.4, z + d * 3, false); // dormers
+      box(12, h, dz, mats, s * 18, h / 2, z, false);
+      const roofB = box(10.6, 3.6, Math.max(0.5, dz - 0.8), slateM, s * 18.4, h + 1.8, z, false); roofB.scale.set(1, 1, 1);
+      if (dz > 8) { box(1.2, 2, 0.8, chimM, s * 20, h + 4, z + 3, false); for (let d = -1; d <= 1; d += 2) box(1.1, 1.3, 1.2, slateM, s * 12.9, h + 1.4, z + d * 3, false); } // dormers
     }
     // the café: awning, table and chairs; a green newspaper kiosk
     const awn = ctex("awning", 256, 256, (g) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#f4efe2" : "#b8262c"; g.fillRect(i * 32, 0, 32, 256); } });

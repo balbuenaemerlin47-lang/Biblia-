@@ -1,5 +1,5 @@
 # Acorta las pausas de la voz de ElevenLabs y escribe palabras.json con los tiempos nuevos.
-# Luego: ffmpeg -i voz.wav -af atempo=X y divide los tiempos entre X (opcional, ver --tempo).
+# Con un 5.º argumento X acelera la voz con atempo=X y divide los tiempos entre X (las dos cosas, siempre juntas).
 # uso: python3 -I scripts/voz_corrida.py voz_el.mp3 alineacion.json voz.wav palabras.json
 import json, subprocess, sys, wave
 import numpy as np
@@ -50,5 +50,8 @@ shift = lambda t: t - sum(max(0, min(t, e) - s) for s, e in cuts)
 for w in words: w["s"], w["e"] = round(shift(w["s"]) / TEMPO, 3), round(shift(w["e"]) / TEMPO, 3)
 with wave.open(out_wav, "wb") as f:
     f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes(np.clip(b, -32768, 32767).astype(np.int16).tobytes())
+if TEMPO != 1.0:  # the word times were divided by TEMPO: the audio MUST be sped up the same, or it drifts and gets cut
+    tmp = out_wav + ".tmp.wav"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out_wav, "-af", f"atempo={TEMPO}", "-ar", str(SR), tmp], check=True)
+    import os; os.replace(tmp, out_wav)
 json.dump(words, open(out_json, "w"), ensure_ascii=False, indent=0)
 print(len(words), "palabras;", len(cuts), "pausas recortadas;", round(len(a) / SR, 2), "->", round(len(b) / SR, 2), "s;", round(len(words) / (len(b) / SR), 2), "palabras/s")

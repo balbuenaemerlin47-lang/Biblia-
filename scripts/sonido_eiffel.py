@@ -135,11 +135,6 @@ put(mus, I.glock(m2f(81), 0.6, r, 2.0), tApr + 0.6, -10)
 for (a, b) in [(0, tImp), (tMas, tUno), (tLo, tAsi), (tAsi, tAnos)]:
     put(fx, G.breeze(b - a, r, 0.6), a, -14)
     put(fx, G.bird_chirps(b - a, r, 0.25), a, -20, pan=0.4)
-    for k in range(5):
-        put(fx, G.babble(b - a, r, 120 * r.uniform(0.85, 1.25), r.uniform(0.95, 1.15), r.uniform(3.6, 4.8), r.uniform(0.4, 0.7)), a, -30, pan=r.uniform(-0.8, 0.8))
-# hotel murmur
-for k in range(6):
-    put(fx, G.babble(tUno - tHotel, r, 115 * r.uniform(0.85, 1.25), r.uniform(0.95, 1.15), r.uniform(3.6, 4.8), r.uniform(0.4, 0.7)), tHotel, -30, pan=r.uniform(-0.8, 0.8))
 # camera whooshes on every cut
 for w0 in [tParis, tImp, tHotel, tMas, tUno, T("el", 4), tPois2, tPaga, tY6, tLo, tAsi, tEsta, tAnos, tCuando]:
     put(fx, G.whoosh(0.7, r, peak=0.35), w0 - 0.35, -13)
@@ -148,11 +143,6 @@ put(fx, G.whoosh(0.4, r, peak=0.1, f_lo=1500, f_hi=6000, tail=0.1), T("periódic
 for t0 in [T("falsos") + 0.07, T("gobierno") + 0.13]:
     put(fx, G.hammer_hit(r, 1.0), t0, -3); put(fx, G.push_thump(r), t0, -6)
 for k in range(6): put(fx, G.whoosh(0.18, r, peak=0.05, f_lo=1800, f_hi=6000, tail=0.05), T("cita") - 0.07 + k * 0.067, -16)
-# gasps on «desmontar»
-for k in range(5): put(fx, G.oof(r, "oof", base=r.uniform(100, 160), scale=r.uniform(0.9, 1.1)), tDesm + r.uniform(0, 0.12), -16, pan=r.uniform(-0.6, 0.6))
-# Poisson's laugh, the nervous gulp
-put(fx, G.whoa(r, base=110), T("costa") + 0.05, -14)
-put(fx, G.oof(r, "oof", base=130), tNerv + 0.3, -16)
 # the envelope passing, the cash landing
 put(fx, G.whoosh(0.5, r, peak=0.2, f_lo=900, f_hi=4000, tail=0.1), tPaga + 0.13, -12)
 put(fx, G.push_thump(r), tCash, -2); put(fx, G.rattle(0.4, r), tCash + 0.02, -12)
@@ -164,7 +154,15 @@ put(fx, G.breeze(tLo - tY6, r, 0.9), tY6, -16)
 for k in range(int((T("policía") - T("Poisson", 3)) / 0.45)):
     put(fx, G.stroll_step(r), T("Poisson", 3) - 0.1 + k * 0.45, -14)
 # police whistle, Lustig running
-put(fx, I.fife(m2f(98), 0.35, 0.9, r), tDen2 + 0.2, -10); put(fx, I.fife(m2f(98), 0.7, 0.9, r), tDen2 + 0.65, -10)
+def police_whistle(dur):
+    # a real pea whistle: a ~2.6 kHz tone warbled by the pea (~30 Hz), breathy noise, soft attack and release
+    t = np.arange(int(dur * SR)) / SR
+    f = 2600 + 120 * np.sin(2 * np.pi * 31 * t)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.75 + 0.25 * np.sin(2 * np.pi * 31 * t))
+    noise = hp(lp(r.standard_normal(len(t)), 4000), 1800) * 0.12
+    env = np.minimum(1, t / 0.03) * np.minimum(1, (dur - t) / 0.06)
+    return (tone * 0.5 + noise) * env
+put(fx, police_whistle(0.3), tDen2 + 0.2, -16); put(fx, police_whistle(0.6), tDen2 + 0.6, -16)
 for k in range(int((tAnos - tEsc + 0.3) / 0.16)):
     put(fx, G.stroll_step(r, 0.2), tEsc - 0.3 + k * 0.16, -10)
 put(fx, G.whoosh(0.5, r, peak=0.3, f_lo=200, f_hi=1500), tAnos - 0.35, -8)
