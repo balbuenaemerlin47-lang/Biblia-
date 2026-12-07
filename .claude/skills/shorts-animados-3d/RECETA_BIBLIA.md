@@ -48,3 +48,12 @@ preguntar de nuevo por estilo, ritmo o movimientos. La plantilla de código es `
 - Mezcla final con ffmpeg (`-fps_mode passthrough`, CRF 19-20, < 100 MB) en `salidas/<tema>.mp4`, push a la rama.
 - Entregar también: título (3 opciones), descripción con cita bíblica y pregunta para comentarios, 8 hashtags
   (#Shorts primero) y portada vertical 1080x1920 con el gancho en texto grande (Inter Display Black, borde negro).
+
+## Encuadre y nitidez (corrección del short de la Torre Eiffel)
+- **Nunca cortar caras.** Ningún encuadre de personaje puede ser más estrecho que ~1,05 m (el doble de una cabeza):
+  `story.ts` aplica `guard()` a cada clave (`MINW = 1.05`), que aleja la cámara si hace falta. Solo los insertos de
+  objetos (periódico, carta, maleta, certificado) llevan `ins: true` y quedan libres.
+- Como el canal de referencia: planos enteros o medios, la cabeza ocupa como máximo la mitad del ancho.
+- **Fondo casi nítido:** desenfoque suave (`cInf` ≈ 3) y 0 en planos generales; nada de fondos muy borrosos.
+- Con varios personajes, que no queden en los bordes ni uno tapando a otro: comprobarlo proyectando sus cabezas
+  (x, y normalizados en ±1) antes de renderizar, y revisar hojas de fotos de prueba.

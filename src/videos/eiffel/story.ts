@@ -26,7 +26,7 @@ export const W = (word: string, n = 1, end = false) => {
 export const TOTAL = Math.round(WORDS[WORDS.length - 1].e * FPS) + 30;
 
 type Ease = "s" | "in" | "out" | "lin";
-type Key = { t?: number; f?: number; pos: V3; look: V3; fov: number; roll?: number; e?: Ease };
+type Key = { t?: number; f?: number; pos: V3; look: V3; fov: number; roll?: number; e?: Ease; ins?: boolean }; // ins = insert of a prop (no framing guard)
 export type Place = "calle" | "oficina" | "hotel" | "tren" | "capone" | "celda";
 export type Enter = "glide" | "whip" | "flash";
 export type ShotDef = { id: number; a: number; b: number; place: Place; keys: Key[]; enter: Enter; dir: number };
@@ -62,20 +62,20 @@ const RAW: { start: number; place: Place; enter?: Enter; dir?: number; keys: Key
     { f: W("París"), pos: [-3, 7.5, -62], look: [-4, 5, 40], fov: 50, roll: 3 },
     { f: W("Victor") - 4, pos: [-4.5, 4.2, -44], look: [-6.5, 2.4, -10], fov: 48, roll: 0, e: "lin" },
     { f: W("Lustig") + 8, pos: [-7.35, 1.55, -23.0], look: [-8, 1.5, -20], fov: 40, roll: -3, e: "out" },
-    { f: W("periódico") + 4, pos: [-7.75, 1.35, -21.9], look: [-8, 1.25, -20.3], fov: 32, roll: 2 },
-    { f: W("oxidada") + 4, pos: [-7.92, 1.2, -21.25], look: [-8, 1.16, -20.3], fov: 22, roll: -2 },
-    { f: W("mantenerla") + 2, pos: [-7.95, 1.2, -21.3], look: [-8, 1.15, -20.3], fov: 20, roll: -3, e: "lin" },
+    { f: W("periódico") + 4, pos: [-7.75, 1.35, -21.9], look: [-8, 1.3, -20.3], fov: 44, roll: 2 , ins: true },
+    { f: W("oxidada") + 4, pos: [-7.92, 1.2, -21.25], look: [-8, 1.16, -20.3], fov: 22, roll: -2 , ins: true },
+    { f: W("mantenerla") + 2, pos: [-7.95, 1.2, -21.3], look: [-8, 1.15, -20.3], fov: 20, roll: -3, e: "lin" , ins: true },
     { f: W("fortuna") + 2, pos: [-7.6, 1.62, -22.6], look: [-8, 1.68, -20], fov: 30, roll: 4 },
     { f: W("Imprime"), pos: [-7.55, 1.62, -22.7], look: [-8, 1.68, -20], fov: 27, roll: 5, e: "in" },
   ] },
   // 3 · Imprime papeles falsos ... cita a seis chatarreros: the office, the stamp slams twice (shake + punch), crane up
   // to the new "official", pull back over the six letters
   { start: W("Imprime"), place: "oficina", enter: "whip", dir: 1, keys: [
-    { f: W("Imprime"), pos: [199.1, 1.45, -0.7], look: [199.7, 0.82, 0.45], fov: 42, roll: 6 },
-    { f: W("falsos") - 2, pos: [199.35, 1.3, -0.35], look: [199.7, 0.82, 0.45], fov: 36, roll: 3, e: "lin" },
-    { f: W("falsos") + 6, pos: [199.4, 1.28, -0.3], look: [199.7, 0.82, 0.45], fov: 28, roll: -3 },
-    { f: W("gobierno") + 2, pos: [199.5, 1.26, -0.22], look: [199.7, 0.82, 0.45], fov: 26, roll: -4, e: "lin" },
-    { f: W("gobierno") + 8, pos: [199.55, 1.24, -0.2], look: [199.7, 0.82, 0.45], fov: 20, roll: 3 },
+    { f: W("Imprime"), pos: [199.1, 1.45, -0.7], look: [199.7, 0.82, 0.45], fov: 42, roll: 6 , ins: true },
+    { f: W("falsos") - 2, pos: [199.35, 1.3, -0.35], look: [199.7, 0.82, 0.45], fov: 36, roll: 3, e: "lin" , ins: true },
+    { f: W("falsos") + 6, pos: [199.4, 1.28, -0.3], look: [199.7, 0.82, 0.45], fov: 28, roll: -3 , ins: true },
+    { f: W("gobierno") + 2, pos: [199.5, 1.26, -0.22], look: [199.7, 0.82, 0.45], fov: 26, roll: -4, e: "lin" , ins: true },
+    { f: W("gobierno") + 8, pos: [199.55, 1.24, -0.2], look: [199.7, 0.82, 0.45], fov: 20, roll: 3 , ins: true },
     { f: W("pasar") + 8, pos: [199.3, 1.6, -1.8], look: [200.1, 1.68, 1.25], fov: 36, roll: -2 },
     { f: W("funcionario") + 4, pos: [199.55, 1.7, -1.4], look: [200.1, 1.7, 1.25], fov: 28, roll: 4 },
     { f: W("cita") + 2, pos: [199.0, 2.0, -2.2], look: [199.9, 1.0, 0.6], fov: 44, roll: -3 },
@@ -88,6 +88,7 @@ const RAW: { start: number; place: Place; enter?: Enter; dir?: number; keys: Key
     { f: W("elegante") + 6, pos: [399.0, 2.5, -4.6], look: [400.4, 1.2, 0.4], fov: 50, roll: 0 },
     { f: W("Les") - 2, pos: [399.6, 2.2, -4.2], look: [401.0, 1.2, 0.4], fov: 50, roll: 2, e: "lin" },
     { f: W("secreto") + 2, pos: [405.0, 1.7, -2.5], look: [404.1, 1.7, 0.1], fov: 30, roll: 5 },
+    { f: W("desmontar") - 3, pos: [405.0, 1.7, -2.5], look: [404.1, 1.7, 0.1], fov: 30, roll: 5 },
     { f: W("desmontar") + 4, pos: [400.6, 1.6, -3.0], look: [399.8, 1.5, 0.95], fov: 36, roll: -5 },
     { f: W("vender") + 2, pos: [400.2, 1.58, -2.8], look: [399.4, 1.5, 0.95], fov: 32, roll: -3, e: "lin" },
     { f: W("chatarra") + 6, pos: [398.8, 1.55, -2.7], look: [398.4, 1.5, 0.95], fov: 30, roll: 4 },
@@ -136,17 +137,17 @@ const RAW: { start: number; place: Place; enter?: Enter; dir?: number; keys: Key
     { f: W("Paga"), pos: [403.1, 1.5, -5.4], look: [403.5, 1.35, -0.4], fov: 38, roll: -4 },
     { f: W("soborno", 3) + 6, pos: [403.4, 1.5, -5.0], look: [403.5, 1.3, -0.4], fov: 35, roll: 2 },
     { f: W("paga", 2) - 2, pos: [403.45, 1.5, -4.9], look: [403.5, 1.3, -0.4], fov: 34, roll: 3, e: "lin" },
-    { f: W("torre", 4) + 6, pos: [403.4, 2.0, -3.8], look: [403.45, 1.0, -0.2], fov: 36, roll: -5 },
-    { f: W("y", 6), pos: [403.4, 2.05, -3.9], look: [403.45, 1.0, -0.2], fov: 38, roll: -6, e: "in" },
+    { f: W("torre", 4) + 6, pos: [403.45, 2.1, -4.3], look: [403.5, 1.1, -0.2], fov: 52, roll: -5 },
+    { f: W("y", 6), pos: [403.45, 2.15, -4.4], look: [403.5, 1.1, -0.2], fov: 54, roll: -6, e: "in" },
   ] },
   // 10 · y Lustig huye a Viena con una maleta llena de dinero: night train, push in, down to the money
   { start: W("y", 6), place: "tren", enter: "whip", dir: 1, keys: [
     { f: W("y", 6), pos: [600.9, 1.25, -1.9], look: [600.1, 1.0, 0.6], fov: 44, roll: 5 },
     { f: W("Viena") + 4, pos: [600.6, 1.2, -1.2], look: [600.25, 1.1, 0.5], fov: 34, roll: 0 },
-    { f: W("maleta") + 4, pos: [599.9, 1.05, -0.8], look: [599.45, 0.6, 0.5], fov: 34, roll: -4 },
-    { f: W("dinero") - 2, pos: [599.8, 1.0, -0.6], look: [599.45, 0.58, 0.5], fov: 30, roll: -3, e: "lin" },
-    { f: W("dinero") + 6, pos: [599.7, 0.95, -0.4], look: [599.45, 0.58, 0.5], fov: 21, roll: 5 },
-    { f: W("Lo", 2), pos: [599.7, 0.95, -0.38], look: [599.45, 0.58, 0.5], fov: 20, roll: 6, e: "lin" },
+    { f: W("maleta") + 4, pos: [599.9, 1.05, -0.8], look: [599.45, 0.6, 0.5], fov: 34, roll: -4 , ins: true },
+    { f: W("dinero") - 2, pos: [599.8, 1.0, -0.6], look: [599.45, 0.58, 0.5], fov: 30, roll: -3, e: "lin" , ins: true },
+    { f: W("dinero") + 6, pos: [599.7, 0.95, -0.4], look: [599.45, 0.58, 0.5], fov: 21, roll: 5 , ins: true },
+    { f: W("Lo", 2), pos: [599.7, 0.95, -0.38], look: [599.45, 0.58, 0.5], fov: 20, roll: 6, e: "lin" , ins: true },
   ] },
   // 11 · Lo increíble: Poisson nunca fue a la policía. Le daba demasiada vergüenza: the station, he walks up, stops,
   // turns away; punch on «vergüenza»
@@ -170,36 +171,48 @@ const RAW: { start: number; place: Place; enter?: Enter; dir?: number; keys: Key
   // Lustig bolts past the lens
   { start: W("Esta", 3), place: "calle", enter: "whip", dir: 1, keys: [
     { f: W("Esta", 3), pos: [6.2, 1.5, -44.5], look: [10.3, 1.6, -39.2], fov: 40, roll: -4 },
-    { f: W("comprador", 2) + 4, pos: [7.0, 1.55, -43.2], look: [9.9, 1.62, -39.6], fov: 30, roll: 0 },
-    { f: W("denunció", 2) + 2, pos: [7.6, 1.6, -42.4], look: [9.75, 1.66, -39.6], fov: 22, roll: 6 },
+    { f: W("comprador", 2) + 4, pos: [8.6, 1.55, -44.4], look: [10.2, 1.62, -39.0], fov: 34, roll: 0 },
+    { f: W("denunció", 2) + 2, pos: [9.0, 1.6, -43.4], look: [10.2, 1.66, -39.0], fov: 30, roll: 6 },
     { f: W("escapó") + 4, pos: [6.6, 1.5, -40.5], look: [5.2, 1.4, -33], fov: 40, roll: -3 },
     { f: W("Años"), pos: [6.5, 1.4, -41.0], look: [5.4, 1.3, -35], fov: 46, roll: -8, e: "in" },
   ] },
   // 14 · Años después estafó hasta a Al Capone: night office, the gangster across the desk, punch on «Capone»
   { start: W("Años"), place: "capone", enter: "flash", keys: [
-    { f: W("Años"), pos: [802.2, 1.5, -3.6], look: [800.6, 1.4, 0.6], fov: 40, roll: 4 },
-    { f: W("estafó") + 4, pos: [801.9, 1.5, -3.2], look: [800.5, 1.45, 0.6], fov: 34, roll: -2 },
-    { f: W("Al") - 2, pos: [801.5, 1.55, -2.6], look: [800.2, 1.6, 1.3], fov: 32, roll: -3, e: "lin" },
-    { f: W("Capone") + 6, pos: [800.7, 1.65, -1.6], look: [800.05, 1.65, 1.3], fov: 26, roll: 5 },
-    { f: W("Cuando"), pos: [800.68, 1.65, -1.55], look: [800.05, 1.65, 1.3], fov: 24, roll: 6, e: "in" },
+    { f: W("Años"), pos: [802.4, 1.6, -4.0], look: [800.9, 1.4, 0.4], fov: 46, roll: 4 },
+    { f: W("estafó") + 4, pos: [802.1, 1.55, -3.6], look: [800.8, 1.45, 0.4], fov: 42, roll: -2 },
+    { f: W("Al") - 2, pos: [801.7, 1.55, -2.8], look: [800.45, 1.6, 1.3], fov: 32, roll: -3, e: "lin" },
+    { f: W("Capone") + 6, pos: [799.3, 1.65, -1.7], look: [800.05, 1.65, 1.3], fov: 26, roll: 5 },
+    { f: W("Cuando"), pos: [799.32, 1.65, -1.65], look: [800.05, 1.65, 1.3], fov: 24, roll: 6, e: "in" },
   ] },
   // 15 · Cuando murió en prisión ... «vendedor aprendiz»: the cell, then into the death certificate, punch on the word
   { start: W("Cuando"), place: "celda", enter: "whip", dir: -1, keys: [
-    { f: W("Cuando"), pos: [1001.6, 1.6, -3.6], look: [1000.2, 1.1, 0.6], fov: 44, roll: -4 },
-    { f: W("prisión") + 6, pos: [1000.7, 1.35, -2.7], look: [999.7, 1.0, 0.5], fov: 34, roll: 2 },
-    { f: W("certificado") - 2, pos: [1001.1, 1.4, -2.6], look: [1001.3, 1.25, 0.9], fov: 40, roll: -2, e: "lin" },
-    { f: W("defunción") + 4, pos: [1001.3, 1.25, -1.9], look: [1001.3, 1.2, 0.93], fov: 36, roll: 3 },
-    { f: W("profesión") + 4, pos: [1001.3, 1.17, -1.4], look: [1001.3, 1.13, 0.93], fov: 30, roll: -3 },
-    { f: W("vendedor") - 2, pos: [1001.3, 1.16, -1.25], look: [1001.3, 1.13, 0.93], fov: 30, roll: -3, e: "lin" },
-    { f: W("aprendiz") + 4, pos: [1001.3, 1.14, -1.0], look: [1001.3, 1.13, 0.93], fov: 30, roll: 3 },
-    { t: 1, pos: [1001.3, 1.14, -0.92], look: [1001.3, 1.13, 0.93], fov: 29, roll: 4, e: "lin" },
+    { f: W("Cuando"), pos: [1002.2, 1.6, -3.6], look: [1000.2, 1.25, 0.6], fov: 44, roll: -4 },
+    { f: W("prisión") + 6, pos: [1001.9, 1.4, -2.7], look: [999.7, 1.2, 0.5], fov: 38, roll: 2 },
+    { f: W("certificado") - 2, pos: [1001.1, 1.4, -2.6], look: [1001.3, 1.25, 0.9], fov: 40, roll: -2, e: "lin" , ins: true },
+    { f: W("defunción") + 4, pos: [1001.3, 1.25, -1.9], look: [1001.3, 1.2, 0.93], fov: 36, roll: 3 , ins: true },
+    { f: W("profesión") + 4, pos: [1001.3, 1.17, -1.4], look: [1001.3, 1.13, 0.93], fov: 30, roll: -3 , ins: true },
+    { f: W("vendedor") - 2, pos: [1001.3, 1.16, -1.25], look: [1001.3, 1.13, 0.93], fov: 30, roll: -3, e: "lin" , ins: true },
+    { f: W("aprendiz") + 4, pos: [1001.3, 1.14, -1.0], look: [1001.3, 1.13, 0.93], fov: 30, roll: 3 , ins: true },
+    { t: 1, pos: [1001.3, 1.14, -0.92], look: [1001.3, 1.13, 0.93], fov: 29, roll: 4, e: "lin", ins: true },
   ] },
 ];
+// ---- framing guard (measured on the reference sheets): a character's head never takes more than ~half the frame
+// width, so no key may frame narrower than MINW metres at its look point (heads are ~0.5 m wide); the camera is pulled
+// back along its line of sight instead (punch-ins then become telephoto). Props (ins) are exempt.
+const MINW = 1.05, ASPECT = 9 / 16;
+const guard = (k: Key): Key => {
+  if (k.ins) return k;
+  const d = Math.hypot(k.pos[0] - k.look[0], k.pos[1] - k.look[1], k.pos[2] - k.look[2]);
+  const need = MINW / (2 * Math.tan((k.fov * Math.PI) / 360) * ASPECT);
+  if (d >= need) return k;
+  const q = need / d;
+  return { ...k, pos: [k.look[0] + (k.pos[0] - k.look[0]) * q, k.look[1] + (k.pos[1] - k.look[1]) * q, k.look[2] + (k.pos[2] - k.look[2]) * q] };
+};
 export const XFADE = 6;
 export const SHOTS: ShotDef[] = RAW.map((r, i) => {
   const nx = RAW[i + 1];
   return { id: i + 1, a: r.start, b: nx ? nx.start + (nx.enter === "glide" ? XFADE : 0) : TOTAL, place: r.place,
-    keys: r.keys, enter: r.enter ?? "flash", dir: r.dir ?? 1 };
+    keys: r.keys.map(guard), enter: r.enter ?? "flash", dir: r.dir ?? 1 };
 });
 const EASE: Record<Ease, (u: number) => number> = { s: smoother, in: (u) => u * u, out: (u) => 1 - (1 - u) * (1 - u), lin: (u) => u };
 const EASE_D: Record<Ease, (u: number) => number> = { s: (u) => 30 * u * u * (1 - u) * (1 - u), in: (u) => 2 * u, out: (u) => 2 * (1 - u), lin: () => 1 };
@@ -263,14 +276,11 @@ export const worldF = (f: number) => f;
 export const dofAt = (id: number, f: number): { cInf: number; focus?: V3 } => {
   const S = SHOTS[id - 1], u = (f - S.a) / (S.b - S.a);
   switch (id) {
-    case 1: return u > 0.3 && u < 0.7 ? { cInf: 0 } : { cInf: 12, focus: [1.2, 1.7, 4] };
-    case 2: return u < 0.3 ? { cInf: 0 } : { cInf: 12 };
+    case 1: return u > 0.3 && u < 0.7 ? { cInf: 0 } : { cInf: 3 };
+    case 2: return u < 0.3 ? { cInf: 0 } : { cInf: 3 };
     case 5: return { cInf: 0 };
-    case 11: return u < 0.3 ? { cInf: 4 } : { cInf: 11 };
-    case 12: return { cInf: 4 };
-    case 13: return { cInf: 6 };
-    case 15: return u < 0.3 ? { cInf: 8 } : { cInf: 10, focus: [1001.3, 1.2, 0.93] };
-    default: return { cInf: 11 };
+    case 15: return u < 0.3 ? { cInf: 2 } : { cInf: 3, focus: [1001.3, 1.2, 0.93] };
+    default: return { cInf: 3 };
   }
 };
 export const gait = (t: number, hz: number) => Math.floor(((((t * hz) % 1) + 1) % 1) * 8) / 8;
