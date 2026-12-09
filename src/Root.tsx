@@ -9,6 +9,8 @@ import { EiffelShort } from "./videos/eiffel/Eiffel";
 import { TOTAL as EIFFEL_TOTAL } from "./videos/eiffel/story";
 import { TitanicShort } from "./videos/titanic/Titanic";
 import { TOTAL as TITANIC_TOTAL } from "./videos/titanic/story";
+import { GedeonShort } from "./videos/gedeon/Gedeon";
+import { TOTAL as GEDEON_TOTAL } from "./videos/gedeon/story";
 // Registra cada short nuevo aquí, con su propio id.
 export const Root: React.FC = () => (
   <>
@@ -16,6 +18,7 @@ export const Root: React.FC = () => (
     <Composition id="Alejandro" component={AlexShort} durationInFrames={ALEX_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Eiffel" component={EiffelShort} durationInFrames={EIFFEL_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Titanic" component={TitanicShort} durationInFrames={TITANIC_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="Gedeon" component={GedeonShort} durationInFrames={GEDEON_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="David" component={DavidShort} durationInFrames={DAVID_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
