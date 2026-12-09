@@ -88,7 +88,7 @@ export const Montaje: React.FC<MontajeProps> = (p) => {
         const n = Math.ceil(rot.texto.length * clamp(u / escribir));
         const cursor = u < escribir + 0.6 && Math.floor(t * 3) % 2 === 0;
         return (
-          <div style={{position: 'absolute', left: 90, right: 90, top: p.yRotulo ?? 900, textAlign: 'center', transform: 'translateY(-50%)'}}>
+          <div style={{position: 'absolute', left: 90, right: 90, top: p.yRotulo ?? 1420, textAlign: 'center', transform: 'translateY(-50%)'}}>
             <span
               style={{
                 ...LETRA,

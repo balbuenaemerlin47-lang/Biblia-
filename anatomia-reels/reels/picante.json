@@ -1,226 +1,227 @@
 {
- "tipo": "montaje",
- "titulo": "El picante: calor que no existe",
- "duracion": 31.5,
- "fps": 30,
- "voz": "picante/voz.mp3",
- "escenas": [
-  {
-   "src": "picante/escena1.mp4",
-   "t0": 0,
-   "t1": 5,
-   "velocidad": 0.806
-  },
-  {
-   "src": "picante/escena2.mp4",
-   "t0": 5,
-   "t1": 9.1,
-   "velocidad": 0.983
-  },
-  {
-   "src": "picante/escena3.mp4",
-   "t0": 9.1,
-   "t1": 13.65,
-   "velocidad": 0.886
-  },
-  {
-   "src": "picante/escena4.mp4",
-   "t0": 13.65,
-   "t1": 16.9,
-   "velocidad": 1
-  },
-  {
-   "src": "picante/escena5.mp4",
-   "t0": 16.9,
-   "t1": 20.35,
-   "velocidad": 1
-  },
-  {
-   "src": "picante/escena6.mp4",
-   "t0": 20.35,
-   "t1": 23.7,
-   "velocidad": 1
-  },
-  {
-   "src": "picante/escena7.mp4",
-   "t0": 23.7,
-   "t1": 28.1,
-   "velocidad": 0.916
-  },
-  {
-   "src": "picante/escena8.mp4",
-   "t0": 28.1,
-   "t1": 31.5,
-   "velocidad": 1.3
-  }
- ],
- "palabras": [],
- "rotulos": [
-  {
-   "t0": 0.15,
-   "t1": 3.15,
-   "texto": "CADA VEZ QUE COMES PICANTE"
-  },
-  {
-   "t0": 5.15,
-   "t1": 8.15,
-   "texto": "LA CAPSAICINA"
-  },
-  {
-   "t0": 9.25,
-   "t1": 12.25,
-   "texto": "LOS RECEPTORES TRPV1"
-  },
-  {
-   "t0": 13.8,
-   "t1": 16.8,
-   "texto": "SE ACTIVAN CON EL CALOR"
-  },
-  {
-   "t0": 17.049999999999997,
-   "t1": 20.05,
-   "texto": "EL CEREBRO LO LEE COMO ARDOR"
-  },
-  {
-   "t0": 20.5,
-   "t1": 23.5,
-   "texto": "SUDOR, MOCOS Y ROJEZ"
-  },
-  {
-   "t0": 23.849999999999998,
-   "t1": 26.85,
-   "texto": "LA LECHE ALIVIA MÁS QUE EL AGUA"
-  },
-  {
-   "t0": 28.25,
-   "t1": 31.25,
-   "texto": "¿QUÉ QUIERES SABER?"
-  }
- ],
- "flashes": [
-  5,
-  9.1,
-  13.65,
-  16.9,
-  20.35,
-  23.7,
-  28.1
- ],
- "golpes": [
-  3.45,
-  12.4,
-  19.55
- ],
- "sonidos": [
-  {
-   "t": 0,
-   "tipo": "drone",
-   "vol": 0.22
-  },
-  {
-   "t": 4.7,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 8.799999999999999,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 13.35,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 16.599999999999998,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 20.05,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 23.4,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 27.8,
-   "tipo": "whoosh",
-   "vol": 0.35
-  },
-  {
-   "t": 5,
-   "tipo": "boom",
-   "vol": 0.35
-  },
-  {
-   "t": 3.45,
-   "tipo": "boom",
-   "vol": 0.45
-  },
-  {
-   "t": 12.4,
-   "tipo": "ping",
-   "vol": 0.35
-  },
-  {
-   "t": 19.55,
-   "tipo": "zap",
-   "vol": 0.4
-  },
-  {
-   "t": 28.1,
-   "tipo": "boom",
-   "vol": 0.35
-  },
-  {
-   "t": 30.03,
-   "tipo": "clac",
-   "vol": 0.35
-  },
-  {
-   "t": 0.15,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 5.15,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 9.25,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 13.8,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 17.049999999999997,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 20.5,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 23.849999999999998,
-   "tipo": "teclas",
-   "vol": 0.22
-  },
-  {
-   "t": 28.25,
-   "tipo": "teclas",
-   "vol": 0.22
-  }
- ]
+  "tipo": "montaje",
+  "titulo": "El picante: calor que no existe",
+  "duracion": 31.5,
+  "fps": 30,
+  "voz": "picante/voz.mp3",
+  "escenas": [
+    {
+      "src": "picante/escena1.mp4",
+      "t0": 0,
+      "t1": 5,
+      "velocidad": 0.806
+    },
+    {
+      "src": "picante/escena2.mp4",
+      "t0": 5,
+      "t1": 9.1,
+      "velocidad": 0.983
+    },
+    {
+      "src": "picante/escena3.mp4",
+      "t0": 9.1,
+      "t1": 13.65,
+      "velocidad": 0.886
+    },
+    {
+      "src": "picante/escena4.mp4",
+      "t0": 13.65,
+      "t1": 16.9,
+      "velocidad": 1
+    },
+    {
+      "src": "picante/escena5.mp4",
+      "t0": 16.9,
+      "t1": 20.35,
+      "velocidad": 1
+    },
+    {
+      "src": "picante/escena6.mp4",
+      "t0": 20.35,
+      "t1": 23.7,
+      "velocidad": 1
+    },
+    {
+      "src": "picante/escena7.mp4",
+      "t0": 23.7,
+      "t1": 28.1,
+      "velocidad": 0.916
+    },
+    {
+      "src": "picante/escena8.mp4",
+      "t0": 28.1,
+      "t1": 31.5,
+      "velocidad": 1.3
+    }
+  ],
+  "palabras": [],
+  "rotulos": [
+    {
+      "t0": 0.15,
+      "t1": 3.15,
+      "texto": "CADA VEZ QUE COMES PICANTE"
+    },
+    {
+      "t0": 5.15,
+      "t1": 8.15,
+      "texto": "LA CAPSAICINA"
+    },
+    {
+      "t0": 9.25,
+      "t1": 12.25,
+      "texto": "LOS RECEPTORES TRPV1"
+    },
+    {
+      "t0": 13.8,
+      "t1": 16.8,
+      "texto": "SE ACTIVAN CON EL CALOR"
+    },
+    {
+      "t0": 17.049999999999997,
+      "t1": 20.05,
+      "texto": "EL CEREBRO LO LEE COMO ARDOR"
+    },
+    {
+      "t0": 20.5,
+      "t1": 23.5,
+      "texto": "SUDOR, MOCOS Y ROJEZ"
+    },
+    {
+      "t0": 23.849999999999998,
+      "t1": 26.85,
+      "texto": "LA LECHE ALIVIA MÁS QUE EL AGUA"
+    },
+    {
+      "t0": 28.25,
+      "t1": 31.25,
+      "texto": "¿QUÉ QUIERES SABER?"
+    }
+  ],
+  "flashes": [
+    5,
+    9.1,
+    13.65,
+    16.9,
+    20.35,
+    23.7,
+    28.1
+  ],
+  "golpes": [
+    3.45,
+    12.4,
+    19.55
+  ],
+  "sonidos": [
+    {
+      "t": 0,
+      "tipo": "drone",
+      "vol": 0.22
+    },
+    {
+      "t": 4.7,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 8.799999999999999,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 13.35,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 16.599999999999998,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 20.05,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 23.4,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 27.8,
+      "tipo": "whoosh",
+      "vol": 0.35
+    },
+    {
+      "t": 5,
+      "tipo": "boom",
+      "vol": 0.35
+    },
+    {
+      "t": 3.45,
+      "tipo": "boom",
+      "vol": 0.45
+    },
+    {
+      "t": 12.4,
+      "tipo": "ping",
+      "vol": 0.35
+    },
+    {
+      "t": 19.55,
+      "tipo": "zap",
+      "vol": 0.4
+    },
+    {
+      "t": 28.1,
+      "tipo": "boom",
+      "vol": 0.35
+    },
+    {
+      "t": 30.03,
+      "tipo": "clac",
+      "vol": 0.35
+    },
+    {
+      "t": 0.15,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 5.15,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 9.25,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 13.8,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 17.049999999999997,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 20.5,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 23.849999999999998,
+      "tipo": "teclas",
+      "vol": 0.22
+    },
+    {
+      "t": 28.25,
+      "tipo": "teclas",
+      "vol": 0.22
+    }
+  ],
+  "yRotulo": 1420
 }
