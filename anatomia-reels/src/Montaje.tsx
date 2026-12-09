@@ -22,6 +22,7 @@ export type MontajeProps = {
   colorSubtitulo?: string;
   ySubtitulo?: number;
   yRotulo?: number;
+  tamRotulo?: number;
 };
 
 const Clip: React.FC<{e: Escena; fps: number}> = ({e, fps}) => {
@@ -81,24 +82,28 @@ export const Montaje: React.FC<MontajeProps> = (p) => {
       {/* viñeta suave para que el texto se lea sobre cualquier clip */}
       <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%)'}} />
       {rot && (() => {
+        // Texto que se escribe letra por letra, como en un teclado, con cursor parpadeante.
         const u = t - rot.t0;
-        const pop = u < 0.14 ? 0.75 + 0.33 * (u / 0.14) : 1 + 0.08 * Math.exp(-(u - 0.14) * 12) * Math.cos((u - 0.14) * 28);
+        const escribir = Math.min(1.1, rot.texto.length * 0.045);
+        const n = Math.ceil(rot.texto.length * clamp(u / escribir));
+        const cursor = u < escribir + 0.6 && Math.floor(t * 3) % 2 === 0;
         return (
-          <div style={{position: 'absolute', left: 70, right: 70, top: p.yRotulo ?? 900, textAlign: 'center', transform: 'translateY(-50%)'}}>
+          <div style={{position: 'absolute', left: 90, right: 90, top: p.yRotulo ?? 900, textAlign: 'center', transform: 'translateY(-50%)'}}>
             <span
               style={{
                 ...LETRA,
-                display: 'inline-block',
                 whiteSpace: 'normal',
-                fontSize: 50,
-                lineHeight: 1.18,
-                letterSpacing: '0.06em',
-                transform: `scale(${pop})`,
-                opacity: clamp((rot.t1 - t) / 0.15) * clamp(u / 0.05),
-                textShadow: '0 0 6px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.85), 0 0 28px rgba(0,0,0,0.5)',
+                fontSize: p.tamRotulo ?? 40,
+                lineHeight: 1.25,
+                letterSpacing: '0.07em',
+                opacity: clamp((rot.t1 - t) / 0.2),
+                textShadow: '0 0 6px rgba(0,0,0,0.95), 0 2px 12px rgba(0,0,0,0.85), 0 0 24px rgba(0,0,0,0.5)',
               }}
             >
-              {rot.texto}
+              {rot.texto.slice(0, n)}
+              <span style={{opacity: cursor && n < rot.texto.length ? 1 : 0, marginLeft: -8, marginRight: -6}}>|</span>
+              {/* el resto va invisible para que el texto no se corra mientras se escribe */}
+              <span style={{opacity: 0}}>{rot.texto.slice(n)}</span>
             </span>
           </div>
         );

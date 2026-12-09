@@ -55,4 +55,12 @@ wav('drone', gen(36, (t) => {
   const env = Math.min(1, t / 2) * Math.min(1, (36 - t) / 2);
   return (Math.sin(2 * Math.PI * 55 * t) + 0.5 * Math.sin(2 * Math.PI * 82.4 * t + Math.sin(t * 0.5)) + 0.25 * Math.sin(2 * Math.PI * 110.3 * t)) * env * 0.5;
 }));
+wav('teclas', gen(1.2, (t) => {
+  // tecleo suave: un clic cada ~55 ms con pequeñas variaciones
+  const per = 0.055;
+  const u = t % per;
+  const k = Math.floor(t / per);
+  const amp = 0.55 + 0.45 * Math.abs(Math.sin(k * 12.9898));
+  return amp * (rnd() * 0.5 + Math.sin(2 * Math.PI * (1800 + (k % 5) * 160) * u)) * Math.exp(-u * 520);
+}));
 console.log('Sonidos listos en', out);
