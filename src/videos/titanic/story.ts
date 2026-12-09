@@ -119,6 +119,7 @@ const RAW: { start: number; place: Place; enter?: Enter; dir?: number; keys: Key
   { start: W("luego"), place: "cubierta", enter: "whip", dir: 1, keys: [
     { f: W("luego"), pos: [407.6, 1.8, 1.8], look: [405.2, 1.5, -2.2], fov: 44, roll: -3 },
     { f: W("tira") + 2, pos: [407.0, 1.7, 1.2], look: [405.2, 1.7, -2.2], fov: 36, roll: 3 },
+    { f: W("tira") + 11, pos: [406.7, 2.0, 0.6], look: [405.2, 1.6, -2.2], fov: 40, roll: 0 },
     { f: W("decenas") + 2, pos: [406.4, 3.0, -5.0], look: [405.4, -12, -12], fov: 46, roll: -4 },
     { f: W("gente") + 2, pos: [405.8, -13.5, -6.5], look: [405.6, -17.4, -13], fov: 40, roll: 4 },
     { f: W("algo") + 4, pos: [405.8, -13.6, -6.8], look: [405.6, -17.4, -13], fov: 36, roll: 6, e: "lin" },
