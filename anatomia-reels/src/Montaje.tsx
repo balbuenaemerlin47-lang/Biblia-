@@ -21,6 +21,7 @@ export type MontajeProps = {
   golpes?: number[];
   colorSubtitulo?: string;
   ySubtitulo?: number;
+  yRotulo?: number;
 };
 
 const Clip: React.FC<{e: Escena; fps: number}> = ({e, fps}) => {
@@ -78,26 +79,23 @@ export const Montaje: React.FC<MontajeProps> = (p) => {
         ))}
       </AbsoluteFill>
       {/* viñeta suave para que el texto se lea sobre cualquier clip */}
-      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)'}} />
+      <AbsoluteFill style={{background: 'linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%)'}} />
       {rot && (() => {
         const u = t - rot.t0;
         const pop = u < 0.14 ? 0.75 + 0.33 * (u / 0.14) : 1 + 0.08 * Math.exp(-(u - 0.14) * 12) * Math.cos((u - 0.14) * 28);
         return (
-          <div style={{position: 'absolute', left: 60, right: 60, top: 210, textAlign: 'center'}}>
+          <div style={{position: 'absolute', left: 70, right: 70, top: p.yRotulo ?? 900, textAlign: 'center', transform: 'translateY(-50%)'}}>
             <span
               style={{
                 ...LETRA,
                 display: 'inline-block',
                 whiteSpace: 'normal',
-                fontSize: 62,
-                lineHeight: 1.15,
-                letterSpacing: '0.04em',
-                padding: '14px 26px',
-                borderRadius: 18,
-                background: 'rgba(0,0,0,0.55)',
+                fontSize: 50,
+                lineHeight: 1.18,
+                letterSpacing: '0.06em',
                 transform: `scale(${pop})`,
                 opacity: clamp((rot.t1 - t) / 0.15) * clamp(u / 0.05),
-                textShadow: '0 3px 10px rgba(0,0,0,0.8)',
+                textShadow: '0 0 6px rgba(0,0,0,0.9), 0 2px 14px rgba(0,0,0,0.85), 0 0 28px rgba(0,0,0,0.5)',
               }}
             >
               {rot.texto}
@@ -109,14 +107,14 @@ export const Montaje: React.FC<MontajeProps> = (p) => {
         const u = t - palabra.t0;
         const pop = u < 0.09 ? 0.55 + 0.6 * (u / 0.09) : 1 + 0.15 * Math.exp(-(u - 0.09) * 18);
         return (
-          <div style={{position: 'absolute', left: 0, right: 0, top: p.ySubtitulo ?? 1200, textAlign: 'center'}}>
+          <div style={{position: 'absolute', left: 0, right: 0, top: p.ySubtitulo ?? 1500, textAlign: 'center'}}>
             <span
               style={{
                 fontFamily: "'Mont', 'Montserrat', sans-serif",
                 fontWeight: 900,
-                fontSize: palabra.destacar ? 118 : 100,
+                fontSize: palabra.destacar ? 80 : 68,
                 color: palabra.destacar ? '#FF8A1F' : color,
-                WebkitTextStroke: '12px black',
+                WebkitTextStroke: '9px black',
                 paintOrder: 'stroke fill',
                 textShadow: '0 8px 18px rgba(0,0,0,0.65)',
                 display: 'inline-block',
