@@ -2,3 +2,5 @@ node_modules/
 out/
 *.log
 public/sfx/
+# clips de video pesados del usuario (se quedan solo en local)
+public/*/escena*.mp4

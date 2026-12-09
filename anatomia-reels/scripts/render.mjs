@@ -14,6 +14,7 @@ for (const k of ['etiquetas', 'anillos', 'pulsos', 'lupas', 'contadores', 'const
 }
 reel.voz ??= '';
 reel.musica ??= '';
+const composicion = reel.tipo === 'montaje' ? 'Montaje' : 'Reel';
 const propsCompletas = `out/.${tema}.props.json`;
 fs.mkdirSync('out', {recursive: true});
 fs.writeFileSync(propsCompletas, JSON.stringify(reel));
@@ -31,7 +32,7 @@ if (resto.includes('--fotos')) {
   const fps = reel.fps ?? 30;
   for (let i = 0; i < 8; i++) {
     const f = Math.round(((reel.duracion * fps - 1) * (i + 0.5)) / 8);
-    run('npx', ['remotion', 'still', 'src/index.ts', 'Reel', `out/${tema}-${String(f).padStart(4, '0')}.jpg`, `--frame=${f}`, `--props=${propsCompletas}`, '--scale=0.5', ...extra]);
+    run('npx', ['remotion', 'still', 'src/index.ts', composicion, `out/${tema}-${String(f).padStart(4, '0')}.jpg`, `--frame=${f}`, `--props=${propsCompletas}`, '--scale=0.5', ...extra]);
   }
   process.exit(0);
 }
@@ -39,7 +40,7 @@ if (resto.includes('--fotos')) {
 const mudo = `out/${tema}.mudo.mp4`;
 // --solo-audio: rehace solo la mezcla de sonido usando el video ya renderizado.
 if (resto.includes('--solo-audio')) fs.renameSync(`out/${tema}.mp4`, mudo);
-else run('npx', ['remotion', 'render', 'src/index.ts', 'Reel', mudo, `--props=${propsCompletas}`, '--muted', ...extra, ...resto.filter((x) => x !== '--solo-audio')]);
+else run('npx', ['remotion', 'render', 'src/index.ts', composicion, mudo, `--props=${propsCompletas}`, '--muted', ...extra, ...resto.filter((x) => x !== '--solo-audio')]);
 
 // ---- Mezcla de audio con ffmpeg: voz al frente, música y efectos debajo (ducking bajo la voz) ----
 const entradas = [];

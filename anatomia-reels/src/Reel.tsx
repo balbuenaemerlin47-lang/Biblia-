@@ -28,7 +28,7 @@ const cargarFuente = () => {
   }
   return Promise.race([promesaFuente, new Promise((r) => setTimeout(r, 4000))]);
 };
-const useFuente = () => {
+export const useFuente = () => {
   const [handle] = useState(() => delayRender('fuente Montserrat'));
   useEffect(() => {
     cargarFuente().then(() => continueRender(handle));
@@ -36,7 +36,7 @@ const useFuente = () => {
 };
 
 const ACENTO = '#9fd0ff';
-const LETRA: React.CSSProperties = {
+export const LETRA: React.CSSProperties = {
   fontFamily: "'Mont', 'Montserrat', 'Arial Black', sans-serif",
   fontWeight: 900,
   textTransform: 'uppercase',

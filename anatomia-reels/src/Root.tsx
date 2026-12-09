@@ -1,11 +1,13 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {Reel} from './Reel';
+import {Montaje} from './Montaje';
 import type {Reel as ReelT} from './tipos';
 import cerebro from '../reels/cerebro.json';
 
 // Una sola composición. El reel a renderizar se pasa con --props=reels/<tema>.json
 export const Root: React.FC = () => (
+  <>
   <Composition
     id="Reel"
     component={Reel as unknown as React.FC<Record<string, unknown>>}
@@ -20,4 +22,19 @@ export const Root: React.FC = () => (
       return {fps, durationInFrames: Math.round(r.duracion * fps)};
     }}
   />
+  <Composition
+    id="Montaje"
+    component={Montaje as unknown as React.FC<Record<string, unknown>>}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={30}
+    defaultProps={{tipo: 'montaje', titulo: '', duracion: 1, escenas: []} as Record<string, unknown>}
+    calculateMetadata={({props}) => {
+      const r = props as unknown as {duracion: number; fps?: number};
+      const fps = r.fps ?? 30;
+      return {fps, durationInFrames: Math.round(r.duracion * fps)};
+    }}
+  />
+  </>
 );
