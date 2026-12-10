@@ -5,6 +5,9 @@ import json, subprocess, sys, wave
 import numpy as np
 src, ali, out_wav, out_json = sys.argv[1:5]
 TEMPO = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
+# pause kept after a sentence / inside one (s); VOZ_APRETADA=1 = no pauses at all (only a breath between sentences)
+import os as _os
+KEEP_END, KEEP_MID = (0.09, 0.035) if _os.environ.get("VOZ_APRETADA") else (0.17, 0.07)
 SR = 44100
 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
 a = np.frombuffer(pcm, np.int16).astype(np.float32)
@@ -24,7 +27,7 @@ thr = 10 ** (-38 / 20) * 32768
 cuts = []  # (start_s, end_s) to remove
 for i in range(len(words) - 1):
     g0, g1 = words[i]["e"], words[i + 1]["s"]
-    keep = 0.17 if words[i]["w"][-1] in ".?»:" else 0.07
+    keep = (KEEP_END if words[i]["w"][-1] in ".?»:!" else KEEP_MID)
     # extend the gap to the actual quiet region around it
     lo, hi = int(max(0, g0 - 0.3) * 100), int(min(len(env) - 1, g1 + 0.3) * 100)
     quiet = env[lo:hi] < thr
