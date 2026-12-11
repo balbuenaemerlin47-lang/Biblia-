@@ -64,3 +64,20 @@ preguntar de nuevo por estilo, ritmo o movimientos. La plantilla de código es `
 - **Nada de efectos de voz sintéticos** (oof, whoa, murmullo de gente/babble): suenan raros. Silbatos con tono real
   (~2,6 kHz con trino), no con instrumentos musicales.
 - **Paredes que parpadean = dos caras en el mismo plano (z-fighting).** Si se mueve un edificio, recortar el vecino.
+
+## Tomas corridas, ritmo y encuadre (pedido del dueño después de «Llovió carne»)
+- **Una idea = una toma corrida.** Si el narrador cuenta una acción (agarra el zapato, camina, lo mete en la
+  ponchera), el muñequito la HACE dentro del mismo plano: se agacha, recoge, camina, deja el objeto, con la cámara
+  acompañándolo sin cortar. Se corta solo cuando cambia la idea, el lugar o el momento.
+- **Escenas breves igual que en «Llovió carne»** (~1,5-2 s por idea; una acción de dos pasos puede llegar a ~2,5 s).
+  Voz con `VOZ_APRETADA=1` y tempo 1.12 en `voz_corrida.py`. La cámara nunca se queda quieta.
+- **Movimientos un poco rápidos pero legibles**: ni bruscos ni lentos. Caminar ~1,6-2 m/s, agacharse/levantar en
+  6-8 cuadros, soltar/meter en 4-6 cuadros, cada paso de la acción anclado a su palabra.
+- Personajes con acciones reales: posturas agachado / cargando / soltando, y objetos que pasan del suelo a la mano
+  y a su destino sin saltos (posición del objeto = función del cuadro, igual que la del personaje).
+- **Encuadre en zooms y golpes de cámara:** el personaje nunca se corta en los bordes ni queda muy abajo. La cabeza
+  dentro de x ±0,7 y en la mitad superior del cuadro (y entre +0,05 y +0,6 normalizado), el cuerpo entero o de
+  medio cuerpo; con dos personajes, ambos dentro de x ±0,75. Comprobarlo proyectando las cabezas en cada clave antes
+  de renderizar y revisar la hoja de prueba, sobre todo en los golpes de zoom.
+- Antimuñeco plano (ya en `carne/world.ts`): giro a 3/4 hacia la cámara pasados ~24°, perfil para corredores,
+  carta un poco más estrecha según el ángulo e inclinada hacia una cámara alta.
