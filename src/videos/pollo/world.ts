@@ -190,7 +190,7 @@ const axeDraw = (p: Pen) => { // 128 x 384, handle down, blade at the top right
 const MONTHS = ["SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE", "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO"];
 /** the calendar page (512 x 640) of the n-th month since September 1945; the big red count of months alive */
 const calendarDraw = (n: number) => (p: Pen) => {
-  const g = p.g, mi = (8 + n) % 12, yr = 1945 + Math.floor((8 + n) / 12);
+  const g = p.g, mi = n % 12, yr = 1945 + Math.floor((8 + n) / 12);
   p.poly([[16, 30], [496, 26], [500, 624], [12, 628]], "#f7f2e6", 9);
   p.poly([[16, 30], [496, 26], [497, 150], [15, 152]], "#c8343a", 9);
   for (const x of [120, 256, 392]) { p.ell(x, 30, 16, 22, null, 7); }
