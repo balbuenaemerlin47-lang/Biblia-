@@ -23,7 +23,10 @@ if cur: words.append(cur)
 # energy envelope (10 ms) to find the real silence inside each gap
 hop = SR // 100
 env = np.sqrt(np.convolve(a ** 2, np.ones(hop) / hop, "same"))[::hop]
-thr = 10 ** (-38 / 20) * 32768
+# VOZ_MARGEN=x (s): never cut closer than x to a word's aligned start/end, quieter threshold, and 10 ms crossfades at
+# every cut (the owner heard word tails bitten off with the plain hard cuts)
+MARGIN = float(_os.environ.get("VOZ_MARGEN", "0"))
+thr = 10 ** ((-44 if MARGIN else -38) / 20) * 32768
 cuts = []  # (start_s, end_s) to remove
 for i in range(len(words) - 1):
     g0, g1 = words[i]["e"], words[i + 1]["s"]
@@ -40,7 +43,9 @@ for i in range(len(words) - 1):
         else: run = 0
     qs, ql = (lo + best[0]) / 100, best[1] / 100
     if ql > keep + 0.04:
-        cuts.append((qs + keep / 2, qs + ql - keep / 2))
+        cs, ce = qs + keep / 2, qs + ql - keep / 2
+        if MARGIN: cs, ce = max(cs, g0 + MARGIN), min(ce, g1 - MARGIN)
+        if ce - cs > 0.03: cuts.append((cs, ce))
 cuts.sort(); merged = []
 for c in cuts:
     if merged and c[0] <= merged[-1][1]: merged[-1] = (merged[-1][0], max(merged[-1][1], c[1]))
@@ -48,7 +53,16 @@ for c in cuts:
 cuts = merged
 keepmask = np.ones(len(a), bool)
 for s, e in cuts: keepmask[int(s * SR):int(e * SR)] = False
-b = a[keepmask]
+if MARGIN:  # splice segment by segment with a 10 ms equal-power crossfade
+    X = int(0.01 * SR); segs, p0 = [], 0
+    for s, e in cuts: segs.append(a[p0:int(s * SR) + X]); p0 = int(e * SR)
+    segs.append(a[p0:])
+    b = segs[0]
+    for sg in segs[1:]:
+        n = min(X, len(b), len(sg)); t = np.linspace(0, np.pi / 2, n)
+        b = np.concatenate([b[:-n], b[-n:] * np.cos(t) + sg[:n] * np.sin(t), sg[n:]])
+else:
+    b = a[keepmask]
 shift = lambda t: t - sum(max(0, min(t, e) - s) for s, e in cuts)
 for w in words: w["s"], w["e"] = round(shift(w["s"]) / TEMPO, 3), round(shift(w["e"]) / TEMPO, 3)
 with wave.open(out_wav, "wb") as f:
