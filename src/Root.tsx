@@ -18,6 +18,8 @@ import { PolloShort } from "./videos/pollo/Pollo";
 import { TOTAL as POLLO_TOTAL } from "./videos/pollo/story";
 import { EmusShort } from "./videos/emus/Emus";
 import { TOTAL as EMUS_TOTAL } from "./videos/emus/story";
+import { MelazaShort } from "./videos/melaza/Melaza";
+import { TOTAL as MELAZA_TOTAL } from "./videos/melaza/story";
 import { TOTAL as GEDEON_TOTAL } from "./videos/gedeon/story";
 // Registra cada short nuevo aquí, con su propio id.
 export const Root: React.FC = () => (
@@ -31,6 +33,7 @@ export const Root: React.FC = () => (
     <Composition id="Jinete" component={JineteShort} durationInFrames={JINETE_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Pollo" component={PolloShort} durationInFrames={POLLO_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="Emus" component={EmusShort} durationInFrames={EMUS_TOTAL} fps={30} width={1080} height={1920} />
+    <Composition id="Melaza" component={MelazaShort} durationInFrames={MELAZA_TOTAL} fps={30} width={1080} height={1920} />
     <Composition id="David" component={DavidShort} durationInFrames={DAVID_TOTAL} fps={30} width={1080} height={1920} />
   </>
 );
