@@ -85,7 +85,7 @@ const RAW: Raw[] = [
   // 1 · En 1919: the hook. Running backwards ahead of a man fleeing down the street, the brown wave towering behind him
   { start: 0, place: "calle", wf: WF1, keys: (a, b) => trk(a, b - 1, (f, u) => {
     const X = runX(f + WF1);
-    return { pos: [X + lerp(5.2, 4.4, u), lerp(1.0, 1.2, u), lerp(3.4, 3.0, u)], look: [X - 2.4, lerp(3.2, 3.6, u), 0.2], fov: lerp(62, 58, u), roll: ROLL(u, -5, 4) };
+    return { pos: [X + lerp(10.5, 9.0, u), lerp(2.2, 2.6, u), lerp(4.6, 4.2, u)], look: [X - 4, lerp(3.8, 4.3, u), -1.2], fov: lerp(60, 57, u), roll: ROLL(u, -5, 4) };
   }, true) },
   // 2 · …una ola gigante arrasó una ciudad: from high above, the wave rolls across the street and over the elevated
   { start: W("una"), place: "calle", enter: "whip", dir: 1, wf: WF2, keys: (a, b) => trk(a, b - 1, (f, u) => {
@@ -106,9 +106,9 @@ const RAW: Raw[] = [
   ] },
   // 5 · En Boston había un tanque enorme: from the street, crane up the tank over the rooftops, people tiny at its foot
   { start: W("en", 2), place: "calle", enter: "flash", keys: [
-    { f: W("en", 2), pos: [19, 1.4, 3.6], look: [23, 4, -14], fov: 54, roll: -3 },
-    { f: W("enorme") + 4, pos: [18, 1.2, 4.4], look: [23.5, 9.5, -18], fov: 56, roll: 3 },
-    { f: W("con") - 1, pos: [17.95, 1.2, 4.45], look: [23.5, 9.7, -18.1], fov: 56, roll: 4, e: "lin" },
+    { f: W("en", 2), pos: [33, 1.4, 3.8], look: [26, 4, -14], fov: 54, roll: -3 },
+    { f: W("enorme") + 4, pos: [32, 1.2, 4.5], look: [25.5, 9.5, -18], fov: 56, roll: 3 },
+    { f: W("con") - 1, pos: [31.95, 1.2, 4.55], look: [25.5, 9.7, -18.1], fov: 56, roll: 4, e: "lin" },
   ] },
   // 6 · …con más de ocho millones de litros: the tanker at the pier pumps through the pipe, the tank fills; the counter
   { start: W("con"), place: "calle", enter: "whip", dir: 1, keys: [
@@ -118,15 +118,15 @@ const RAW: Raw[] = [
   ] },
   // 7 · Goteaba tanto que la empresa, en vez de arreglarlo: brown drips run down the seams, a kid fills a cup; the boss shrugs
   { start: W("goteaba"), place: "calle", enter: "flash", keys: [
-    { f: W("goteaba"), pos: v(LEAK, 0.4, 2.4, 8.0), look: v(LEAK, 0.4, 2.6, 0.6), fov: 48, roll: -4 },
-    { f: W("empresa") + 4, pos: v(LEAK, 2.0, 1.6, 7.0), look: v(LEAK, 1.8, 1.4, 0.8), fov: 46, roll: 3 },
-    { f: W("lo") - 1, pos: v(LEAK, 2.05, 1.6, 6.95), look: v(LEAK, 1.85, 1.4, 0.8), fov: 45, roll: 4, e: "lin" },
+    { f: W("goteaba"), pos: v(LEAK, -1.6, 2.2, 5.0), look: v(LEAK, 1.0, 2.0, 0.8), fov: 54, roll: -4 },
+    { f: W("empresa") + 4, pos: v(LEAK, -1.0, 1.5, 4.7), look: v(LEAK, 1.3, 1.3, 1.0), fov: 54, roll: 3 },
+    { f: W("lo") - 1, pos: v(LEAK, -0.97, 1.5, 4.68), look: v(LEAK, 1.32, 1.3, 1.0), fov: 53, roll: 4, e: "lin" },
   ] },
   // 8 · …lo pintó de marrón para que no se vieran las fugas: workers roll brown paint over the drips, the boss winks
   { start: W("lo"), place: "calle", enter: "whip", dir: -1, keys: [
-    { f: W("lo"), pos: v(LEAK, -1.5, 1.8, 9.0), look: v(LEAK, 0.4, 2.0, 0.8), fov: 48, roll: 4 },
-    { f: W("fugas") + 2, pos: v(LEAK, -0.6, 2.2, 7.6), look: v(LEAK, 0.5, 2.6, 0.8), fov: 46, roll: -3 },
-    { f: W("el") - 1, pos: v(LEAK, -0.55, 2.21, 7.55), look: v(LEAK, 0.52, 2.62, 0.8), fov: 45, roll: -4, e: "lin" },
+    { f: W("lo"), pos: v(LEAK, 3.6, 1.8, 5.0), look: v(LEAK, -0.2, 2.2, 0.6), fov: 58, roll: 4 },
+    { f: W("fugas") + 2, pos: v(LEAK, 3.0, 2.0, 4.7), look: v(LEAK, -0.3, 2.5, 0.7), fov: 56, roll: -3 },
+    { f: W("el") - 1, pos: v(LEAK, 2.97, 2.01, 4.68), look: v(LEAK, -0.3, 2.52, 0.7), fov: 55, roll: -4, e: "lin" },
   ] },
   // 9 · El quince de enero, al mediodía: an ordinary street, people stroll, a cart, the train rattles past overhead
   { start: W("el"), place: "calle", enter: "flash", keys: [
@@ -136,9 +136,9 @@ const RAW: Raw[] = [
   ] },
   // 10 · …el tanque reventó: the rivets pop, the steel walls peel open, the brown mass bursts out
   { start: W("el", 2), place: "calle", enter: "whip", dir: 1, keys: [
-    { f: W("el", 2), pos: [21, 1.8, 3.0], look: [24, 9, -20], fov: 56, roll: 4 },
-    { f: W("revento") + 6, pos: [22, 1.5, 4.4], look: [24, 7, -20], fov: 58, roll: -4 },
-    { f: W("salio") - 1, pos: [22.02, 1.5, 4.45], look: [24, 6.95, -20], fov: 58, roll: -5, e: "lin" },
+    { f: W("el", 2), pos: [33, 1.8, 4.2], look: [24, 8, -22], fov: 58, roll: 4 },
+    { f: W("revento") + 6, pos: [34, 1.5, 4.6], look: [24, 6.5, -22], fov: 60, roll: -4 },
+    { f: W("salio") - 1, pos: [34.05, 1.5, 4.62], look: [24, 6.45, -22], fov: 60, roll: -5, e: "lin" },
   ] },
   // 11 · Salió una ola dulce de casi ocho metros de alto: low on the street, the wave rears over a tiny man; the 8 m ruler
   { start: W("salio"), place: "calle", enter: "flash", keys: [
@@ -149,19 +149,19 @@ const RAW: Raw[] = [
   // 12 · …a cincuenta y seis kilómetros por hora: alongside the runner, the wave right on his heels
   { start: S12, place: "calle", enter: "whip", dir: -1, keys: (a, b) => trk(a, b - 1, (f, u) => {
     const X = runX(f);
-    return { pos: [X + lerp(2.4, 3.4, u), lerp(1.2, 1.4, u), lerp(4.6, 4.2, u)], look: [X - 2.0, 3.4, -0.6], fov: lerp(60, 58, u), roll: ROLL(u, 4, -4) };
+    return { pos: [X + lerp(4.0, 5.5, u), lerp(10.5, 9.5, u), lerp(4.6, 4.4, u)], look: [X - 5.5, 2.4, -2.5], fov: lerp(58, 56, u), roll: ROLL(u, 4, -4) };
   }, true) },
   // 13 · Arrancó casas, tumbó las vías del tren: the pier house lifts off, the elevated buckles and falls
   { start: W("arranco"), place: "calle", enter: "flash", keys: [
-    { f: W("arranco"), pos: [52, 3.6, 30], look: [45, 2.4, 13], fov: 50, roll: -4 },
-    { f: W("tumbo") + 2, pos: [58, 4.4, 30], look: [56, 4.0, 8], fov: 50, roll: 3 },
-    { f: W("atrapo") - 4, pos: [58.3, 4.45, 30.1], look: [56.2, 4.0, 8], fov: 50, roll: 4, e: "lin" },
+    { f: W("arranco"), pos: [45, 10, 35], look: [47, 2.5, 12], fov: 58, roll: -4 },
+    { f: W("tumbo") + 2, pos: [50, 11, 35], look: [51.2, 3, 9], fov: 62, roll: 3 },
+    { f: W("atrapo") - 4, pos: [50.2, 11.05, 35.1], look: [51.3, 3, 9], fov: 62, roll: 4, e: "lin" },
   ] },
   // 14 · …y atrapó a caballos y personas: a horse and people stuck chest-deep in the brown street
   { start: W("atrapo") - 3, place: "calle", enter: "whip", dir: 1, keys: [
-    { f: W("atrapo") - 3, pos: v(TRAP, -1.2, 2.6, 7.2), look: v(TRAP, 0.4, 1.0), fov: 48, roll: 4 },
-    { f: W("personas") + 4, pos: v(TRAP, 0.2, 2.4, 6.4), look: v(TRAP, 0.6, 1.0), fov: 46, roll: -3 },
-    { f: W("lo", 2) - 3, pos: v(TRAP, 0.3, 2.4, 6.32), look: v(TRAP, 0.62, 1.0), fov: 45, roll: -4, e: "lin" },
+    { f: W("atrapo") - 3, pos: v(TRAP, -0.8, 1.9, 4.6), look: v(TRAP, 0.4, 1.3), fov: 54, roll: 4 },
+    { f: W("personas") + 4, pos: v(TRAP, 0.4, 1.8, 4.2), look: v(TRAP, 0.6, 1.3), fov: 52, roll: -3 },
+    { f: W("lo", 2) - 3, pos: v(TRAP, 0.45, 1.8, 4.15), look: v(TRAP, 0.62, 1.3), fov: 51, roll: -4, e: "lin" },
   ] },
   // 15 · Y lo peor: hacía frío: blue cold, breath puffs, the thermometer drops, people shiver in the goo
   { start: W("lo", 2) - 2, place: "calle", enter: "flash", keys: [
@@ -184,14 +184,14 @@ const RAW: Raw[] = [
   ] },
   // 18 · Murieron veintiuna personas: grey and still, the brown street from above, hats left on the surface
   { start: W("murieron"), place: "calle", enter: "whip", dir: 1, keys: [
-    { f: W("murieron"), pos: [6, 17, 4], look: [20, 0, -6], fov: 50, roll: -3 },
-    { f: W("y", 7) - 1, pos: [5, 16, 3.4], look: [19, 0, -6.4], fov: 49, roll: 2, e: "lin" },
+    { f: W("murieron"), pos: [46, 26, 24], look: [26, 0, -8], fov: 52, roll: -3 },
+    { f: W("y", 7) - 1, pos: [40, 23, 21], look: [25, 0, -8.4], fov: 51, roll: 2, e: "lin" },
   ] },
   // 19 · …y la bahía quedó marrón durante meses: the harbour water brown, boats stuck, gulls
   { start: W("y", 7), place: "calle", enter: "flash", keys: [
-    { f: W("y", 7), pos: [-12, 7.5, 3], look: [4, 0, 34], fov: 50, roll: 4 },
-    { f: W("meses") + 4, pos: [-10, 9.0, 3.5], look: [6, -0.3, 38], fov: 50, roll: -3 },
-    { f: W("la", 5) - 1, pos: [-9.95, 9.05, 3.52], look: [6.05, -0.3, 38.1], fov: 50, roll: -4, e: "lin" },
+    { f: W("y", 7), pos: [-8, 4.2, 13.2], look: [8, 0.5, 38], fov: 52, roll: 4 },
+    { f: W("meses") + 4, pos: [-5, 4.8, 13.4], look: [11, 0.3, 40], fov: 52, roll: -3 },
+    { f: W("la", 5) - 1, pos: [-4.95, 4.82, 13.41], look: [11.05, 0.3, 40.1], fov: 52, roll: -4, e: "lin" },
   ] },
   // 20 · La empresa le echó la culpa a unos anarquistas: in court, the boss points at a poster of a cartoon anarchist
   { start: W("la", 5), place: "corte", enter: "whip", dir: -1, keys: [
@@ -207,9 +207,9 @@ const RAW: Raw[] = [
   ] },
   // 22 · Y dicen que, durante décadas: decades on, the street rebuilt, calendar pages fly past
   { start: W("dicen") - 2, place: "calle", enter: "whip", dir: 1, keys: [
-    { f: W("dicen") - 2, pos: [8, 2.2, 8.5], look: [-2, 1.8, -2], fov: 48, roll: 4 },
-    { f: W("decadas") + 4, pos: [5, 1.8, 7.0], look: [-3, 1.6, -1], fov: 46, roll: -3 },
-    { f: W("dias") - 9, pos: [4.9, 1.79, 6.95], look: [-3.05, 1.6, -1], fov: 45, roll: -4, e: "lin" },
+    { f: W("dicen") - 2, pos: [2.2, 1.9, 4.8], look: [-4, 1.4, 0.4], fov: 50, roll: 4 },
+    { f: W("decadas") + 4, pos: [0.8, 1.7, 4.3], look: [-4, 1.4, 0.6], fov: 48, roll: -3 },
+    { f: W("dias") - 9, pos: [0.75, 1.7, 4.28], look: [-4, 1.4, 0.6], fov: 47, roll: -4, e: "lin" },
   ] },
   // 23 · …en los días de calor: a blazing sun, a man fans himself with his newspaper
   { start: W("dias") - 8, place: "calle", enter: "flash", keys: [

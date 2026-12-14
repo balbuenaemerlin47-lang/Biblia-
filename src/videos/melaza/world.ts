@@ -198,7 +198,7 @@ export class World {
   // the set pieces that move
   private tank = new THREE.Group(); private tankMat: THREE.MeshLambertMaterial; private panels: { pivot: THREE.Object3D; front: number }[] = [];
   private roof: THREE.Mesh; private tankWhole: THREE.Mesh; private yardLater = new THREE.Group();
-  private wave: THREE.Mesh; private waveKey = ""; private flood: THREE.Mesh;
+  private wave: THREE.Mesh; private crest!: THREE.Mesh; private waveKey = ""; private flood: THREE.Mesh;
   private sea: THREE.MeshLambertMaterial; private bent = new THREE.Group(); private house = new THREE.Group();
   private train = new THREE.Group(); private ship = new THREE.Group(); private cart = new THREE.Group();
   private court = new THREE.Group(); private pipes = new THREE.Group();
@@ -340,6 +340,9 @@ export class World {
     const mol = new THREE.MeshLambertMaterial({ map: rep(molTex(), 6, 6), color: "#ffffff", emissive: "#3a1606", side: THREE.DoubleSide });
     this.wave = new THREE.Mesh(new THREE.BufferGeometry(), mol); this.wave.castShadow = true; this.wave.receiveShadow = true; this.wave.frustumCulled = false; R.add(this.wave);
     this.wave.position.set(TANK[0], 0, TANK[2]);
+    // a lighter, glossy cap along the curling crest so the wave reads as a wave, not a wall
+    this.crest = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshLambertMaterial({ map: rep(molTex(), 6, 1), color: "#ffd9a0", emissive: "#7a3a10", side: THREE.DoubleSide }));
+    this.crest.frustumCulled = false; this.crest.position.copy(this.wave.position); R.add(this.crest);
     this.flood = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ map: rep(molTex(), 40, 40), color: "#ffffff", emissive: "#3a1606" })); this.flood.receiveShadow = true; R.add(this.flood);
     // ---- the court (x 500) ----
     R.add(this.court);
@@ -367,6 +370,11 @@ export class World {
     add(Rf + 0.2, hc * 0.97); add(Rf + 0.9, hc * 0.84); add(Rf + 0.7, hc * 0.68); add(Rf + 0.2, hc * 0.6); add(Rf + 0.05, hc * 0.4); add(Rf + 0.6, hc * 0.12); add(Rf + 1.2, 0.0);
     this.wave.geometry.dispose();
     this.wave.geometry = new THREE.LatheGeometry(pts, 128);
+    const cp: THREE.Vector2[] = [];
+    const cadd = (r: number, y: number) => cp.push(new THREE.Vector2(Math.max(0.01, r), y));
+    cadd(Rf - 2.4, hc * 0.86 + 0.04); cadd(Rf - 1.0, hc + 0.05); cadd(Rf + 0.25, hc * 0.97 + 0.05); cadd(Rf + 0.98, hc * 0.84); cadd(Rf + 0.78, hc * 0.7);
+    this.crest.geometry.dispose();
+    this.crest.geometry = new THREE.LatheGeometry(cp, 128);
   }
 
   private shotSun(id: number, L: LightPreset) {
@@ -428,14 +436,14 @@ export class World {
     for (const P of this.panels) {
       P.pivot.visible = burst;
       const q = burst ? smooth(db / (0.45 + 0.5 * (1 - P.front))) : 0;
-      P.pivot.rotation.x = q * (0.25 + 1.3 * P.front);
+      P.pivot.rotation.x = q * (0.2 + 0.62 * P.front);
     }
     const rq = burst ? clamp01(db / 1.2) : 0;
     this.roof.position.set(0, TANK_H + 1.1 + rq * 9 - rq * rq * 12, rq * 8); this.roof.rotation.set(rq * 1.1, 0, rq * 0.5);
-    if (burst && rq >= 1) { this.roof.position.set(-6, 1.2, 18); this.roof.rotation.set(1.3, 0, 0.6); }
+    this.roof.visible = !(burst && rq >= 1);
     // the wave and the flood
     const Rf = Math.min(160, waveR(wt)), Hc = waveH(wt), Lv = floodL(wt);
-    this.wave.visible = burst; this.flood.visible = burst && Rf > 60;
+    this.wave.visible = burst; this.crest.visible = burst && Hc > 2; this.flood.visible = burst && Rf > 60;
     if (burst) {
       this.setWave(Rf, Hc, Lv);
       this.flood.position.set(TANK[0], Lv - 0.02, TANK[2]); this.flood.scale.set(Rf * 1.3, 1, Rf * 1.3); this.flood.visible = false;
@@ -450,7 +458,7 @@ export class World {
     this.bent.rotation.set(bq * 0.9, 0, bq * 0.12); this.bent.position.set((BENT.x0 + BENT.x1) / 2, -bq * 2.2, ELZ + bq * 2.5);
     const dHouse = Math.hypot(HOUSE[0] - TANK[0], HOUSE[2] - TANK[2]);
     const hq = burst ? smooth((Rf - dHouse) / 7) : 0;
-    this.house.position.set(HOUSE[0] + hq * 2.2, hq * 1.6 - hq * hq * 0.8, HOUSE[2] + hq * 4.5); this.house.rotation.set(hq * 0.35, hq * 0.5, -hq * 0.4);
+    { const hx = HOUSE[0] + hq * 2.2, hz = HOUSE[2] + hq * 4.5; this.house.position.set(hx, hq > 0 ? Math.max(0, molLevel(hx, hz) - 0.9) : 0, hz); } this.house.rotation.set(hq * 0.35, hq * 0.5, -hq * 0.4);
     // the train rattles past in shot 9, parked out of frame otherwise
     this.train.visible = id === 9 || id === 22;
     if (this.train.visible) this.train.position.set(-10 + 7 * (f - S.a) / FPS, ELY + 0.75, ELZ);
@@ -544,7 +552,7 @@ export class World {
           person("kid", KIDO, KID[0], KID[2], { mode: "stand", expr: f > kf ? "lick" : "grin", look: -0.5, prop: "cup", headTilt: 6 }, 70, -0.7, 0.72);
           for (let j = 0; j < 3; j++) { const age = ((f + j * 5) % 14) / 14; fxCard("drop7", 64, 64, dropDraw, KID[0] - 0.35, 1.9 - age * 1.0, KID[2] - 0.3, 0.08, 0.08); }
           const Bo = A("boss");
-          person("boss7", BOSS, lk[0] + 3.4, lk[2] + 1.2, { mode: "stand", expr: Bo.expr, headTilt: Bo.headTilt, look: -0.6, wave: f > W("arreglarlo") - 2 ? 1 : undefined }, 71, -0.6, 1, { dy: Bo.dy });
+          person("boss7", BOSS, lk[0] + 2.1, lk[2] + 1.5, { mode: "stand", expr: Bo.expr, headTilt: Bo.headTilt, look: -0.6, wave: f > W("arreglarlo") - 2 ? 1 : undefined }, 71, -0.6, 1, { dy: Bo.dy });
         } else {
           const Bo = A("boss");
           const lift = smooth((f - pw0) / (pw1 - pw0));
@@ -553,7 +561,7 @@ export class World {
             person(`pt${j}`, o, x, z, { mode: "stand", expr: j ? "whistle" : "grin", look: -0.2, wave: 1, prop: j ? "bucket" : undefined, headTilt: 5 - j * 9 }, 72 + j, Math.PI, 1);
             fxCard("roller", 128, 512, rollerDraw, x + 0.35, rollY, z - 0.35, 0.28, 1.1, { spin: 0.15 });
           });
-          person("boss8", BOSS, lk[0] + 2.8, lk[2] + 2.2, { mode: "stand", expr: Bo.expr, headTilt: Bo.headTilt, look: -0.5 }, 71, -0.5, 1, { dy: Bo.dy });
+          person("boss8", BOSS, lk[0] + 2.2, lk[2] + 2.0, { mode: "stand", expr: Bo.expr, headTilt: Bo.headTilt, look: -0.5 }, 71, -0.5, 1, { dy: Bo.dy });
         }
       }
       // ---- the burst (10): rivets fly, people flee ----
@@ -635,8 +643,8 @@ export class World {
         for (let j = 0; j < 6; j++) fxCard("hat", 256, 256, hatDraw, 10 + hh(j, 1) * 22, molLevel(10, 0) + 0.04, -4 + hh(j, 2) * 9, 0.6, 0.6, { flat: true, rot: hh(j, 3) * 6 });
       }
       if (id === 19) {
-        for (let j = 0; j < 8; j++) { const x = -6 + hh(j, 1) * 30 + 2.5 * t, y = 7 + hh(j, 2) * 6 + 0.5 * Math.sin(t * 2 + j); fxCard(`gull|${Math.floor((f / 4 + j) % 2)}`, 128, 64, gullDraw(Math.floor((f / 4 + j) % 2)), x, y, 24 + hh(j, 3) * 20, 0.9, 0.45); }
-        for (let j = 0; j < 3; j++) { /* small stuck boats */ fxCard(`boat${j}`, 256, 128, (p) => { p.poly([[10, 50], [246, 50], [210, 118], [46, 118]], ["#f0ece4", "#c8343a", "#3f7fb0"][j], 6); p.poly([[120, 50], [124, 4], [180, 50]], "#f4f0e6", 5); }, -2 + j * 9, -0.4, 26 + j * 6, 3, 1.5); }
+        for (let j = 0; j < 8; j++) { const x = -6 + hh(j, 1) * 30 + 2.5 * t, y = 7 + hh(j, 2) * 6 + 0.5 * Math.sin(t * 2 + j); fxCard(`gull|${Math.floor((f / 4 + j) % 2)}`, 128, 64, gullDraw(Math.floor((f / 4 + j) % 2)), x, y - 4.5, 22 + hh(j, 3) * 14, 1.1, 0.55); }
+        for (let j = 0; j < 3; j++) { /* small stuck boats */ fxCard(`boat${j}`, 256, 128, (p) => { p.poly([[10, 50], [246, 50], [210, 118], [46, 118]], ["#f0ece4", "#c8343a", "#3f7fb0"][j], 6); p.poly([[120, 50], [124, 4], [180, 50]], "#f4f0e6", 5); }, -2 + j * 7, 1.6, 24 + j * 5, 3, 1.5); }
       }
       // ---- decades later (22-24): summer street, the sniffer ----
       if (late) {
