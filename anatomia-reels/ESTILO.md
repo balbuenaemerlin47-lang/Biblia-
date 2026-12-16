@@ -1,5 +1,7 @@
 # Estilo de la página (recordar siempre)
 
+> La guía principal ahora es la skill `.claude/skills/reels-anatomia-dentro-de-ti/SKILL.md`. Si algo choca, manda la skill.
+
 - **Temas que funcionan:** enseñar algo de UN órgano, tipo estudio.
   - Ejemplos que fueron virales (1,6 M): la vesícula extirpada y la epiglotis.
 - **Arranque:** "¿Sabías que tu [órgano]...?"
