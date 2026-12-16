@@ -11,10 +11,10 @@ const H = 1920;
 // inicio de cada escena (s), según las pausas de la voz
 const CORTES = [0, 3.3, 6.75, 8.55, 10.4, 11.5, 12.6, 14.8, 17.57, 19.76, 22.55, 25.2, 26.65, 28.6];
 
-const NAVY = 'radial-gradient(circle at 50% 48%, #1b2f6e 0%, #0b1638 60%, #050a1d 100%)';
-const CALIDO = 'radial-gradient(circle at 50% 45%, #ffe9d2 0%, #ffcaa0 70%, #eaa27a 100%)';
-const VERDE = 'radial-gradient(circle at 50% 45%, #e3fbef 0%, #aeeccb 70%, #6cc996 100%)';
-const ROSA = 'radial-gradient(circle at 50% 45%, #ffe6ea 0%, #ffb9c6 70%, #e88aa0 100%)';
+export const NAVY = 'radial-gradient(circle at 50% 48%, #1b2f6e 0%, #0b1638 60%, #050a1d 100%)';
+export const CALIDO = 'radial-gradient(circle at 50% 45%, #ffe9d2 0%, #ffcaa0 70%, #eaa27a 100%)';
+export const VERDE = 'radial-gradient(circle at 50% 45%, #e3fbef 0%, #aeeccb 70%, #6cc996 100%)';
+export const ROSA = 'radial-gradient(circle at 50% 45%, #ffe6ea 0%, #ffb9c6 70%, #e88aa0 100%)';
 
 // ---------- Hígado plano ----------
 // keep: fracción visible desde la derecha (1 = entero). Ancho 540, centrado en (0,0).
@@ -45,7 +45,7 @@ const Higado: React.FC<{x: number; y: number; s: number; keep?: number; brillo?:
 };
 
 // ---------- marco de cada escena: fondo + empujón de cámara ----------
-const Escena: React.FC<{lt: number; dur: number; fondo: string; children: React.ReactNode; zoom?: number}> = ({lt, dur, fondo, children, zoom = 0.1}) => {
+export const Escena: React.FC<{lt: number; dur: number; fondo: string; children: React.ReactNode; zoom?: number}> = ({lt, dur, fondo, children, zoom = 0.1}) => {
   const z = 1 + zoom * ease(lt / dur) + 0.12 * Math.exp(-10 * lt);
   return (
     <AbsoluteFill style={{background: fondo}}>
@@ -56,7 +56,7 @@ const Escena: React.FC<{lt: number; dur: number; fondo: string; children: React.
   );
 };
 
-const Numero: React.FC<{texto: string; y: number; lt: number; t0?: number; color?: string; tam?: number}> = ({texto, y, lt, t0 = 0, color = 'white', tam = 150}) => {
+export const Numero: React.FC<{texto: string; y: number; lt: number; t0?: number; color?: string; tam?: number}> = ({texto, y, lt, t0 = 0, color = 'white', tam = 150}) => {
   const u = clamp((lt - t0) / 0.3);
   if (u <= 0) return null;
   return (
@@ -66,7 +66,7 @@ const Numero: React.FC<{texto: string; y: number; lt: number; t0?: number; color
   );
 };
 
-const Brillos: React.FC<{lt: number; n?: number; color?: string}> = ({lt, n = 24, color = '#8fb5ff'}) => (
+export const Brillos: React.FC<{lt: number; n?: number; color?: string}> = ({lt, n = 24, color = '#8fb5ff'}) => (
   <>
     {Array.from({length: n}).map((_, i) => (
       <circle key={i} cx={azar(i) * W} cy={(azar(i + 40) * H - lt * 40 * (0.5 + azar(i)) + H) % H} r={2 + azar(i + 9) * 4} fill={color} opacity={0.35} />
@@ -352,7 +352,7 @@ const E12: React.FC<{lt: number; dur: number}> = ({lt, dur}) => {
 };
 
 // 13. Compártelo con alguien que no lo sabía
-const E13: React.FC<{lt: number; dur: number}> = ({lt, dur}) => {
+export const E13: React.FC<{lt: number; dur: number}> = ({lt, dur}) => {
   const vuelo = ease((lt - 0.3) / 1.1);
   const ax = 290 + 500 * vuelo;
   const ay = 820 - Math.sin(vuelo * Math.PI) * 260;
