@@ -6,13 +6,13 @@ import {Globulo, Plaqueta, Karaoke, clamp, ease, azar, type PalabraP} from './Pl
 
 const W = 1080;
 const H = 1920;
-const FUENTE = "'Mont', 'Montserrat', sans-serif";
+export const FUENTE = "'Mont', 'Montserrat', sans-serif";
 
 // cortes (segundos) según la voz
 const T = {A: 0, B: 6.0, C: 20.4, D: 26.7, E: 29.65, F: 33.3};
 
 // interpolación por claves [[t, valor], ...] con suavizado
-const kf = (t: number, claves: Array<[number, number]>) => {
+export const kf = (t: number, claves: Array<[number, number]>) => {
   if (t <= claves[0][0]) return claves[0][1];
   for (let i = 0; i < claves.length - 1; i++) {
     const [t0, v0] = claves[i];
@@ -23,13 +23,13 @@ const kf = (t: number, claves: Array<[number, number]>) => {
 };
 
 // cámara: pone el punto (x,y) del mundo en el centro de la pantalla, con zoom z
-const Camara: React.FC<{x: number; y: number; z: number; children: React.ReactNode; sacudir?: number}> = ({x, y, z, children, sacudir = 0}) => (
+export const Camara: React.FC<{x: number; y: number; z: number; children: React.ReactNode; sacudir?: number}> = ({x, y, z, children, sacudir = 0}) => (
   <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute'}}>
     <g transform={`translate(${540 + sacudir} ${960}) scale(${z}) translate(${-x} ${-y})`}>{children}</g>
   </svg>
 );
 
-const Etiqueta: React.FC<{t: number; t0: number; texto: string; top: number; color?: string}> = ({t, t0, texto, top, color = '#1d2f6b'}) => {
+export const Etiqueta: React.FC<{t: number; t0: number; texto: string; top: number; color?: string}> = ({t, t0, texto, top, color = '#1d2f6b'}) => {
   if (t < t0) return null;
   const u = ease((t - t0) / 0.3);
   return (
@@ -40,8 +40,8 @@ const Etiqueta: React.FC<{t: number; t0: number; texto: string; top: number; col
 };
 
 // ---------- Personaje plano (de lado, sentado) ----------
-const PIEL = '#f1c09a';
-const CAMISA = '#2f7de1';
+export const PIEL = '#f1c09a';
+export const CAMISA = '#2f7de1';
 const PANTALON = '#24315e';
 const PersonaSentada: React.FC<{t: number; brillo: number}> = ({t, brillo}) => {
   const resp = Math.sin(t * 2.2) * 4;
@@ -242,7 +242,7 @@ const enRuta = (u: number): [number, number] => {
   return RUTA[RUTA.length - 1];
 };
 
-const Cuerpo: React.FC<{t: number; rojo?: number; organos?: number}> = ({t, rojo = 0, organos = 0}) => {
+export const Cuerpo: React.FC<{t: number; rojo?: number; organos?: number}> = ({t, rojo = 0, organos = 0}) => {
   const cuerpo = '#8fd3ff';
   const borde = '#d9f2ff';
   const pul = rojo > 0 ? `rgb(${255},${Math.round(150 - 110 * rojo)},${Math.round(170 - 130 * rojo)})` : '#ff9db0';
@@ -362,7 +362,7 @@ const TomaD: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- Persona de frente ----------
-const PersonaFrente: React.FC<{x: number; y: number; camisa: string; pelo: string; t: number; sentada?: boolean}> = ({x, y, camisa, pelo, t, sentada}) => (
+export const PersonaFrente: React.FC<{x: number; y: number; camisa: string; pelo: string; t: number; sentada?: boolean}> = ({x, y, camisa, pelo, t, sentada}) => (
   <g transform={`translate(${x} ${y + Math.sin(t * 2.5 + x) * 4})`}>
     {sentada && <rect x={-130} y={-60} width={260} height={300} rx={30} fill="#6b4029" />}
     <rect x={-95} y={0} width={190} height={280} rx={70} fill={camisa} />
