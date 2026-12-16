@@ -9,12 +9,12 @@ const H = 1920;
 const CX = W / 2;
 const CY = 960;
 
-const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const ease = (u: number) => {
+export const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const ease = (u: number) => {
   const x = clamp(u);
   return x * x * (3 - 2 * x);
 };
-const azar = (i: number) => {
+export const azar = (i: number) => {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
   return x - Math.floor(x);
 };
@@ -30,7 +30,7 @@ const velocidad = (t: number) => {
 };
 
 // ---------- Glóbulo rojo plano ----------
-const Globulo: React.FC<{x: number; y: number; r: number; rot: number; op?: number; tono?: number}> = ({x, y, r, rot, op = 1, tono = 0}) => (
+export const Globulo: React.FC<{x: number; y: number; r: number; rot: number; op?: number; tono?: number}> = ({x, y, r, rot, op = 1, tono = 0}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(1 ${0.62 + 0.38 * Math.abs(Math.cos(rot / 40))})`} opacity={op}>
     <ellipse cx={0} cy={r * 0.12} rx={r} ry={r} fill="rgba(70,0,10,0.35)" />
     <circle r={r} fill={tono ? '#c8202f' : '#e5323f'} />
@@ -40,7 +40,7 @@ const Globulo: React.FC<{x: number; y: number; r: number; rot: number; op?: numb
 );
 
 // ---------- Plaqueta (amarilla con espinas cuando se activa) ----------
-const Plaqueta: React.FC<{x: number; y: number; r: number; act: number; rot: number}> = ({x, y, r, act, rot}) => (
+export const Plaqueta: React.FC<{x: number; y: number; r: number; act: number; rot: number}> = ({x, y, r, act, rot}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`}>
     {Array.from({length: 8}).map((_, k) => {
       const a = (k / 8) * Math.PI * 2;
@@ -82,7 +82,7 @@ const Tunel: React.FC<{s: number}> = ({s}) => {
 };
 
 // ---------- Subtítulo karaoke (arriba, 3 palabras a la vez) ----------
-const Karaoke: React.FC<{palabras: PalabraP[]; t: number}> = ({palabras, t}) => {
+export const Karaoke: React.FC<{palabras: PalabraP[]; t: number}> = ({palabras, t}) => {
   let idx = palabras.findIndex((p) => t >= p.t0 && t < p.t1);
   if (idx < 0) {
     // entre palabras: mantener la última dicha
@@ -114,13 +114,13 @@ const Karaoke: React.FC<{palabras: PalabraP[]; t: number}> = ({palabras, t}) => 
               fontWeight: 900,
               fontSize: 58,
               color: 'white',
-              opacity: dicha ? 1 : 0.45,
+              opacity: dicha ? 1 : 0.7,
               padding: '4px 14px',
               borderRadius: 12,
               background: activa ? 'rgba(40,90,200,0.55)' : 'transparent',
               border: activa ? '3px solid #9cc4ff' : '3px solid transparent',
               transform: `scale(${pop})`,
-              textShadow: '0 3px 10px rgba(0,0,0,0.6)',
+              textShadow: '0 0 4px rgba(0,0,0,0.9), 0 3px 12px rgba(0,0,0,0.7)',
             }}
           >
             {p.texto}

@@ -14,7 +14,7 @@ for (const k of ['etiquetas', 'anillos', 'pulsos', 'lupas', 'contadores', 'const
 }
 reel.voz ??= '';
 reel.musica ??= '';
-const composicion = reel.tipo === 'montaje' ? 'Montaje' : reel.tipo === 'plano' ? 'Plano' : 'Reel';
+const composicion = reel.tipo === 'montaje' ? 'Montaje' : reel.tipo === 'plano' ? 'Plano' : reel.tipo === 'coagulo' ? 'Coagulo' : 'Reel';
 const propsCompletas = `out/.${tema}.props.json`;
 fs.mkdirSync('out', {recursive: true});
 fs.writeFileSync(propsCompletas, JSON.stringify(reel));
