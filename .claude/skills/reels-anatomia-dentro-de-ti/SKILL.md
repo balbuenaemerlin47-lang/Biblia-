@@ -1,6 +1,6 @@
 ---
 name: reels-anatomia-dentro-de-ti
-description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "un guion para Flow", "dame otro tema" o mande clips de Flow y su voz para montar.
+description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "dame otro tema" o mande la voz de un guion para animarlo.
 ---
 
 # Reels de anatomía "Dentro de Ti" (40 a 60 s, vertical)
@@ -21,32 +21,33 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - Lo que no esté probado se dice como tal. Las cifras se verifican y se dicen "casi" o "unos" cuando son aproximadas.
 
 ## 3. Formato de entrega del guion (siempre en este orden)
-1. Tabla por escena: número y tiempo, narración, texto en pantalla (2 a 4 palabras en MAYÚSCULAS) y qué se ve.
-2. Prompts para Google Flow, en inglés, en UN solo bloque copiable, cada uno separado por una línea en blanco. Por escena:
-   - Prompt de imagen: render 3D hiperrealista del órgano, fondo oscuro cinematográfico (azul marino o verde azulado) con acentos dorados, iluminación dramática. Termina con "Preserve anatomy, no distortion. No text, no labels, no watermarks."
-   - Prompt de animación: tipo de plano, encuadre, duración en segundos, un solo movimiento de cámara suave (por ejemplo, dolly-in lento) y el único movimiento que pasa en la escena. Termina con "Preserve anatomy, no distortion. No tunnel effect, no orbit, no whip pan."
-   - Siempre una imagen final de cierre: cuerpo humano completo translúcido con el sistema del tema iluminado. Solo en esta escena va el efecto de túnel de energía hacia el espectador y fundido a negro.
-3. NARRACIÓN LIMPIA en un bloque aparte, lista para copiar y grabar en la IA de voz, sin títulos ni marcas.
-4. Publicación para Facebook: TÍTULO EN MAYÚSCULAS, descripción corta que termine invitando a comentar, y al menos 5 hashtags relevantes.
+1. Tabla por escena: tiempo, narración, texto en pantalla (2 a 4 palabras en MAYÚSCULAS o una cifra) y qué se ve, de forma concreta: qué aparece, qué se mueve y qué hace la cámara.
+2. NARRACIÓN LIMPIA en un bloque aparte, lista para copiar y grabar, sin títulos ni marcas.
+3. Publicación para Facebook: TÍTULO EN MAYÚSCULAS, descripción corta que termine invitando a comentar, y al menos 5 hashtags relevantes.
 
-Después del guion, detente: Emerlin genera los clips en Flow y la voz, y te los manda.
+Después del guion, detente: Emerlin solo manda la voz. No se piden imágenes ni clips.
 
-## 4. Montaje (cuando mande los clips y la voz)
-- Formato 1080x1920, 30 fps. Un clip por escena, en orden, ajustado al tiempo de su frase en la voz (cortes en las pausas).
-- Cortes con un destello blanco breve; pequeños golpes de zoom en los momentos fuertes.
-- Sin subtítulos abajo. El texto de cada escena aparece letra por letra, como un teclado, con cursor y sonido suave de teclas; letra pequeña sin fondo, con sombra, centrada a unas tres cuartas partes de la pantalla hacia abajo para no tapar la animación ni quedar bajo los botones de Facebook. Dura unos 3 s al inicio de cada escena.
-- Sonido hecho con código: drone de fondo, whoosh antes de cada corte, boom en los impactos, pings; la voz a unos -16 LUFS y el fondo baja cuando habla.
+## 4. Animación (cuando mande la voz)
+- Todo animado con código (Remotion), estilo plano 2D, con src/Coagulo.tsx como base (y src/Higado.tsx como ejemplo de una escena por frase).
+- Formato 1080x1920, 30 fps.
+- Cada escena muestra y mueve lo que dice su frase: sangre que corre, órgano que crece, balanza, contador, células que se dividen, íconos.
+- Cortes en las pausas de la voz, con destello breve. Ninguna escena se queda quieta más de 3 o 4 s.
+- Subtítulo karaoke arriba; rótulos y cifras grandes con golpe de zoom.
+- Sonido hecho con código: drone de fondo, whoosh antes de cada corte, boom en los impactos, pings. La voz va a unos -16 LUFS y el fondo baja cuando habla.
 - Sin logos de editores.
-- Entrega: el MP4 y otra vez la publicación de Facebook.
+- Revisa fotogramas antes del render completo.
+- Entrega: el MP4, las escenas en una línea cada una y la publicación de Facebook.
 
 ## 5. Avisos
-- Si se usan imágenes realistas de IA en YouTube, marcar "contenido alterado o sintético".
 - No copiar videos, imágenes ni frases de otras páginas: solo se toma el tema y el estilo general.
 
 ## Herramientas del proyecto (anatomia-reels/)
-- Montaje de clips de Flow: composición "Montaje" (src/Montaje.tsx). Ejemplo: reels/picante.json.
-  - Clips en public/<tema>/escena1..N.mp4 y voz en public/<tema>/voz.mp3.
-  - `palabras: []`; `rotulos` con t0 = inicio de escena + 0.15 y t1 = t0 + 3.
-  - `sonidos` con "teclas" en cada rótulo.
-  - Render: `node scripts/render.mjs <tema> --concurrency=3`.
-- Cortes: pausas de la voz con `ffmpeg -af silencedetect=n=-35dB:d=0.15`.
+- Un componente por video en src/<Tema>.tsx. Se registra en src/Root.tsx y se mapea su `tipo` en scripts/render.mjs.
+- Piezas reutilizables:
+  - de src/Plano.tsx: Globulo, Plaqueta, Karaoke, clamp, ease, azar;
+  - de src/Coagulo.tsx: Camara, Etiqueta, PersonaFrente, Cuerpo, kf, FUENTE.
+- La voz va en public/<tema>/voz.mp3.
+- Las props van en reels/<tema>.json: `tipo`, `duracion`, `voz`, `palabras` (karaoke) y `sonidos` [{t, tipo, vol}].
+- Cortes: pausas de la voz con `ffmpeg -af silencedetect=n=-35dB:d=0.15`. Para pausas cortas usa d=0.07. Los tiempos de cada palabra se reparten por sílabas dentro de cada tramo de voz.
+- Fotogramas de prueba: `npx remotion still src/index.ts <Comp> out.png --frame=N --props=reels/<tema>.json --scale=0.25 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+- Render: `node scripts/render.mjs <tema> --concurrency=3` (sale en out/<tema>.mp4).

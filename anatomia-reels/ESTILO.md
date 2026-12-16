@@ -13,6 +13,6 @@
   - "¿Qué otra parte de tu cuerpo quieres que expliquemos? Coméntalo."
 - **Entrega del guion:** tabla por escenas y después la NARRACIÓN LIMPIA en un solo bloque copiable.
 - **Entrega del video:** TÍTULO EN MAYÚSCULAS, descripción corta y 5 o más hashtags.
-- **Animación:** estilo plano 2D hecho con código (src/Coagulo.tsx como base), con subtítulo karaoke arriba.
+- **Animación:** estilo plano 2D hecho con código (src/Coagulo.tsx como base). No se usa Flow.
 - **Temas ya hechos:** coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis.
 - **Guion pendiente de voz:** pie dormido.
