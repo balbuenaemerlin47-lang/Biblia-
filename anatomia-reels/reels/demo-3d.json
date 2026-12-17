@@ -1,0 +1,42 @@
+{
+ "tipo": "tres",
+ "duracion": 10.8,
+ "voz": "",
+ "sonidos": [
+  {
+   "t": 0,
+   "tipo": "drone",
+   "vol": 0.25
+  },
+  {
+   "t": 0.15,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 3.35,
+   "tipo": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "t": 3.75,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 6.95,
+   "tipo": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "t": 7.35,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 7.6,
+   "tipo": "ping",
+   "vol": 0.3
+  }
+ ]
+}
