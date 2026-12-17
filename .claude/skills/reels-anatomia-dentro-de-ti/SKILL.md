@@ -10,7 +10,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 ## 1. Tema
 - Temas que funcionan: enseñar algo de UN órgano, como un dato de estudio o curiosidad del cuerpo.
 - Desde dic 2026 ya no hacemos temas de extirpación de órganos: solo enseñanza y curiosidades.
-- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas.
+- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones.
 
 ## 2. Guion
 - Duración: 35 a 45 s (máximo 60 s), unas 90 a 110 palabras.
@@ -27,21 +27,25 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 
 Después del guion, detente: Emerlin solo manda la voz. No se piden imágenes ni clips.
 
-## 4. Animación (cuando mande la voz)
-- Todo animado con código (Remotion), estilo plano 2D, con src/Coagulo.tsx como base (y src/Higado.tsx como ejemplo de una escena por frase).
-- Formato 1080x1920, 30 fps.
-- Cada escena muestra y mueve lo que dice su frase: sangre que corre, órgano que crece, balanza, contador, células que se dividen, íconos.
-- Cortes en las pausas de la voz, con destello breve. Ninguna escena se queda quieta más de 3 o 4 s.
-- Subtítulo karaoke arriba; rótulos y cifras grandes con golpe de zoom.
-- Sonido hecho con código: drone de fondo, whoosh antes de cada corte, boom en los impactos, pings. La voz va a unos -16 LUFS y el fondo baja cuando habla.
-- Sin logos de editores.
+## 4. Animación 3D (cuando mande la voz)
+- Todo hecho con código en 3D (three.js dentro de Remotion), con src/Tres.tsx como base. Formato 1080x1920, 30 fps. Se renderiza con `--gl=angle`.
+- Basado en el video viral de la epiglotis (1,6 M):
+  - Siempre se ve el órgano y lo que pasa dentro de él, con volumen, luz y sombras. Nada de muñequitos, íconos, balanzas ni símbolos.
+  - Fondo azul verdoso oscuro. La parte de la que se habla brilla en dorado (borde fresnel).
+  - Lo invisible se ve como partículas brillantes que se mueven: aire, sangre, agua, señales eléctricas.
+  - Una toma por frase, de 2 a 4 s. La cámara 3D siempre se mueve: se acerca, gira o sigue algo.
+  - Entre tomas va un zoom borroso, no un corte seco.
+  - Texto tipo teclado abajo en el centro (2 a 4 palabras en MAYÚSCULAS), con sonido de teclas. Sin karaoke ni subtítulos.
+  - Cierre: cuerpo completo translúcido con el sistema del tema en dorado, la cámara entra y termina en un túnel de energía.
+- Sonido hecho con código: drone, whoosh antes de cada toma, boom en los impactos, pings y teclas. La voz va a -16 LUFS y el fondo baja cuando habla.
 - Revisa fotogramas antes del render completo.
-- Entrega: el MP4, las escenas en una línea cada una y la publicación de Facebook.
+- Entrega: el MP4, las tomas en una línea cada una y la publicación de Facebook.
 
 ## 5. Avisos
 - No copiar videos, imágenes ni frases de otras páginas: solo se toma el tema y el estilo general.
 
 ## Herramientas del proyecto (anatomia-reels/)
+- Base 3D: src/Tres.tsx (Camara, Luces, fresnel dorado, Tubo, Chispas, Polvo, zoom borroso) y Teclado de src/Anatomico.tsx.
 - Un componente por video en src/<Tema>.tsx. Se registra en src/Root.tsx y se mapea su `tipo` en scripts/render.mjs.
 - Piezas reutilizables:
   - de src/Plano.tsx: Globulo, Plaqueta, Karaoke, clamp, ease, azar;
@@ -49,5 +53,5 @@ Después del guion, detente: Emerlin solo manda la voz. No se piden imágenes ni
 - La voz va en public/<tema>/voz.mp3.
 - Las props van en reels/<tema>.json: `tipo`, `duracion`, `voz`, `palabras` (karaoke) y `sonidos` [{t, tipo, vol}].
 - Cortes: pausas de la voz con `ffmpeg -af silencedetect=n=-35dB:d=0.15`. Para pausas cortas usa d=0.07. Los tiempos de cada palabra se reparten por sílabas dentro de cada tramo de voz.
-- Fotogramas de prueba: `npx remotion still src/index.ts <Comp> out.png --frame=N --props=reels/<tema>.json --scale=0.25 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
-- Render: `node scripts/render.mjs <tema> --concurrency=3` (sale en out/<tema>.mp4).
+- Fotogramas de prueba: `npx remotion still src/index.ts <Comp> out.png --frame=N --props=reels/<tema>.json --scale=0.25 --gl=angle --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
+- Render: `node scripts/render.mjs <tema> --concurrency=2 --gl=angle` (sale en out/<tema>.mp4).
