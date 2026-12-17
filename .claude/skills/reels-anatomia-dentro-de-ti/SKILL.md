@@ -23,7 +23,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 ## 3. Formato de entrega del guion (siempre en este orden)
 1. Tabla por escena: tiempo, narración, texto en pantalla (2 a 4 palabras en MAYÚSCULAS o una cifra) y qué se ve, de forma concreta: qué aparece, qué se mueve y qué hace la cámara.
 2. NARRACIÓN LIMPIA en un bloque aparte, lista para copiar y grabar, sin títulos ni marcas.
-3. Publicación para Facebook: TÍTULO EN MAYÚSCULAS, descripción corta que termine invitando a comentar, y al menos 5 hashtags relevantes.
+3. Publicación para Facebook: TÍTULO EN MAYÚSCULAS, descripción corta que termine invitando a comentar, y exactamente 5 hashtags relevantes (Facebook no acepta más).
 
 Después del guion, detente: Emerlin solo manda la voz. No se piden imágenes ni clips.
 
