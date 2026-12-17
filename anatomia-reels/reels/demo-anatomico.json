@@ -1,0 +1,42 @@
+{
+ "tipo": "anatomico",
+ "duracion": 10.5,
+ "voz": "",
+ "sonidos": [
+  {
+   "t": 0,
+   "tipo": "drone",
+   "vol": 0.25
+  },
+  {
+   "t": 0.15,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 3.25,
+   "tipo": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "t": 3.65,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 6.75,
+   "tipo": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "t": 7.15,
+   "tipo": "teclas",
+   "vol": 0.22
+  },
+  {
+   "t": 7.5,
+   "tipo": "ping",
+   "vol": 0.3
+  }
+ ]
+}
