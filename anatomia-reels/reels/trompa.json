@@ -1,0 +1,163 @@
+{
+ "tipo": "trompa",
+ "titulo": "trompa de Eustaquio",
+ "duracion": 38.7,
+ "voz": "trompa/voz.mp3",
+ "sonidos": [
+  {
+   "t": 0,
+   "tipo": "drone",
+   "vol": 0.25
+  },
+  {
+   "t": 0.05,
+   "tipo": "boom",
+   "vol": 0.3
+  },
+  {
+   "t": 0.15,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 3.13,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 3.5,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 7.43,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 7.8,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 9.23,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 9.6,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 12.63,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 13.0,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 16.13,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 16.5,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 19.18,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 19.55,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 22.63,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 23.0,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 25.48,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 25.85,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 29.23,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 29.6,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 33.23,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 33.6,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 35.38,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 35.75,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 13.1,
+   "tipo": "zumbido",
+   "vol": 0.3
+  },
+  {
+   "t": 17.3,
+   "tipo": "ping",
+   "vol": 0.3
+  },
+  {
+   "t": 21.5,
+   "tipo": "boom",
+   "vol": 0.45
+  },
+  {
+   "t": 21.5,
+   "tipo": "clac",
+   "vol": 0.4
+  },
+  {
+   "t": 26.0,
+   "tipo": "zumbido",
+   "vol": 0.25
+  },
+  {
+   "t": 37.0,
+   "tipo": "riser",
+   "vol": 0.35
+  }
+ ]
+}

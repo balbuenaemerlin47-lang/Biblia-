@@ -37,7 +37,7 @@ const geoRinon = (() => {
   return g;
 })();
 
-const fresnelMat = (color: THREE.Color, potencia = 2.4) =>
+export const fresnelMat = (color: THREE.Color, potencia = 2.4) =>
   new THREE.ShaderMaterial({
     uniforms: {uColor: {value: color}, uFuerza: {value: 1}},
     vertexShader: `varying vec3 vN; varying vec3 vV;
@@ -49,7 +49,7 @@ const fresnelMat = (color: THREE.Color, potencia = 2.4) =>
     depthWrite: false,
   });
 
-const Camara: React.FC<{pos: [number, number, number]; mira: [number, number, number]; fov?: number}> = ({pos, mira, fov = 40}) => {
+export const Camara: React.FC<{pos: [number, number, number]; mira: [number, number, number]; fov?: number}> = ({pos, mira, fov = 40}) => {
   const {camera} = useThree();
   useLayoutEffect(() => {
     camera.position.set(...pos);
@@ -60,7 +60,7 @@ const Camara: React.FC<{pos: [number, number, number]; mira: [number, number, nu
   return null;
 };
 
-const Luces: React.FC = () => (
+export const Luces: React.FC = () => (
   <>
     <ambientLight intensity={0.35} color="#9fd6e0" />
     <directionalLight position={[3, 5, 6]} intensity={2.2} color="#fff1e6" />
@@ -108,14 +108,14 @@ const Rinon3D: React.FC<{pos: [number, number, number]; rotY: number; brillo: nu
   );
 };
 
-const Tubo: React.FC<{curva: THREE.Curve<THREE.Vector3>; r: number; color: string}> = ({curva, r, color}) => (
+export const Tubo: React.FC<{curva: THREE.Curve<THREE.Vector3>; r: number; color: string}> = ({curva, r, color}) => (
   <mesh>
     <tubeGeometry args={[curva, 80, r, 20, false]} />
     <meshPhysicalMaterial color={color} roughness={0.35} clearcoat={0.6} />
   </mesh>
 );
 
-const Chispas: React.FC<{curva: THREE.Curve<THREE.Vector3>; t: number; n?: number; color?: string; vel?: number; r?: number}> = ({curva, t, n = 14, color = '#ffd9a0', vel = 0.35, r = 0.035}) => (
+export const Chispas: React.FC<{curva: THREE.Curve<THREE.Vector3>; t: number; n?: number; color?: string; vel?: number; r?: number}> = ({curva, t, n = 14, color = '#ffd9a0', vel = 0.35, r = 0.035}) => (
   <>
     {Array.from({length: n}).map((_, i) => {
       const u = (i / n + t * vel) % 1;
@@ -136,7 +136,7 @@ const Chispas: React.FC<{curva: THREE.Curve<THREE.Vector3>; t: number; n?: numbe
   </>
 );
 
-const Polvo: React.FC<{t: number}> = ({t}) => (
+export const Polvo: React.FC<{t: number}> = ({t}) => (
   <>
     {Array.from({length: 60}).map((_, i) => (
       <mesh key={i} position={[(azar(i) - 0.5) * 12, ((azar(i + 9) * 12 + t * 0.25 * (0.5 + azar(i + 4))) % 12) - 6, -3 - azar(i + 2) * 6]}>
