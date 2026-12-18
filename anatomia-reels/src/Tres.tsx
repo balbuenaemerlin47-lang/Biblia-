@@ -70,7 +70,7 @@ export const Luces: React.FC = () => (
 );
 
 // riñón 3D (abierto = cortado por la mitad, se ve por dentro)
-const Rinon3D: React.FC<{pos: [number, number, number]; rotY: number; brillo: number; escala?: number; abierto?: boolean; t: number}> = ({pos, rotY, brillo, escala = 1, abierto, t}) => {
+export const Rinon3D: React.FC<{pos: [number, number, number]; rotY: number; brillo: number; escala?: number; abierto?: boolean; t: number}> = ({pos, rotY, brillo, escala = 1, abierto, t}) => {
   const fres = useMemo(() => fresnelMat(ORO.clone()), []);
   fres.uniforms.uFuerza.value = brillo;
   const corte = useMemo(() => [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.0)], []);

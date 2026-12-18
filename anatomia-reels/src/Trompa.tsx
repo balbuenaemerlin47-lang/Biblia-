@@ -121,7 +121,7 @@ const Oido: React.FC<{t: number; apertura?: number; oro?: number; abombado?: num
   );
 };
 
-const Particula: React.FC<{p: THREE.Vector3; color?: string; r?: number}> = ({p, color = AIRE, r = 0.022}) => (
+export const Particula: React.FC<{p: THREE.Vector3; color?: string; r?: number}> = ({p, color = AIRE, r = 0.022}) => (
   <group position={p}>
     <mesh>
       <sphereGeometry args={[r, 10, 10]} />

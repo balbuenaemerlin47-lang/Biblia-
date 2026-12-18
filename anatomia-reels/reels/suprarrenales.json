@@ -1,0 +1,168 @@
+{
+ "tipo": "suprarrenales",
+ "titulo": "suprarrenales",
+ "duracion": 33.8,
+ "voz": "suprarrenales/voz.mp3",
+ "sonidos": [
+  {
+   "t": 0,
+   "tipo": "drone",
+   "vol": 0.25
+  },
+  {
+   "t": 0.05,
+   "tipo": "boom",
+   "vol": 0.3
+  },
+  {
+   "t": 0.15,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 1.0,
+   "tipo": "ping",
+   "vol": 0.3
+  },
+  {
+   "t": 3.9,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 4.27,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 7.33,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 7.7,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 10.73,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 11.1,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 14.33,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 14.7,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 16.18,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 16.55,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 18.38,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 18.75,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 20.88,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 21.25,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 24.38,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 24.75,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 26.73,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 27.1,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 29.53,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 29.9,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 8.5,
+   "tipo": "zap",
+   "vol": 0.35
+  },
+  {
+   "t": 10.95,
+   "tipo": "boom",
+   "vol": 0.4
+  },
+  {
+   "t": 14.6,
+   "tipo": "clics",
+   "vol": 0.3
+  },
+  {
+   "t": 16.9,
+   "tipo": "clac",
+   "vol": 0.4
+  },
+  {
+   "t": 23.3,
+   "tipo": "clac",
+   "vol": 0.35
+  },
+  {
+   "t": 24.6,
+   "tipo": "boom",
+   "vol": 0.45
+  },
+  {
+   "t": 27.0,
+   "tipo": "zumbido",
+   "vol": 0.25
+  },
+  {
+   "t": 31.0,
+   "tipo": "riser",
+   "vol": 0.35
+  }
+ ]
+}

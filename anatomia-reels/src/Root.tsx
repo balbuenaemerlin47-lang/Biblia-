@@ -9,6 +9,7 @@ import {RinonVideo} from './Rinon';
 import {Anatomico} from './Anatomico';
 import {Tres} from './Tres';
 import {Trompa} from './Trompa';
+import {Suprarrenales} from './Suprarrenales';
 import type {Reel as ReelT} from './tipos';
 import cerebro from '../reels/cerebro.json';
 
@@ -130,6 +131,20 @@ export const Root: React.FC = () => (
   <Composition
     id="Trompa"
     component={Trompa as unknown as React.FC<Record<string, unknown>>}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={30}
+    defaultProps={{tipo: 'plano', duracion: 1, palabras: []} as Record<string, unknown>}
+    calculateMetadata={({props}) => {
+      const r = props as unknown as {duracion: number; fps?: number};
+      const fps = r.fps ?? 30;
+      return {fps, durationInFrames: Math.round(r.duracion * fps)};
+    }}
+  />
+  <Composition
+    id="Suprarrenales"
+    component={Suprarrenales as unknown as React.FC<Record<string, unknown>>}
     width={1080}
     height={1920}
     fps={30}
