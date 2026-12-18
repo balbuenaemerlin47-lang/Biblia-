@@ -17,7 +17,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - Arranque: "¿Sabías que tu [órgano]...?" o una situación de todos los días, nunca un saludo.
 - Estructura: gancho, un mecanismo explicado paso a paso, un resultado conocido o una cifra, y el cierre.
 - Una escena por frase. Cada escena dura de 2 a 4 segundos y muestra exactamente lo que dice esa frase. Si la idea sigue en el mismo lugar puede ser una toma continua, pero algo nuevo pasa en pantalla cada 3 o 4 segundos; al cambiar de órgano o de lugar va un corte.
-- Cierre siempre: "Compártelo con alguien que..." y "¿Qué otra parte de tu cuerpo quieres que expliquemos? Coméntalo."
+- Cierre siempre y solo: "¿Qué otra parte de tu cuerpo quieres que expliquemos? Coméntalo." No poner "Compártelo con alguien que...".
 - Lo que no esté probado se dice como tal. Las cifras se verifican y se dicen "casi" o "unos" cuando son aproximadas.
 
 ## 3. Formato de entrega del guion (siempre en este orden)
