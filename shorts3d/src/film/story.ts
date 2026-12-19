@@ -261,7 +261,7 @@ export const SHOTS: ShotDef[] = [
   // 12a · el ejército entero huyó (grúa alta, caos)
   {t0: 44.5, t1: 46.4, light: 'night', cast: ['OF', 'I1', 'I2', 'I3', 'I4', 'I5', 'I6', 'H1', 'H2', 'H3'], cam: dolly(V(19.0, 9.5, 4.5), V(18.0, 8.0, 2.5), V(9.5, 0.3, -8.5), V(11.0, 0.5, -9.5), 42, 40, easeOut), shake: 0.8},
   // 12b · disparándose a sí mismo (travelling lateral con los que huyen)
-  {t0: 46.4, t1: 48.45, light: 'night', cast: ['H2', 'H3', 'H1', 'I5'], cam: (t) => { const c = at('H2', t); return {pos: V(c.x - 1.0, 1.2, c.z + 5.4), target: V(c.x + 0.4, 1.3, c.z - 0.2), fov: 28}; }, shake: 1.6},
+  {t0: 46.4, t1: 48.45, light: 'night', cast: ['H2', 'H3', 'H1', 'I5'], cam: (t) => { const c = at('H2', t); return {pos: V(c.x - 1.2, 1.45, c.z + 6.6), target: V(c.x + 0.4, 1.45, c.z - 0.2), fov: 28}; }, shake: 1.6},
   // 13a · dos días después: llegan los turcos de verdad (de día)
   {t0: 48.45, t1: 51.6, light: 'day', cast: ['K1', 'K2', 'K3'], cam: (t, u) => { const c = at('K1', t); return {pos: V(roadX(-8) + 1.4, 0.45 + 1.2 * easeIO(u), -7.0 - u * 1.2), target: V(c.x, 1.5, c.z), fov: 28}; }},
   // 13b · encontraron el campo vacío
