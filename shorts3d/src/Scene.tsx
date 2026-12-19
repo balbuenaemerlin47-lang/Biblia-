@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo} from 'react';
 import * as THREE from 'three';
 import {useThree} from '@react-three/fiber';
-import {EffectComposer, Bloom, Vignette} from '@react-three/postprocessing';
+import {EffectComposer, Bloom, Vignette, DepthOfField} from '@react-three/postprocessing';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import {Assets} from './assets';
 import {buildCharacter} from './Character';
@@ -249,11 +249,14 @@ export const Scene: React.FC<{frame: number; assets: Assets}> = ({frame, assets}
   if (pc.fov !== cam.fov) { pc.fov = cam.fov; pc.updateProjectionMatrix(); }
   pc.near = 0.05; pc.far = 200; pc.updateProjectionMatrix();
   S.sky.position.copy(cam.pos);
+  // desenfoque de fondo (como el video de referencia): enfoca al personaje
+  const focusD = cam.pos.distanceTo(new THREE.Vector3(cp.x, 1.3, cp.z));
 
   return (
     <>
       <primitive object={S.root} />
       <EffectComposer multisampling={0}>
+        <DepthOfField worldFocusDistance={focusD} worldFocusRange={2.2} bokehScale={5} height={960} />
         <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur radius={0.6} />
         <Vignette offset={0.25} darkness={0.55} />
       </EffectComposer>

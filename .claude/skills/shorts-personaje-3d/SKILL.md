@@ -52,6 +52,8 @@ Con GL por software tarda unos 3 minutos cada 14 s en una máquina de 4 núcleos
 
 ## 2. El personaje (ficha fija)
 
+> **Cambio del canal (después de analizar el video de referencia, ver `ANALISIS_REFERENCIA.md`):** el personaje ahora lleva gorra plana de tweed (`#7a7068`), abrigo verde oliva (`#5f7d3a`), botones dorados, botas marrones y una **corbata roja larguísima con rayas doradas que se mueve con física** (cadena Verlet en `Character.ts`, `simulateTie`). Se simula desde 1,2 s antes de cada cuadro, así el resultado depende solo de t. El fondo va desenfocado (`DepthOfField` enfocado al personaje). Después de `mixer.update(0)` se fuerza la escritura de todos los huesos: three.js no vuelve a escribir un hueso cuyo valor no cambió, y con la pose de reposo restaurada eso dejaba huesos sueltos. La tabla de abajo es la ficha original.
+
 Base: esqueleto y 24 movimientos de **"Adventurer" de Quaternius (CC0)**: Idle, Idle_Neutral, Walk, Run, Run_Back, Run_Left, Run_Right, Wave, Interact, Punch_Left, Punch_Right, Kick_Left, Kick_Right, Roll, HitRecieve, HitRecieve_2, Death, Sword_Slash, Gun_Shoot, Idle_Gun, Idle_Gun_Pointing, Idle_Gun_Shoot, Idle_Sword, Run_Shoot (en el archivo se llaman `CharacterArmature|Walk`, etc.). El cuerpo original se oculta; encima se arma con código:
 
 | Parte | Forma | Color |

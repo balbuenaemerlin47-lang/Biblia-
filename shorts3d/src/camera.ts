@@ -7,7 +7,7 @@ const KEYS: K[] = [
   {t: 1.6, az: 26, el: 7, r: 4.3, tg: 'char', fov: 50},
   {t: T_FREEZE, az: 22, el: 8, r: 4.7, tg: [0, 2.15, 0.15], fov: 52},
   {t: 3.5, az: 150, el: 13, r: 4.0, tg: [0, 2.2, 0.25], fov: 52},
-  {t: 4.3, az: 245, el: 17, r: 3.8, tg: [0, 2.15, 0.25], fov: 52},
+  {t: 4.3, az: 212, el: 15, r: 3.3, tg: [0, 2.0, 0.25], fov: 54}, // (el ejemplo original metía la cámara dentro del edificio)
   {t: 5.15, az: 338, el: 9, r: 3.9, tg: [0.1, 1.85, 0.3], fov: 50},
   {t: 5.8, az: 362, el: 9, r: 4.8, tg: [0.35, 1.7, 0.8], fov: 50},
   {t: 7.15, az: 372, el: 9, r: 5.4, tg: [0.85, 1.65, 1.45], fov: 50},
