@@ -19,7 +19,7 @@ const APOYO = 0.09;
   const gltf: any = await new Promise((res, rej) => l.parse(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength), '', res, rej));
   const ch = buildCharacter(gltf);
   const hips = ch.group.getObjectByName('Hips')!;
-  const shoes = ch.worldParts.children.filter((_, i) => i % 2 === 0);
+  const shoes = ch.worldParts.children.filter((o) => (o as any).isGroup);
   let prev: THREE.Vector3[] | null = null, prevH: THREE.Vector3 | null = null, prevV: THREE.Vector3 | null = null;
   let malos = 0, maxPie = 0, maxAcc = 0;
   for (let f = 0; f < DURATION; f++) {

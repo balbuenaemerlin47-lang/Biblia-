@@ -1,8 +1,9 @@
 # Sonido de la prueba, hecho con código: música simple, parada de cinta, rebobinado, golpes.
 import numpy as np, wave, sys
-SR=48000; DUR=14.0; N=int(SR*DUR)
-T_FREEZE,T_REW,T_REW_END,T_RESUME=2.4,7.6,8.6,9.4
-SEG=[(0,1),(1.6,0.45),(T_FREEZE,0),(T_REW,-0.65),(T_REW_END,0),(T_RESUME,1)]
+SR=48000; DUR=10.0; N=int(SR*DUR)
+T_FREEZE,T_REW,T_REW_END,T_RESUME=2.0,7.0,7.9,8.55
+W_FIRE,W_EXP=0.95,1.38
+SEG=[(0,1),(1.55,0.4),(T_FREEZE,0),(T_REW,-0.65),(T_REW_END,0),(T_RESUME,1)]
 def speed(t):
     s=SEG[0][1]
     for i in range(1,len(SEG)):
@@ -10,9 +11,9 @@ def speed(t):
         if t>=ts: s=p+(v-p)*min(1,max(0,(t-ts)/r))
     return s
 w=0; T_IMPACT=None
-for i in range(int(14*600)):
+for i in range(int(DUR*600)):
     t=(i+0.5)/600; w+=speed(t)/600
-    if T_IMPACT is None and t>T_RESUME and w>=1+((8.05-0.16)/4.9)**0.5: T_IMPACT=t
+    if T_IMPACT is None and t>T_RESUME and w>=W_EXP: T_IMPACT=t
 print('impact',T_IMPACT)
 t=np.arange(N)/SR
 L=np.zeros(N); R=np.zeros(N)
@@ -55,7 +56,7 @@ mtrack=mus[i0]*(1-fr)+mus[np.minimum(i0+1,len(mus)-1)]*fr
 quiet=((t>=T_FREEZE+0.35)&(t<T_REW))|((t>=T_REW_END)&(t<T_RESUME))
 mtrack[quiet]=0
 add(mtrack,0,1.0)
-# --- ambiente de calle (ruido suave) que se apaga en la parada ---
+# --- ambiente de campo (viento suave) (ruido suave) que se apaga en la parada ---
 amb=lp(rng.standard_normal(N),60)*0.5
 amask=np.ones(N); amask[(t>=T_FREEZE)&(t<T_RESUME)]=0.08
 amask=lp(amask,2400)+0.0
@@ -81,22 +82,28 @@ add(rew*np.minimum(1,tt/0.05)*np.minimum(1,(tt[::-1])/0.05),T_REW,0.9)
 def whoosh(d=0.45,g=0.5):
     n=int(d*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n)
     x=lp(x,6)-lp(x,40); return x*np.sin(np.pi*tt/d)**2*g
-add(whoosh(0.4,0.9),7.12,1.0,0.3)
-add(whoosh(0.5,0.9),T_RESUME-0.15,1.0,-0.2)
-add(whoosh(0.35,0.5),5.2,0.6,0.2)
-# --- golpe de la maceta ---
+for c,pn in [(1.47,0.3),(3.87,-0.3),(4.72,0.2),(6.92,-0.2),(T_RESUME-0.03,0.25)]: add(whoosh(0.32,0.8),c-0.16,0.8,pn)
+# --- cañonazo del tanque y explosiones ---
 imp=np.array(np.frombuffer(wave.open('audio/impact.wav').readframes(10**8),dtype=np.int16),dtype=float)/32768
-n=int(0.9*SR); tt=np.arange(n)/SR
-crash=lp(rng.standard_normal(n),3)*np.exp(-tt*9)*0.5
-shards=sum((rng.standard_normal(n)*np.exp(-np.maximum(0,tt-d)*30)*(tt>d))*0.06 for d in [0.03,0.08,0.12,0.19,0.27,0.33])
-thud=np.sin(2*np.pi*70*tt)*np.exp(-tt*10)*0.8
-add(crash+shards+thud,T_IMPACT,0.9)
-add(imp,T_IMPACT,0.7)
+def explosion(d=2.2):
+    n=int(d*SR); tt=np.arange(n)/SR
+    rumble=lp(rng.standard_normal(n),30)*np.exp(-tt*1.6)*1.4
+    crack=lp(rng.standard_normal(n),2)*np.exp(-tt*14)*0.7
+    sub=np.sin(2*np.pi*(55*np.exp(-tt*0.8))*tt)*np.exp(-tt*2.2)*1.0
+    debris=sum((lp(rng.standard_normal(n),4)*np.exp(-np.maximum(0,tt-d0)*25)*(tt>d0))*0.08 for d0 in [0.35,0.5,0.62,0.8,0.95,1.1])
+    return rumble+crack+sub+debris
+n=int(0.6*SR); tt=np.arange(n)/SR
+cannon=np.sin(2*np.pi*(80*np.exp(-tt*3))*tt)*np.exp(-tt*7)*0.7+lp(rng.standard_normal(n),5)*np.exp(-tt*18)*0.4
+add(cannon,W_FIRE,0.6,-0.4)
+# la primera explosión se corta en seco cuando se congela el tiempo
+e1=explosion(); cut=int((T_FREEZE-W_EXP)*SR); e1[cut:]*=np.exp(-np.arange(len(e1)-cut)/SR/0.04)
+add(e1,W_EXP,0.9,-0.2); add(imp[:cut],W_EXP,0.6)
+add(explosion(),T_IMPACT,0.95,-0.2); add(imp,T_IMPACT,0.6)
 # pasos al caminar
 step=np.array(np.frombuffer(wave.open('audio/land.wav').readframes(10**8),dtype=np.int16),dtype=float)/32768
-for st in list(np.arange(0.0,2.4,0.665))+list(np.arange(5.75,6.95,0.665)): add(step,st,0.12,0.1)
+for st in list(np.arange(0.0,2.4,0.665))+list(np.arange(4.75,6.4,0.665)): add(step,st,0.12,0.1)
 # "pop" de cada palabra del subtítulo
-words=[0.2,0.45,0.95,1.1,2.45,2.62,3.35,3.6,4.5,4.7,5.65,5.95,6.1,7.62,7.75,7.9,8.5,8.65,9.45,9.8,11.0,11.25,11.55]
+words=[0.2,0.42,2.02,2.75,3.0,3.1,3.95,4.25,4.4,5.4,5.65,5.95,6.95,7.08,7.2,8.6,8.95,9.2]
 n=int(0.05*SR); tt=np.arange(n)/SR
 pop=np.sin(2*np.pi*(900-5000*tt)*tt)*np.exp(-tt*80)*0.12
 for wt in words: add(pop,wt,1.0)

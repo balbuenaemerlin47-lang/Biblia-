@@ -4,12 +4,14 @@ import {ThreeCanvas} from '@remotion/three';
 import {Assets, loadAssets} from './assets';
 import {Scene} from './Scene';
 import {whipBlur} from './camera';
-import {CAPTION_END, CAPTIONS, clockState, COUNTERS, FPS, T_FREEZE, T_IMPACT, T_RESUME, worldTime} from './timeline';
+import {CAPTION_END, CAPTIONS, clockState, COUNTERS, FPS, T_FREEZE, T_IMPACT, T_RESUME, W_EXP, worldTime} from './timeline';
 
 const fontCss = `
 @font-face{font-family:'Mont';font-weight:600;src:url(${staticFile('fonts/montserrat-latin-600-normal.woff2')}) format('woff2');}
 @font-face{font-family:'Mont';font-weight:800;src:url(${staticFile('fonts/montserrat-latin-800-normal.woff2')}) format('woff2');}`;
 const YEL = '#ffd23f';
+// tiempo real de la primera explosión (el mundo va a velocidad 1 hasta ahí)
+const T_EXP1 = W_EXP;
 
 const Hud: React.FC<{t: number}> = ({t}) => {
   const st = clockState(t);
@@ -79,7 +81,7 @@ const Counter: React.FC<{t: number}> = ({t}) => {
 
 const Flash: React.FC<{t: number}> = ({t}) => {
   const f = (c: number, d: number, a: number) => (t >= c && t < c + d ? a * (1 - (t - c) / d) : 0);
-  const o = Math.max(f(T_RESUME, 0.22, 0.85), f(T_IMPACT, 0.15, 0.35), f(T_FREEZE, 0.08, 0.5));
+  const o = Math.max(f(T_RESUME, 0.15, 0.5), f(T_IMPACT, 0.15, 0.45), f(T_FREEZE, 0.08, 0.5), f(T_EXP1, 0.15, 0.45));
   return o > 0 ? <AbsoluteFill style={{background: '#fffbe8', opacity: o}} /> : null;
 };
 
