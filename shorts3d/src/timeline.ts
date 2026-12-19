@@ -196,7 +196,7 @@ export function headLook(t: number) {
 
 // ---------- Caras ----------
 export type Eyes = 'dot' | 'wide' | 'smug' | 'happy' | 'closed';
-export type Mouth = 'smile' | 'o' | 'smirk' | 'grin' | 'flat';
+export type Mouth = 'smile' | 'o' | 'smirk' | 'grin' | 'flat' | 'yell' | 'frown';
 export function face(t: number): {eyes: Eyes; mouth: Mouth; talk: number; pupil: [number, number]} {
   let eyes: Eyes = 'dot', mouth: Mouth = 'smile', talk = 0, pupil: [number, number] = [0, 0];
   const blink = [0.9, 3.1, 5.0, 6.7, 8.2, 9.7].some((b) => t > b && t < b + 0.12);

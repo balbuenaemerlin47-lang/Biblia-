@@ -9,9 +9,9 @@ import {EXP, TANK} from './timeline';
 export function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 export const roadX = (z: number) => 0.3 + 0.9 * Math.sin(z * 0.045 + 0.3);
 export const ROAD_W = 3.4;
-const uW = {value: 0};
+export const uW = {value: 0};
 
-function pbr(ts: TexSet, repeat: [number, number], extra: THREE.MeshStandardMaterialParameters = {}) {
+export function pbr(ts: TexSet, repeat: [number, number], extra: THREE.MeshStandardMaterialParameters = {}) {
   const c = (t: THREE.Texture) => { const k = t.clone(); k.repeat.set(repeat[0], repeat[1]); k.needsUpdate = true; return k; };
   const arm = c(ts.arm);
   return new THREE.MeshStandardMaterial({map: c(ts.map), normalMap: c(ts.normalMap), aoMap: arm, roughnessMap: arm, metalnessMap: arm, roughness: 1, metalness: 0, ...extra});
@@ -36,7 +36,10 @@ const stripeTex = (a: string, b: string, n: number, vertical = false) => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
 };
 
-export function buildWorld(a: Assets) {
+// old = mundo de época (sin tanque, barrera, caseta, postes ni banderas modernas); clear = claros sin árboles [x, z, radio]
+export function buildWorld(a: Assets, opts: {old?: boolean; clear?: [number, number, number][]} = {}) {
+  const old = !!opts.old, clear = opts.clear ?? [];
+  const inClear = (x: number, z: number) => clear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr);
   const g = new THREE.Group();
   const r = rng(21);
   const T = a.tex;
@@ -157,6 +160,7 @@ export function buildWorld(a: Assets) {
     if (Math.hypot(x - EXP.x, z - EXP.z) < 4 || Math.hypot(x - TANK.x, z - TANK.z) < 5) continue;
     if (z > -6 && Math.abs(x) < 11) continue;
     if (z > -30 && Math.abs(x - roadX(z)) < 8.5) continue;
+    if (inClear(x, z)) continue;
     if (r() < 0.72) addTree(x, z, 6 + r() * 4, 'autumn'); else addPine(x, z, 8 + r() * 6);
   }
   // bosque lejano
@@ -181,10 +185,12 @@ export function buildWorld(a: Assets) {
   const tank = buildTank(a);
   tank.g.position.set(TANK.x, 0, TANK.z);
   tank.g.rotation.y = Math.atan2(EXP.x - TANK.x, EXP.z - TANK.z);
-  g.add(tank.g);
+  if (!old) g.add(tank.g);
+  const woodM = pbr(T.weathered_planks, [0.3, 3], {color: '#8b7a66'});
+  const metalW = new THREE.MeshStandardMaterial({color: '#e9e6df', roughness: 0.5, metalness: 0.3});
+  if (!old) {
 
   // ---------- barrera de paso (roja y blanca, levantada) ----------
-  const metalW = new THREE.MeshStandardMaterial({color: '#e9e6df', roughness: 0.5, metalness: 0.3});
   const bz = -9.5, bx = roadX(bz) - ROAD_W / 2 - 0.6;
   mesh(new RoundedBoxGeometry(0.35, 1.1, 0.35, 2, 0.04), new THREE.MeshStandardMaterial({color: '#3c3f44', roughness: 0.6, metalness: 0.5}), bx, 0.55, bz);
   const arm = new THREE.Group(); arm.position.set(bx, 1.0, bz); arm.rotation.z = -1.25; g.add(arm);
@@ -200,7 +206,6 @@ export function buildWorld(a: Assets) {
   const postTex = stripeTex('#d8261e', '#f4f1ea', 10, true); postTex.repeat.set(1, 1);
   mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.4, 14), new THREE.MeshStandardMaterial({map: postTex, roughness: 0.5}), hx - 1.4, 1.2, hz + 1.2);
   // ---------- postes de telégrafo con cables ----------
-  const woodM = pbr(T.weathered_planks, [0.3, 3], {color: '#8b7a66'});
   const insM = new THREE.MeshStandardMaterial({color: '#f2efe6', roughness: 0.3});
   const tops: THREE.Vector3[][] = [];
   for (let z = -130; z <= 20; z += 13) {
@@ -234,6 +239,7 @@ export function buildWorld(a: Assets) {
     mesh(new THREE.CylinderGeometry(0.05, 0.06, 7, 10), metalW, fx, 3.5, fz);
     const fl = mesh(new THREE.PlaneGeometry(2.6, 1.6, 30, 12).translate(1.3, 0, 0), flagM, fx + 0.05, 6.1, fz); fl.rotation.y = ry; fl.castShadow = true;
   }
+  }
   // ---------- cerca de madera y rocas ----------
   for (let z = -40; z < -4; z += 2.2) {
     const x = roadX(z) - ROAD_W / 2 - 1.6;
@@ -255,18 +261,19 @@ export function buildWorld(a: Assets) {
   const leafSeeds = Array.from({length: NL}, (_, i) => { leaves.setColorAt(i, lc[i % lc.length]); return {x: -6 + r() * 12, y: r() * 7, z: -12 + r() * 16, p: r() * 10, s: 0.25 + r() * 0.35}; });
   leaves.castShadow = false; g.add(leaves);
 
-  function update(W: number) {
-    uW.value = W;
+  let lcx = 0, lcz = 0;
+  function update(W: number, cx = 0, cz = 0) {
+    uW.value = W; lcx = cx; lcz = cz;
     tank.update(W);
     leafSeeds.forEach((s, i) => {
       const y = (((s.y - s.s * W) % 7) + 7) % 7 + 0.05;
       e.set(s.p + W * 2.6, s.p * 2 + W * 1.7, Math.sin(W * 2.2 + s.p) * 1.5);
-      m4.compose(sv.set(s.x + 0.5 * Math.sin(W * 1.1 + s.p) + W * 0.15, y, s.z + 0.35 * Math.cos(W * 0.9 + s.p)), q.setFromEuler(e), new THREE.Vector3(1, 1, 1));
+      m4.compose(sv.set(lcx + s.x + 0.5 * Math.sin(W * 1.1 + s.p) + W * 0.15, y, lcz + s.z + 0.35 * Math.cos(W * 0.9 + s.p)), q.setFromEuler(e), new THREE.Vector3(1, 1, 1));
       leaves.setMatrixAt(i, m4);
     });
     leaves.instanceMatrix.needsUpdate = true;
   }
-  return {g, update, tank};
+  return {g, update, tank, leaves, grassM: grassM, leafM};
 }
 
 // Tanque hecho con piezas: casco con bordes redondeados, orugas, ruedas, torreta, cañón con freno de boca, escotilla, antena, cajas.

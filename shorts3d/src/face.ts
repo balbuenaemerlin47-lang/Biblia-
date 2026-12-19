@@ -1,7 +1,14 @@
 import {Eyes, Mouth} from './timeline';
 // Dibuja la cara plana (estilo dibujo) en un canvas transparente.
 export const FACE_W = 512, FACE_H = 448;
-export function drawFace(ctx: CanvasRenderingContext2D, eyes: Eyes, mouth: Mouth, talk: number, pupil: [number, number], t: number) {
+export type Brows = 'none' | 'angry' | 'worried' | 'up';
+export type FaceExtra = {brows?: Brows; mustache?: string | null; beard?: string | null};
+// devuelve una clave: si no cambió desde el cuadro anterior no hace falta volver a subir la textura
+export function faceKey(eyes: Eyes, mouth: Mouth, talk: number, pupil: [number, number], t: number, ex: FaceExtra = {}) {
+  const open = talk ? Math.round((0.35 + 0.65 * Math.abs(Math.sin(t * 13.5) * Math.cos(t * 5.1))) * 8) : 0;
+  return [eyes, mouth, open, pupil[0].toFixed(1), pupil[1].toFixed(1), ex.brows ?? 'none'].join('|');
+}
+export function drawFace(ctx: CanvasRenderingContext2D, eyes: Eyes, mouth: Mouth, talk: number, pupil: [number, number], t: number, fx: FaceExtra = {}) {
   ctx.clearRect(0, 0, FACE_W, FACE_H);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
@@ -35,12 +42,28 @@ export function drawFace(ctx: CanvasRenderingContext2D, eyes: Eyes, mouth: Mouth
       ctx.beginPath(); ctx.moveTo(x - 22, ey + 2); ctx.quadraticCurveTo(x, ey + 12, x + 22, ey + 2); ctx.stroke();
     }
   }
+  // cejas (enojo, miedo, sorpresa)
+  if (fx.brows && fx.brows !== 'none') {
+    ctx.lineWidth = 14;
+    for (const [i, x] of [FACE_W * 0.36, FACE_W * 0.64].entries()) {
+      const side = i === 0 ? -1 : 1, by = ey - (eyes === 'wide' ? 72 : 52);
+      const inner = fx.brows === 'angry' ? 16 : fx.brows === 'worried' ? -14 : -4, outer = fx.brows === 'angry' ? -8 : fx.brows === 'worried' ? 10 : -4;
+      ctx.beginPath(); ctx.moveTo(x - side * 26, by + inner); ctx.lineTo(x + side * 28, by + outer + (fx.brows === 'up' ? -10 : 0)); ctx.stroke();
+    }
+  }
   // boca: cuando habla se abre y cierra
   const open = talk ? 0.35 + 0.65 * Math.abs(Math.sin(t * 13.5) * Math.cos(t * 5.1)) : 0;
   const mx = FACE_W * 0.5, my = FACE_H * 0.7;
   ctx.save(); ctx.translate(mx, my); ctx.scale(1.3, 1.3); ctx.translate(-mx, -my);
   ctx.lineWidth = 12;
-  if (mouth === 'o') {
+  if (mouth === 'yell') {
+    // grito: boca muy abierta, ancha arriba
+    const h = 30 + open * 14;
+    ctx.beginPath(); ctx.moveTo(mx - 40, my - 14); ctx.quadraticCurveTo(mx, my - 24, mx + 40, my - 14); ctx.quadraticCurveTo(mx + 30, my + h * 1.6, mx, my + h * 1.6); ctx.quadraticCurveTo(mx - 30, my + h * 1.6, mx - 40, my - 14); ctx.fill();
+    ctx.save(); ctx.clip(); ctx.fillStyle = '#e0605a'; ctx.beginPath(); ctx.ellipse(mx, my + h * 1.5, 26, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); ctx.fillStyle = '#151515';
+  } else if (mouth === 'frown' && !talk) {
+    ctx.beginPath(); ctx.moveTo(mx - 28, my + 10); ctx.quadraticCurveTo(mx, my - 14, mx + 28, my + 10); ctx.stroke();
+  } else if (mouth === 'o') {
     ctx.beginPath(); ctx.ellipse(mx, my, 17, 22 + open * 8, 0, 0, Math.PI * 2); ctx.fill();
   } else if (mouth === 'flat' && !talk) {
     ctx.beginPath(); ctx.moveTo(mx - 24, my); ctx.lineTo(mx + 24, my); ctx.stroke();
@@ -65,4 +88,21 @@ export function drawFace(ctx: CanvasRenderingContext2D, eyes: Eyes, mouth: Mouth
     ctx.beginPath(); ctx.moveTo(mx - 30, my - 4); ctx.quadraticCurveTo(mx, my + 22, mx + 30, my - 4); ctx.stroke();
   }
   ctx.restore();
+  if (fx.beard) {
+    ctx.fillStyle = fx.beard;
+    ctx.beginPath(); ctx.moveTo(FACE_W * 0.24, FACE_H * 0.62); ctx.quadraticCurveTo(FACE_W * 0.5, FACE_H * 1.12, FACE_W * 0.76, FACE_H * 0.62);
+    ctx.quadraticCurveTo(FACE_W * 0.5, FACE_H * 0.86, FACE_W * 0.24, FACE_H * 0.62); ctx.fill();
+  }
+  if (fx.mustache) {
+    // bigote grande de puntas curvas (húsares, oficiales, turcos)
+    const mx = FACE_W * 0.5, my = FACE_H * 0.6;
+    ctx.fillStyle = fx.mustache;
+    for (const sd of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(mx, my - 4);
+      ctx.bezierCurveTo(mx + sd * 40, my - 30, mx + sd * 80, my - 6, mx + sd * 104, my - 30);
+      ctx.bezierCurveTo(mx + sd * 92, my + 16, mx + sd * 40, my + 18, mx, my + 8);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#151515';
+  }
 }
