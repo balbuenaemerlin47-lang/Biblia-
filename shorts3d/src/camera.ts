@@ -4,26 +4,27 @@ import {T_FREEZE, T_IMPACT, T_RESUME, T_REW_END, charPos} from './timeline';
 type K = {t: number; az: number; el: number; r: number; tg: [number, number, number] | 'char'; fov: number; cut?: boolean};
 // El personaje manda: casi siempre cerca (ocupa media pantalla o más) y la explosión detrás.
 const E: [number, number, number] = [-1.9, 2.3, -5.6];
+// Lente larga (~32°) y cámara lejos: el personaje ocupa 35–55 % del alto con el mundo alrededor (como la referencia).
 const KEYS: K[] = [
-  {t: 0.0, az: 18, el: 4, r: 3.5, tg: 'char', fov: 48},
-  {t: 1.35, az: 8, el: 5, r: 3.7, tg: 'char', fov: 48},
-  {t: 1.5, az: 24, el: 9, r: 7.2, tg: [-1.0, 2.1, -2.6], fov: 52, cut: true},
-  {t: 1.95, az: 20, el: 8, r: 6.6, tg: [-1.0, 2.1, -2.6], fov: 52},
-  {t: T_FREEZE, az: 14, el: 2, r: 2.9, tg: 'char', fov: 46, cut: true},
-  {t: 2.6, az: -6, el: -5, r: 3.0, tg: [0, 1.6, 0.45], fov: 46},
-  {t: 3.45, az: -42, el: 2, r: 3.5, tg: [-0.3, 1.75, 0.1], fov: 48},
-  {t: 3.9, az: 50, el: 6, r: 7.6, tg: E, fov: 50, cut: true},
-  {t: 4.6, az: 82, el: 9, r: 6.8, tg: E, fov: 50},
-  {t: 4.75, az: 28, el: 5, r: 3.6, tg: 'char', fov: 48, cut: true},
-  {t: 6.4, az: 58, el: 4, r: 3.3, tg: 'char', fov: 48},
-  {t: 6.95, az: 36, el: 6, r: 6.6, tg: [0, 1.9, 0.3], fov: 52, cut: true},
-  {t: T_REW_END, az: 27, el: 5, r: 6.0, tg: [0, 1.9, 0.3], fov: 52},
-  {t: T_RESUME, az: 30, el: 4, r: 3.4, tg: 'char', fov: 48, cut: true},
-  {t: T_IMPACT, az: 32, el: 4, r: 3.6, tg: 'char', fov: 48},
-  {t: 10.0, az: 40, el: 3, r: 3.0, tg: 'char', fov: 48},
+  {t: 0.0, az: 14, el: -2, r: 10.8, tg: 'char', fov: 32},
+  {t: 1.35, az: 6, el: -1, r: 10.2, tg: 'char', fov: 32},
+  {t: 1.5, az: 22, el: 6, r: 14, tg: [-1.0, 2.2, -3.0], fov: 34, cut: true},
+  {t: 1.95, az: 18, el: 5, r: 12.5, tg: [-1.0, 2.2, -3.0], fov: 34},
+  {t: T_FREEZE, az: 12, el: -3, r: 8.6, tg: 'char', fov: 32, cut: true},
+  {t: 2.6, az: -8, el: -5, r: 9.4, tg: [0, 1.5, 0.3], fov: 32},
+  {t: 3.45, az: -38, el: -2, r: 10.3, tg: [-0.3, 1.6, 0.1], fov: 32},
+  {t: 3.9, az: 40, el: 6, r: 19, tg: E, fov: 32, cut: true},
+  {t: 4.6, az: 68, el: 8, r: 18, tg: E, fov: 32},
+  {t: 4.75, az: 24, el: -2, r: 10.6, tg: 'char', fov: 32, cut: true},
+  {t: 6.4, az: 50, el: -2, r: 9.6, tg: 'char', fov: 32},
+  {t: 6.95, az: 30, el: 4, r: 15, tg: [-0.4, 1.9, -0.6], fov: 32, cut: true},
+  {t: T_REW_END, az: 22, el: 3, r: 14, tg: [-0.4, 1.9, -0.6], fov: 32},
+  {t: T_RESUME, az: 28, el: -2, r: 10.3, tg: 'char', fov: 32, cut: true},
+  {t: T_IMPACT, az: 30, el: -2, r: 10.6, tg: 'char', fov: 32},
+  {t: 10.0, az: 36, el: -3, r: 9.1, tg: 'char', fov: 32},
 ];
 function val(k: K, t: number): number[] {
-  const tg = k.tg === 'char' ? (() => { const p = charPos(t); return [p.x, 1.55, p.z + 0.2]; })() : k.tg;
+  const tg = k.tg === 'char' ? (() => { const p = charPos(t); return [p.x, 1.4, p.z + 0.2]; })() : k.tg;
   return [k.az, k.el, k.r, tg[0], tg[1], tg[2], k.fov];
 }
 export function cameraAt(t: number) {

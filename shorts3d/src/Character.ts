@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import {GLTF} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import {outlineMat, toon} from './materials';
+import {outlineMat} from './materials';
+import type {Assets} from './assets';
 import {drawFace, FACE_H, FACE_W} from './face';
 import {actWeights, armGesture, charPos, Clip, face, headLook} from './timeline';
 
@@ -43,7 +44,7 @@ function lacesTex() {
   return tx;
 }
 
-export function buildCharacter(gltf: GLTF): Character {
+export function buildCharacter(gltf: GLTF, assets?: Assets): Character {
   const model = SkeletonUtils.clone(gltf.scene) as THREE.Group;
   const group = new THREE.Group();
   group.add(model);
@@ -72,11 +73,15 @@ export function buildCharacter(gltf: GLTF): Character {
     part(new THREE.CapsuleGeometry(r, Math.max(0.001, a.distanceTo(b)), 6, 12), mat, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), along(a, b), new THREE.Vector3(1, 1, 1)), parent, ol);
   const mark = (p: THREE.Vector3, parent: THREE.Object3D) => { const o = new THREE.Object3D(); o.position.copy(p); model.add(o); o.updateMatrixWorld(true); parent.attach(o); return o; };
 
-  const T = toon;
-  const mCoat = T(PALETTE.coat), mCoatD = T(PALETTE.coatDark), mCollar = T(PALETTE.collar), mSeam = T(PALETTE.seam), mBtn = T(PALETTE.buttons);
-  const mLimb = T(PALETTE.limbs), mGlove = T(PALETTE.gloves), mCuff = T(PALETTE.gloveCuff), mSole = T(PALETTE.bootSole);
-  const mBoot = T('#ffffff', {map: lacesTex()}), mBootPlain = T(PALETTE.boots);
-  const mHead = T(PALETTE.head);
+  // Materiales físicos: el muñeco recibe la luz real del mundo (sol, cielo, sombras), como en la referencia.
+  const T = (color: THREE.ColorRepresentation, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({color, roughness: 0.78, metalness: 0, ...extra});
+  const nrm = (k: 'knitted_fleece' | 'fabric_leather_01', rep: number) => { const t0 = assets?.tex[k].normalMap; if (!t0) return {}; const t = t0.clone(); t.repeat.set(rep, rep); t.needsUpdate = true; return {normalMap: t}; };
+  const knit = nrm('knitted_fleece', 4), leather = nrm('fabric_leather_01', 2);
+  const wool = knit.normalMap ? {normalMap: knit.normalMap, normalScale: new THREE.Vector2(0.35, 0.35)} : {};
+  const mCoat = T(PALETTE.coat, {...wool, roughness: 0.85}), mCoatD = T(PALETTE.coatDark, wool), mCollar = T(PALETTE.collar, wool), mSeam = T(PALETTE.seam), mBtn = T(PALETTE.buttons, {metalness: 0.8, roughness: 0.3});
+  const mLimb = T(PALETTE.limbs, {roughness: 0.5}), mGlove = T(PALETTE.gloves, {...leather, roughness: 0.6}), mCuff = T(PALETTE.gloveCuff, leather), mSole = T(PALETTE.bootSole);
+  const mBoot = T('#ffffff', {map: lacesTex(), ...leather}), mBootPlain = T(PALETTE.boots, {...leather, roughness: 0.55});
+  const mHead = T(PALETTE.head, {roughness: 0.55, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.28});
 
   // ---- brazos: palitos negros finos, con guante grande de puño ancho ----
   for (const s of ['L', 'R']) {
@@ -155,8 +160,8 @@ export function buildCharacter(gltf: GLTF): Character {
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = THREE.RepeatWrapping; tx.repeat.set(3, 1);
     return tx;
   })();
-  const mHatK = T('#ffffff', {map: hatTex});
-  const mCuffB = T(PALETTE.scarfA), mPom = T(PALETTE.hatFur);
+  const mHatK = T('#ffffff', {map: hatTex, ...knit});
+  const mCuffB = T(PALETTE.scarfA, knit), mPom = T(PALETTE.hatFur, knit);
   const hatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.1, 0, 0));
   const hatC = hc.clone().add(new THREE.Vector3(0, 0.01, -0.01));
   part(new THREE.SphereGeometry(R * 1.05, 44, 22, 0, Math.PI * 2, 0, Math.PI * 0.5), mHatK, new THREE.Matrix4().compose(hatC, hatQ, new THREE.Vector3(1, 1, 1)), headB, 0.016);
@@ -189,10 +194,10 @@ export function buildCharacter(gltf: GLTF): Character {
     chains.push(c);
   }
   const scarfTex = stripes(PALETTE.scarfA, PALETTE.scarfB, true, 1); scarfTex.repeat.set(1 / 0.12, 1 / 0.12);
-  const mScarf = T('#ffffff', {map: scarfTex, side: THREE.DoubleSide});
+  const mScarf = T('#ffffff', {map: scarfTex, side: THREE.DoubleSide, ...knit});
   // vuelta de la bufanda alrededor del cuello
   const wrapTex = stripes(PALETTE.scarfA, PALETTE.scarfB, false, 6);
-  part(new THREE.TorusGeometry(0.165, 0.06, 14, 36).rotateX(Math.PI / 2).scale(1, 1.15, 0.88), T('#ffffff', {map: wrapTex}), new THREE.Matrix4().makeTranslation(cc.x, top + 0.01, cc.z + 0.012), bone('Chest'), 0.013);
+  part(new THREE.TorusGeometry(0.165, 0.06, 14, 36).rotateX(Math.PI / 2).scale(1, 1.15, 0.88), T('#ffffff', {map: wrapTex, ...knit}), new THREE.Matrix4().makeTranslation(cc.x, top + 0.01, cc.z + 0.012), bone('Chest'), 0.013);
   const scarfW = (i: number) => 0.1 + 0.012 * Math.sin(i * 1.3);
   chain(mark(new THREE.Vector3(cc.x + 0.07, top - 0.03, cc.z + 0.17), bone('Chest')), 14, 0.055, scarfW, 0.02, mScarf, new THREE.Vector3(0.12, -1, 0.25), 0.9, 0.986, 'coat', 'fringe');
   chain(mark(new THREE.Vector3(cc.x - 0.05, top - 0.02, cc.z + 0.16), bone('Chest')), 11, 0.055, scarfW, 0.02, mScarf, new THREE.Vector3(-0.05, -1, 0.3), 0.9, 0.986, 'coat', 'fringe');

@@ -168,13 +168,13 @@ const GEST: [number, Arm, Arm][] = [
   [5.3, OPEN, SMALL], [6.15, SMALL, OPEN], [6.6, HIP, A(0.35, 1.0, 1.2, 0.5)], [7.9, HIP, HIP], [8.4, SMALL, SMALL],
   [8.7, UP, UP], [9.25, SHRUG, SHRUG],
 ];
-const backOut = (x: number) => { const c = clamp(x), k = 1.9; return 1 + (k + 1) * (c - 1) ** 3 + k * (c - 1) ** 2; };
+const backOut = (x: number) => { const c = clamp(x), k = 2.6; return 1 + (k + 1) * (c - 1) ** 3 + k * (c - 1) ** 2; };
 export function armGesture(t: number): {L: Arm; R: Arm} {
   const pick = (side: 1 | 2): Arm => {
     let i = 0;
     while (i < GEST.length - 1 && t >= GEST[i + 1][0]) i++;
     const from = i > 0 ? GEST[i - 1][side] : GEST[0][side], to = GEST[i][side];
-    const u = i > 0 ? backOut((t - GEST[i][0]) / 0.42) : 1; // llega con un poco de rebote
+    const u = i > 0 ? backOut((t - GEST[i][0]) / 0.18) : 1; // pose a pose: llega en ~5 cuadros, se pasa y se asienta
     const o: any = {};
     for (const k of ['lift', 'fwd', 'twist', 'bend'] as const) o[k] = from[k] + (to[k] - from[k]) * u;
     // vida: nunca quietos del todo

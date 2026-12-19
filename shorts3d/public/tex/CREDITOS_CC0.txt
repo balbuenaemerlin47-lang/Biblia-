@@ -1,0 +1,4 @@
+Texturas y cielo: Poly Haven (https://polyhaven.com), CC0 1.0 (dominio público).
+Copias de 1k obtenidas de los conjuntos de Hugging Face hanshuo123i/polyhaven-textures-1k,
+leodriesch/open-hdri-1k (licencia CC0-1.0) y Azily/polyhaven_outdoor.
+Cielo: kloofendal_48d_partly_cloudy_puresky (Greg Zaal / Jarod Guest).
