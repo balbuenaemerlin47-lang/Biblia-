@@ -37,7 +37,7 @@ const stripeTex = (a: string, b: string, n: number, vertical = false) => {
 };
 
 // old = mundo de época (sin tanque, barrera, caseta, postes ni banderas modernas); clear = claros sin árboles [x, z, radio]
-export function buildWorld(a: Assets, opts: {old?: boolean; clear?: [number, number, number][]} = {}) {
+export function buildWorld(a: Assets, opts: {old?: boolean; clear?: [number, number, number][]; dry?: boolean; gaps?: [number, number, number][]} = {}) {
   const old = !!opts.old, clear = opts.clear ?? [];
   const inClear = (x: number, z: number) => clear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr);
   const g = new THREE.Group();
@@ -81,7 +81,7 @@ export function buildWorld(a: Assets, opts: {old?: boolean; clear?: [number, num
   ribbon(ROAD_W, 0.02, roadM, 4).renderOrder = 2;
   // charcos que reflejan el cielo
   const puddleM = new THREE.MeshStandardMaterial({color: '#2a2a2a', metalness: 1, roughness: 0.06, envMapIntensity: 1.2, polygonOffset: true, polygonOffsetFactor: -4});
-  for (const [z, ox, s] of [[-7.5, 0.6, 1.0], [-13, -0.7, 1.4], [-22, 0.3, 1.8], [3.5, -0.8, 0.8], [-32, 0.8, 1.6]] as [number, number, number][]) {
+  if (!opts.dry) for (const [z, ox, s] of [[-7.5, 0.6, 1.0], [-13, -0.7, 1.4], [-22, 0.3, 1.8], [3.5, -0.8, 0.8], [-32, 0.8, 1.6]] as [number, number, number][]) {
     const p = mesh(new THREE.CircleGeometry(1, 28).rotateX(-Math.PI / 2), puddleM, roadX(z) + ox, 0.03, z);
     p.scale.set(s * 0.8, 1, s * 0.45); p.rotation.y = r(); p.castShadow = false; p.renderOrder = 3;
   }
@@ -243,6 +243,7 @@ export function buildWorld(a: Assets, opts: {old?: boolean; clear?: [number, num
   // ---------- cerca de madera y rocas ----------
   for (let z = -40; z < -4; z += 2.2) {
     const x = roadX(z) - ROAD_W / 2 - 1.6;
+    if ((opts.gaps ?? []).some(([cx, cz, cr]) => Math.hypot(x - cx, z + 1.1 - cz) < cr)) continue;
     mesh(new THREE.BoxGeometry(0.12, 1.1, 0.12), woodM, x, 0.55, z);
     for (const y of [0.45, 0.9]) mesh(new THREE.BoxGeometry(0.06, 0.1, 2.25), woodM, x, y, z + 1.1);
   }

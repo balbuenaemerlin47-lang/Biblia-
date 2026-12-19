@@ -2,6 +2,9 @@ import * as THREE from 'three';
 import type {ActorScript, Costume} from '../Character';
 import {roadX} from '../world';
 import {A, actor, arms, faces, G, leanAt, look, path, propsAt, sequence, smooth, clamp, Key} from './anim';
+import type {Bang, Big, Cam, ShotDef, Story} from './engine';
+import {buildArmy} from './props';
+import {WORDS} from './karansebes_words';
 // La batalla de Karánsebes (1788) en 1 minuto. Todo el guion de la película está aquí:
 // reparto y vestuario, dónde está cada cosa, qué hace cada actor, las tomas (cámara y luz),
 // los fogonazos y los textos grandes. Los tiempos salen de la voz (palabras.json + 0,3 s).
@@ -203,9 +206,6 @@ SCRIPTS.K3 = actor({path: turkWalk(-0.95, 1.7), yaw: [[55.0, 0.35]], arms: arms(
 export const CARRY: [ActorId, 'austria' | 'ottoman', number, number][] = [['I2', 'austria', -10, 8.0], ['K3', 'ottoman', 46, 99]];
 
 // ================= TOMAS =================
-export type Light = 'dusk' | 'night' | 'day';
-export type Cam = {pos: THREE.Vector3; target: THREE.Vector3; fov: number};
-export type ShotDef = {t0: number; t1: number; light: Light; cast: ActorId[]; cam: (t: number, u: number) => Cam; shake?: number; focus?: (t: number) => THREE.Vector3; army?: boolean; leaves?: [number, number]};
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const lerpV = (a: THREE.Vector3, b: THREE.Vector3, u: number) => a.clone().lerp(b, u);
 const at = (id: ActorId, t: number) => { const p = SCRIPTS[id].pos(t); return V(p.x, 0, p.z); };
@@ -269,44 +269,8 @@ export const SHOTS: ShotDef[] = [
   // 14 · ganaron una batalla que nunca pelearon (se encoge de hombros; la grúa sube y se aleja)
   {t0: 53.8, t1: DUR_S, light: 'day', cast: ['K1', 'K2', 'K3'], cam: dolly(V(4.7, 1.6, -5.4), V(7.0, 7.5, 0.5), V(4.4, 1.45, -10.9), V(6.8, 0.8, -9.8), 30, 36, (u) => smooth(clamp((u - 0.28) / 0.72))), focus: () => V(4.4, 1.4, -10.8)},
 ];
-// Cámara segura. En vertical un actor en primer plano entre la cámara y el sujeto tapa media pantalla:
-// ese actor se quita de toda la toma (castOf). Al sujeto la cámara nunca se le acerca a menos de SUBJ m.
-const SUBJ = 2.3, HEAD_Y = 1.95;
-const castCache = new Map<ShotDef, ActorId[]>();
-export const castOf = (shot: ShotDef): ActorId[] => {
-  let c = castCache.get(shot); if (c) return c;
-  const hide = new Set<ActorId>();
-  for (let t = shot.t0; t < shot.t1; t += 1 / 15) {
-    const cm = shot.cam(t, clamp((t - shot.t0) / (shot.t1 - shot.t0)));
-    const f = cm.target.clone().sub(cm.pos); const D = f.length(); f.normalize();
-    const fp = shot.focus?.(t);
-    for (const id of shot.cast) {
-      const p = SCRIPTS[id].pos(t);
-      if (fp && Math.hypot(p.x - fp.x, p.z - fp.z) < 1.2) continue; // el sujeto marcado nunca se quita
-      const v = V(p.x, HEAD_Y, p.z).sub(cm.pos), along = v.dot(f);
-      if (along < 0.1 || along > D - 1.0 || v.length() > 4.8) continue;
-      const lat = Math.sqrt(Math.max(0, v.lengthSq() - along * along));
-      if (lat < along * Math.tan((cm.fov * PI) / 360) * 0.5625 + 0.45) hide.add(id);
-    }
-  }
-  c = shot.cast.filter((id) => !hide.has(id)); castCache.set(shot, c); return c;
-};
-export const safeCam = (shot: ShotDef, t: number, c: Cam): Cam => {
-  const pos = c.pos.clone(), target = c.target;
-  for (const id of castOf(shot)) {
-    const p = SCRIPTS[id].pos(t), h = V(p.x, HEAD_Y, p.z);
-    const f = target.clone().sub(pos).normalize(), v = h.clone().sub(pos), along = v.dot(f), dist = v.length();
-    if (Math.hypot(v.x, v.z) < 0.75 && pos.y < 2.6) { pos.addScaledVector(f, -1.2); continue; }
-    if (along > 0.1 && dist < SUBJ) { const k = SUBJ - dist; pos.addScaledVector(f, -k); pos.y += k * 0.15; }
-  }
-  return {pos, target, fov: c.fov};
-};
-export const camAt = (t: number) => { const s = shotAt(t); return safeCam(s, t, s.cam(t, easeShot(s, t))); };
-export const shotAt = (t: number) => SHOTS.find((s) => t >= s.t0 && t < s.t1) ?? SHOTS[SHOTS.length - 1];
-
 // ================= FOGONAZOS =================
 // de un actor (sale de la boca de su mosquete) o sueltos en el campamento (a lo lejos)
-export type Bang = {t: number; actor?: ActorId; pos?: [number, number, number]; dir?: [number, number, number]; big?: number};
 const scatter = (t0: number, t1: number, n: number, seed: number, cx: number, cz: number, r: number): Bang[] => {
   let s = seed; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   return Array.from({length: n}, () => { const a = rnd() * PI * 2, d = r * (0.3 + rnd() * 0.7); return {t: t0 + rnd() * (t1 - t0), pos: [cx + Math.cos(a) * d, 1.3, cz + Math.sin(a) * d] as [number, number, number], dir: [Math.cos(a + 1.6), 0.15, Math.sin(a + 1.6)] as [number, number, number], big: 0.9}; });
@@ -321,7 +285,6 @@ export const BANGS: Bang[] = [
 ];
 
 // ================= TEXTOS GRANDES =================
-export type Big = {t0: number; t1: number; text: string; sub?: string; color: string; kind: 'year' | 'count' | 'shout' | 'card'; to?: number};
 export const BIGS: Big[] = [
   {t0: 0.3, t1: 2.35, text: '1788', color: '#ffd23f', kind: 'year'},
   {t0: 2.42, t1: 3.45, text: '100.000', sub: 'SOLDADOS', color: '#ffd23f', kind: 'count', to: 100000},
@@ -331,4 +294,43 @@ export const BIGS: Big[] = [
 ];
 // palabras destacadas en amarillo en los subtítulos
 export const KEYWORDS = ['1788', 'cien', 'mil', 'turcos', 'húsares', 'aguardiente', 'Todos', 'infantería', 'no', 'disparó', 'turco', 'oscuridad', 'enemigo', 'compañero', 'Halt', 'Alá', 'huyó', 'sí', 'mismo', 'vacío', 'nunca', 'pelearon', 'ellos', 'mismos'];
-export const easeShot = (s: ShotDef, t: number) => clamp((t - s.t0) / (s.t1 - s.t0));
+
+// ================= DECORADO =================
+// campamento: carpas, fogatas, carreta, barriles, banderas, cajas; de día, lo que quedó tirado; ejército lejano en la marcha
+const dress: Story['dress'] = ({P, root}) => {
+  const tents = CAMP.tents.map(([x, z, ry]) => { const tn = P.tent(); tn.position.set(x, 0, z); tn.rotation.y = ry; root.add(tn); return tn; });
+  const fires = CAMP.fires.map(([x, z], i) => { const f = P.campfire(31 + i * 7, i === 1 ? 1.15 : 1); f.g.position.set(x, 0, z); root.add(f.g); return f; });
+  const cart = P.cart(4); cart.g.position.set(CAMP.cart[0], 0, CAMP.cart[1]); cart.g.rotation.y = CAMP.cart[2]; root.add(cart.g);
+  const barrels = Array.from({length: 5}, () => { const b = P.barrel(); root.add(b); return b; });
+  for (const [x, z] of CAMP.flags) { const f = P.flag('austria', 4.6, 1.7); f.position.set(x, 0, z); f.rotation.y = 0.5; root.add(f); }
+  const crate = P.crate(); crate.position.set(8.0, 0, -6.0); root.add(crate);
+  const crate2 = P.crate(); crate2.position.set(13.5, 0, -9.7); crate2.rotation.y = 0.4; root.add(crate2);
+  const litter = new THREE.Group();
+  ([[6.2, -8.0, 'hat', 0.3], [9.8, -6.6, 'musket', 1.2], [7.4, -12.4, 'musket', -0.4], [11.2, -9.0, 'hat', 2], [5.0, -5.2, 'hat', 1], [8.6, -10.9, 'musket', 2.6], [12.6, -5.4, 'musket', 0.2], [3.9, -12.2, 'hat', 0.6]] as [number, number, 'hat' | 'musket', number][])
+    .forEach(([x, z, k, r]) => { const o = P.dropped(k); o.position.set(x, 0, z); o.rotation.y = r; litter.add(o); });
+  root.add(litter);
+  const army = buildArmy(3 * 110, (i) => ({lane: ((i % 3) - 1) * 1.05, z: -10.6 - Math.floor(i / 3) * 1.55 + 0.6 * 1.29}), (z) => roadX(z));
+  root.add(army.g);
+  return {
+    hideNear: tents,
+    update: (t, shot, L) => {
+      const day = !L.hor;
+      fires.forEach((f) => f.update(t, day ? 0 : L.fires * (shot.light === 'dusk' ? 0 : 1)));
+      fires.forEach((f, i) => { f.g.visible = !day || i === 1; });
+      cart.load.forEach((b) => (b.visible = CART_LOADED(t)));
+      const gb = GROUND_BARRELS(t);
+      barrels.forEach((b, i) => { const k = gb[i]; b.visible = !!k; if (k) { b.position.set(k[0], k[2] ? 0.27 : 0, k[1]); b.rotation.set(k[2] ? Math.PI / 2 : 0, k[3], 0, 'YXZ'); } });
+      litter.visible = day;
+      army.g.visible = !!shot.army;
+      if (shot.army) army.update(t, 1.29, (z) => Math.atan2(roadX(z + 1) - roadX(z), 1));
+    },
+  };
+};
+
+export const karansebes: Story = {
+  FPS, DUR_S, DURATION, VOICE_AT, CAST, SCRIPTS, SHOTS, BANGS, BIGS, KEYWORDS, WORDS, CARRY,
+  KICKS: [26.42, 29.05, 37.75, 39.26, 43.55],
+  WHITES: [[26.42, 0.12, 0.55], [36.95, 0.12, 0.45], [43.66, 0.1, 0.35], [39.26, 0.08, 0.3]],
+  BLACKS: [[48.2, 48.75]],
+  clear: [[9.5, -7, 14]], old: true, dress,
+};

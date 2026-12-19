@@ -198,7 +198,7 @@ export function buildSky() {
 }
 
 // ---- fogonazos de mosquete con humo (eventos con tiempo y lugar) ----
-export type Shot = {t: number; pos: THREE.Vector3; dir: THREE.Vector3; big?: number};
+export type Shot = {t: number; pos: THREE.Vector3; dir: THREE.Vector3; big?: number; kind?: 'gun' | 'photo' | 'puff'};
 export function buildShots(maxLights = 3) {
   const g = new THREE.Group();
   const flashM = new THREE.SpriteMaterial({map: softDot, color: '#ffe2a0', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true});
@@ -216,11 +216,13 @@ export function buildShots(maxLights = 3) {
     const live = shots.filter((s) => t >= s.t && t < s.t + 3.5).sort((a, b) => b.t - a.t);
     for (const s of live) {
       const d = t - s.t, big = s.big ?? 1;
-      if (d < 0.1 && fi < N) {
+      const kind = s.kind ?? 'gun';
+      if (d < 0.1 && fi < N && kind !== 'puff') {
         const f = flashes[fi++], k = 1 - d / 0.1;
         f.s.visible = true; f.s.position.copy(s.pos).addScaledVector(s.dir, 0.25); f.s.scale.setScalar((1.2 + 1.4 * k) * big); (f.s.material as THREE.SpriteMaterial).opacity = k;
-        f.c.visible = true; f.c.position.copy(s.pos); f.c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), s.dir); f.c.scale.set(big * (0.8 + k), big * (0.8 + k), big * (0.6 + 1.2 * k)); (f.c.material as THREE.MeshBasicMaterial).opacity = k;
-        if (li < lights.length) { const l = lights[li++]; l.position.copy(s.pos); l.intensity = 60 * k * big * (0.4 + dark); }
+        if (kind === 'photo') { (f.s.material as THREE.SpriteMaterial).color.set('#ffffff'); f.s.scale.multiplyScalar(1.6); } else (f.s.material as THREE.SpriteMaterial).color.set('#ffe2a0');
+        if (kind === 'gun') f.c.visible = true; f.c.position.copy(s.pos); f.c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), s.dir); f.c.scale.set(big * (0.8 + k), big * (0.8 + k), big * (0.6 + 1.2 * k)); (f.c.material as THREE.MeshBasicMaterial).opacity = k;
+        if (li < lights.length) { const l = lights[li++]; l.position.copy(s.pos); l.color.set(kind === 'photo' ? '#ffffff' : '#ffc070'); l.intensity = (kind === 'photo' ? 140 : 60) * k * big * (0.4 + dark); }
       }
       for (let j = 0; j < 5 && pi < puffs.length; j++) {
         const p = puffs[pi++], u = Math.min(1, d / 3.5), gr = 1 - Math.exp(-d * 3.5);
@@ -228,7 +230,7 @@ export function buildShots(maxLights = 3) {
         p.position.copy(s.pos).addScaledVector(s.dir, (0.3 + j * 0.25) * gr * 1.6).add(new THREE.Vector3(Math.sin(j * 2.1) * 0.2 * gr, 0.15 * j * gr + d * 0.25, Math.cos(j * 1.7) * 0.2 * gr));
         p.scale.setScalar((0.35 + j * 0.12 + gr * 1.1) * big);
         (p.material as THREE.SpriteMaterial).opacity = 0.55 * (1 - u) * Math.min(1, d / 0.05);
-        (p.material as THREE.SpriteMaterial).color.set(dark > 0.5 ? '#8e8a86' : '#d8d4cc');
+        (p.material as THREE.SpriteMaterial).color.set(kind === 'puff' && !dark ? '#c9c3b8' : dark > 0.5 ? '#8e8a86' : '#d8d4cc');
       }
     }
   }

@@ -3,8 +3,7 @@ import {AbsoluteFill, continueRender, delayRender, staticFile, useCurrentFrame, 
 import {ThreeCanvas} from '@remotion/three';
 import {Assets, loadAssets} from '../assets';
 import {FilmScene} from './FilmScene';
-import {BIGS, DUR_S, FPS, KEYWORDS, VOICE_AT} from './story';
-import {WORDS} from './words';
+import type {Big, Story} from './engine';
 
 const fontCss = `
 @font-face{font-family:'Mont';font-weight:600;src:url(${staticFile('fonts/montserrat-latin-600-normal.woff2')}) format('woff2');}
@@ -14,23 +13,26 @@ const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 // subtítulos palabra por palabra en grupos cortos (se corta en pausas y en signos)
 const clean = (w: string) => w.replace(/["“”]/g, '');
-const GROUPS: {t0: number; t1: number; words: [string, number, boolean][]}[] = (() => {
-  const out: {t0: number; t1: number; words: [string, number, boolean][]}[] = [];
+type Group = {t0: number; t1: number; words: [string, number, boolean][]};
+const groupsOf = (S: Story): Group[] => {
+  const out: Group[] = [];
   let cur: [string, number, boolean][] = [];
-  WORDS.forEach(([w, a, b], i) => {
+  S.WORDS.forEach(([w, a, b], i) => {
     const bare = clean(w).replace(/[¡!¿?.,:…]/g, '');
-    const key = KEYWORDS.some((k) => k.toLowerCase() === bare.toLowerCase());
-    cur.push([clean(w), a + VOICE_AT, key]);
-    const next = WORDS[i + 1];
+    const key = S.KEYWORDS.some((k) => k.toLowerCase() === bare.toLowerCase());
+    cur.push([clean(w), a + S.VOICE_AT, key]);
+    const next = S.WORDS[i + 1];
     const brk = !next || /[.,!?:…]$/.test(clean(w)) || cur.length >= 3 || next[1] - b > 0.25;
-    if (brk) { out.push({t0: cur[0][1], t1: (next ? Math.min(next[1], b + 0.6) : b + 0.8) + VOICE_AT, words: cur}); cur = []; }
+    if (brk) { out.push({t0: cur[0][1], t1: (next ? Math.min(next[1], b + 0.6) : b + 0.8) + S.VOICE_AT, words: cur}); cur = []; }
   });
   return out;
-})();
-const Captions: React.FC<{t: number}> = ({t}) => {
-  const g = GROUPS.find((x) => t >= x.t0 - 0.02 && t < x.t1);
+};
+const gcache = new Map<Story, Group[]>();
+const Captions: React.FC<{t: number; S: Story}> = ({t, S}) => {
+  if (!gcache.has(S)) gcache.set(S, groupsOf(S));
+  const g = gcache.get(S)!.find((x) => t >= x.t0 - 0.02 && t < x.t1);
   if (!g) return null;
-  if (BIGS.some((b) => b.kind === 'shout' && t >= b.t0 && t < b.t1)) return null;
+  if (S.BIGS.some((b) => b.kind !== 'card' && t >= b.t0 && t < b.t1)) return null;
   return (
     <div style={{position: 'absolute', top: '64%', left: 50, right: 50, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '0 24px'}}>
       {g.words.filter(([, wt]) => t >= wt - 0.02).map(([w, wt, key], i) => {
@@ -43,9 +45,9 @@ const Captions: React.FC<{t: number}> = ({t}) => {
 };
 
 // textos grandes: año, contador, gritos y cartel de tiempo
-const Bigs: React.FC<{t: number}> = ({t}) => (
+const Bigs: React.FC<{t: number; bigs: Big[]}> = ({t, bigs}) => (
   <>
-    {BIGS.filter((b) => t >= b.t0 && t < b.t1).map((b, i) => {
+    {bigs.filter((b) => t >= b.t0 && t < b.t1).map((b, i) => {
       const d = t - b.t0, out = clamp((b.t1 - t) / 0.18), pop = clamp(d / 0.14);
       const sc = 0.4 + 0.6 * pop + 0.18 * Math.sin(pop * Math.PI);
       const stroke = {WebkitTextStroke: '14px #111', paintOrder: 'stroke fill', textShadow: '0 12px 30px rgba(0,0,0,0.6)'} as React.CSSProperties;
@@ -75,25 +77,25 @@ const Bigs: React.FC<{t: number}> = ({t}) => (
 );
 
 // destellos del disparo, paso a negro al cambiar de día y al final
-const Fades: React.FC<{t: number}> = ({t}) => {
+const Fades: React.FC<{t: number; S: Story}> = ({t, S}) => {
   const f = (c: number, d: number, a: number) => (t >= c && t < c + d ? a * (1 - (t - c) / d) : 0);
-  const white = Math.max(f(26.42, 0.12, 0.55), f(36.95, 0.12, 0.45), f(43.66, 0.1, 0.35), f(39.26, 0.08, 0.3));
-  const black = Math.max(clamp((t - 48.2) / 0.25) * clamp((48.75 - t) / 0.3), clamp((t - (DUR_S - 0.6)) / 0.6), clamp(1 - t / 0.25));
+  const white = Math.max(0, ...S.WHITES.map(([c, d, a]) => f(c, d, a)));
+  const black = Math.max(clamp((t - (S.DUR_S - 0.6)) / 0.6), clamp(1 - t / 0.25), ...S.BLACKS.map(([a, b]) => clamp((t - a) / 0.25) * clamp((b - t) / 0.3)));
   return <>
     {white > 0 && <AbsoluteFill style={{background: '#fff6d8', opacity: white}} />}
     {black > 0 && <AbsoluteFill style={{background: '#000', opacity: black}} />}
   </>;
 };
 
-export const Film: React.FC = () => {
+export const Film: React.FC<{story: Story}> = ({story}) => {
   const frame = useCurrentFrame();
-  const t = frame / FPS;
+  const t = frame / story.FPS;
   const {width, height} = useVideoConfig();
   const [a, setA] = useState<Assets | null>(null);
   const [h] = useState(() => delayRender('modelos', {timeoutInMilliseconds: 180000}));
   useEffect(() => { loadAssets().then((x) => { setA(x); continueRender(h); }); }, [h]);
   // golpe de zoom en el primer instante de algunos momentos (como la referencia)
-  const kc = [26.42, 29.05, 37.75, 39.26, 43.55].filter((c) => t >= c && t < c + 0.5).pop();
+  const kc = story.KICKS.filter((c) => t >= c && t < c + 0.5).pop();
   const kick = kc === undefined ? 1 : 1 + 0.07 * Math.exp(-(t - kc) * 9);
   return (
     <AbsoluteFill style={{backgroundColor: '#000'}}>
@@ -101,13 +103,13 @@ export const Film: React.FC = () => {
       <AbsoluteFill style={{transform: `scale(${kick})`}}>
         {a && (
           <ThreeCanvas width={width} height={height} gl={{antialias: true, powerPreference: 'high-performance'}} camera={{fov: 30, near: 0.08, far: 900, position: [0, 2, 5]}}>
-            <FilmScene frame={frame} assets={a} />
+            <FilmScene frame={frame} assets={a} story={story} />
           </ThreeCanvas>
         )}
       </AbsoluteFill>
-      <Fades t={t} />
-      <Bigs t={t} />
-      <Captions t={t} />
+      <Fades t={t} S={story} />
+      <Bigs t={t} bigs={story.BIGS} />
+      <Captions t={t} S={story} />
     </AbsoluteFill>
   );
 };

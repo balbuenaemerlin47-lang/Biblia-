@@ -19,13 +19,14 @@ export const PALETTE = {
 };
 
 // ---- vestuario: el mismo cuerpo sirve para cualquier historia cambiando ropa, sombrero y objetos ----
-export type Hat = 'chullo' | 'shako' | 'bicorne' | 'kasket' | 'turban' | 'widehat' | 'none';
-export type Prop = 'musket' | 'musketBack' | 'saber' | 'cup' | 'lantern' | 'bottle';
+export type Hat = 'chullo' | 'shako' | 'bicorne' | 'kasket' | 'turban' | 'widehat' | 'bowler' | 'boater' | 'beret' | 'cap' | 'ladyhat' | 'none';
+export type Prop = 'musket' | 'musketBack' | 'saber' | 'cup' | 'lantern' | 'bottle' | 'apple' | 'pistol';
 export type Costume = {
   coat: string; coatDark: string; collar: string; seam: string; buttons: string;
   gloves?: string; boots?: string; hat: Hat; hatColor?: string; hatTrim?: string; plume?: string;
   scarf?: [string, string] | null; crossbelts?: string | null; frogging?: string | null; sash?: string | null;
   mustache?: string | null; beard?: string | null; coatLen?: number; props?: Prop[];
+  bib?: string; pants?: string; shorts?: string; tie?: string; flowers?: string; // dorsal, pantalón largo, pantalón corto, corbata, flores del sombrero
 };
 export const CHANNEL_COSTUME: Costume = {coat: PALETTE.coat, coatDark: PALETTE.coatDark, collar: PALETTE.collar, seam: PALETTE.seam, buttons: PALETTE.buttons, hat: 'chullo', scarf: [PALETTE.scarfA, PALETTE.scarfB]};
 export type ClipName = 'Walk' | 'Idle' | 'Wave' | 'Interact' | 'Run' | 'Punch_Left' | 'Punch_Right' | 'HitRecieve' | 'HitRecieve_2' | 'Death' | 'Gun_Shoot' | 'Idle_Gun' | 'Idle_Gun_Pointing' | 'Idle_Gun_Shoot' | 'Run_Shoot' | 'Sword_Slash' | 'Idle_Sword' | 'Run_Back' | 'Kick_Right' | 'Idle_Neutral';
@@ -130,7 +131,8 @@ export function buildCharacter(gltf: GLTF, assets?: Assets, opts: CharOpts = {})
     const side = s === 'L' ? 1 : -1;
     const thumb = new THREE.CapsuleGeometry(0.025, 0.04, 4, 10);
     part(thumb, mGlove, new THREE.Matrix4().compose(w.clone().addScaledVector(dir, 0.055).add(new THREE.Vector3(0, 0, 0.055)), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.9, 0, side * 0.4)), new THREE.Vector3(1, 1, 1)), bone('Wrist' + s), 0.009);
-    capsuleBetween(wp('UpperLeg' + s), wp('LowerLeg' + s), 0.026, mLimb, bone('UpperLeg' + s));
+    const pc = C.pants ?? C.shorts;
+    capsuleBetween(wp('UpperLeg' + s), wp('LowerLeg' + s), pc ? 0.075 : 0.026, pc ? T(pc, wool) : mLimb, bone('UpperLeg' + s));
   }
 
   // ---- abrigo: túnica larga en A, sin cuello visible (la cabeza va encima) ----
@@ -188,6 +190,17 @@ export function buildCharacter(gltf: GLTF, assets?: Assets, opts: CharOpts = {})
   const stripMat = (c: string, metal = 0) => T(c, {side: THREE.DoubleSide, roughness: metal ? 0.35 : 0.7, metalness: metal, polygonOffset: true, polygonOffsetFactor: -2});
   if (C.crossbelts) { const m = stripMat(C.crossbelts); strip([[0.97, 0.75], [0.6, 0.1], [0.3, -0.45]], 0.055, m); strip([[0.97, -0.75], [0.6, -0.1], [0.3, 0.45]], 0.055, m); }
   if (C.frogging) { const m = stripMat(C.frogging, 0.7); for (const f of [0.84, 0.76, 0.68, 0.6, 0.52]) strip([[f, -0.55], [f - 0.015, 0], [f, 0.55]], 0.022, m, 10); }
+  if (C.tie) strip([[0.98, 0], [0.62, 0.0]], 0.06, stripMat(C.tie), 8);
+  if (C.bib) {
+    // dorsal de tela con el número, cosido sobre el pecho
+    const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d')!;
+    g.fillStyle = '#f6f2e6'; g.fillRect(0, 0, 128, 96); g.strokeStyle = '#222'; g.lineWidth = 5; g.strokeRect(4, 4, 120, 88);
+    g.fillStyle = '#151515'; g.font = 'bold 64px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(C.bib, 64, 52);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const p = surf(0.6, 0, 0.016), y = p.y;
+    const bm = part(new THREE.PlaneGeometry(0.24, 0.18), T('#ffffff', {map: tx, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -3}), new THREE.Matrix4().compose(p, new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.06, 0, 0)), new THREE.Vector3(1, 1, 1)), bone('Torso'), 0);
+    void bm; void y;
+  }
   if (C.sash) { const m = stripMat(C.sash); strip(Array.from({length: 13}, (_, i) => [0.42, -Math.PI + (i * Math.PI * 2) / 12] as [number, number]), 0.13, m, 48); }
 
   // ---- cabeza enorme, apoyada sobre el abrigo ----
@@ -272,6 +285,36 @@ export function buildCharacter(gltf: GLTF, assets?: Assets, opts: CharOpts = {})
     atHead(new THREE.CylinderGeometry(0.25, 0.29, 0.24, 30), mF, hatC.clone().add(new THREE.Vector3(0, R * 0.7 + 0.13, -0.01)), new THREE.Euler(-0.1, 0, 0.05), 0.012);
     atHead(new THREE.CylinderGeometry(0.292, 0.292, 0.05, 30), T(C.hatTrim ?? '#2a1d14'), hatC.clone().add(new THREE.Vector3(0, R * 0.7 + 0.05, -0.005)), new THREE.Euler(-0.1, 0, 0.05), 0);
   }
+  else if (C.hat === 'bowler' || C.hat === 'boater') {
+    // bombín (copa redonda) o canotié de paja (copa plana con cinta)
+    const straw = C.hat === 'boater';
+    const mF = T(C.hatColor ?? (straw ? '#e8cf8a' : '#1c1c20'), straw ? {...knit, roughness: 0.9} : {roughness: 0.45, ...leather});
+    const by = hatC.clone().add(new THREE.Vector3(0, R * 0.74, -0.01)), e = new THREE.Euler(-0.08, 0, 0);
+    atHead(new THREE.CylinderGeometry(straw ? 0.48 : 0.42, straw ? 0.48 : 0.42, 0.03, 40), mF, by, e, 0.01);
+    if (straw) atHead(new THREE.CylinderGeometry(0.27, 0.28, 0.16, 32), mF, by.clone().add(new THREE.Vector3(0, 0.09, 0)), e, 0.012);
+    else atHead(new THREE.SphereGeometry(0.29, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5).scale(1, 1.05, 1), mF, by.clone().add(new THREE.Vector3(0, 0.01, 0)), e, 0.012);
+    atHead(new THREE.CylinderGeometry(straw ? 0.283 : 0.293, straw ? 0.283 : 0.293, 0.05, 32), T(C.hatTrim ?? (straw ? '#2a3f7a' : '#3a2a20')), by.clone().add(new THREE.Vector3(0, 0.045, 0)), e, 0);
+  } else if (C.hat === 'beret') {
+    // boina ladeada
+    const g = new THREE.SphereGeometry(0.36, 32, 14); g.scale(1, 0.32, 1);
+    atHead(g, T(C.hatColor ?? '#1e2430', knit), hatC.clone().add(new THREE.Vector3(0.04, R * 0.86, -0.02)), new THREE.Euler(-0.12, 0, -0.18), 0.012);
+    atHead(new THREE.CylinderGeometry(0.015, 0.015, 0.06, 8), T(C.hatColor ?? '#1e2430'), hatC.clone().add(new THREE.Vector3(0.06, R * 0.86 + 0.13, -0.02)), new THREE.Euler(0, 0, -0.18), 0.004);
+  } else if (C.hat === 'cap') {
+    // gorra corta de corredor con visera
+    const mC = T(C.hatColor ?? '#f2efe6', knit);
+    atHead(new THREE.SphereGeometry(R * 1.03, 36, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), mC, hatC.clone(), new THREE.Euler(-0.18, 0, 0), 0.012);
+    const v = new THREE.CylinderGeometry(0.3, 0.3, 0.018, 28, 1, false, -0.85, 1.7); v.scale(1, 1, 1.3);
+    atHead(v, T(C.hatTrim ?? '#2a2a2e'), hatC.clone().add(new THREE.Vector3(0, R * 0.55, 0.05)), new THREE.Euler(0.2, 0, 0), 0.008);
+  } else if (C.hat === 'ladyhat') {
+    // sombrero de dama: ala muy ancha, cinta y flores
+    const mF = T(C.hatColor ?? '#f3ece0', {...knit, roughness: 0.9});
+    const by = hatC.clone().add(new THREE.Vector3(0, R * 0.72, -0.02)), e = new THREE.Euler(-0.14, 0, 0.06);
+    atHead(new THREE.CylinderGeometry(0.7, 0.66, 0.03, 44), mF, by, e, 0.01);
+    atHead(new THREE.CylinderGeometry(0.27, 0.3, 0.18, 30), mF, by.clone().add(new THREE.Vector3(0, 0.1, 0)), e, 0.012);
+    atHead(new THREE.CylinderGeometry(0.305, 0.305, 0.06, 30), T(C.hatTrim ?? '#c94a6a'), by.clone().add(new THREE.Vector3(0, 0.05, 0)), e, 0);
+    const fl = T(C.flowers ?? '#e8577a', {roughness: 0.6});
+    for (let k = 0; k < 5; k++) { const a = -0.9 + k * 0.42; atHead(new THREE.IcosahedronGeometry(0.06, 1), k % 2 ? T('#f6d04d') : fl, by.clone().add(new THREE.Vector3(Math.sin(a) * 0.3, 0.1, Math.cos(a) * 0.3)), e, 0.006); }
+  }
   const mHatK = T('#ffffff', {map: hatTex, ...knit});
   const mCuffB = T(PALETTE.scarfA, knit), mPom = T(PALETTE.hatFur, knit);
   const hatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.1, 0, 0));
@@ -335,8 +378,8 @@ export function buildCharacter(gltf: GLTF, assets?: Assets, opts: CharOpts = {})
       const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.add(new THREE.Mesh(geo, outlineMat(ol))); g.add(m);
     }
     worldParts.add(g);
-    const legGeo = new THREE.CapsuleGeometry(0.026, LEG0, 6, 12);
-    const leg = new THREE.Mesh(legGeo, mLimb); leg.castShadow = true; leg.add(new THREE.Mesh(legGeo, outlineMat(0.009)));
+    const legGeo = new THREE.CapsuleGeometry(C.pants ? 0.068 : 0.026, LEG0, 6, 12);
+    const leg = new THREE.Mesh(legGeo, C.pants ? T(C.pants, wool) : mLimb); leg.castShadow = true; leg.add(new THREE.Mesh(legGeo, outlineMat(0.009)));
     worldParts.add(leg);
     return {m: g, leg, lower, foot, offQ};
   });
@@ -525,6 +568,19 @@ export function buildCharacter(gltf: GLTF, assets?: Assets, opts: CharOpts = {})
       o = handPose('Idle', 0.5, 'L', new THREE.Quaternion(), 0.09);
       const bg = new THREE.LatheGeometry([[0, 0], [0.06, 0], [0.065, 0.14], [0.03, 0.2], [0.022, 0.28], [0.024, 0.3], [0, 0.3]].map(([a, b]) => new THREE.Vector2(a, b)), 16);
       const bm = new THREE.Mesh(bg, T('#2f6b3a', {roughness: 0.15, metalness: 0.1})); bm.position.set(0, -0.06, 0.07); bm.add(new THREE.Mesh(bg, outlineMat(0.005))); o.add(bm);
+    } else if (pr === 'apple') {
+      o = handPose('Idle', 0.5, 'L', new THREE.Quaternion(), 0.1);
+      const ag = new THREE.SphereGeometry(0.075, 16, 12); ag.scale(1, 0.9, 1);
+      const am = new THREE.Mesh(ag, T('#8a7a2a', {roughness: 0.5})); am.position.set(0, 0.03, 0.06); am.add(new THREE.Mesh(ag, outlineMat(0.006))); o.add(am);
+      const sp = new THREE.Mesh(new THREE.CircleGeometry(0.04, 10), T('#4a3a1a')); sp.position.set(0.05, 0.05, 0.11); sp.lookAt(0.2, 0.1, 0.5); o.add(sp); // mancha podrida
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.04, 5), T('#4a3020')); st.position.set(0, 0.11, 0.06); o.add(st);
+    } else if (pr === 'pistol') {
+      o = handPose('Idle_Gun_Pointing', 0.5, 'R', new THREE.Quaternion());
+      const g = new THREE.Group();
+      const add = (geo: THREE.BufferGeometry, m: THREE.Material, p: [number, number, number], r = 0) => { const k = new THREE.Mesh(geo, m); k.position.set(...p); k.rotation.x = r; k.castShadow = true; k.add(new THREE.Mesh(geo, outlineMat(0.005))); g.add(k); };
+      add(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 10).rotateX(Math.PI / 2), mIron, [0, 0.05, 0.1]);
+      add(new THREE.BoxGeometry(0.04, 0.12, 0.06), mWood, [0, -0.01, -0.01], 0.3);
+      o.add(g);
     } else {
       // farol que cuelga de la mano
       o = handPose('Idle', 0.5, 'L', new THREE.Quaternion(), 0.06);
