@@ -15,7 +15,7 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const ORO = '#ffc44d';
 
 // deforma una esfera con una función (para órganos orgánicos)
-const deformar = (g: THREE.BufferGeometry, f: (v: THREE.Vector3) => void) => {
+export const deformar = (g: THREE.BufferGeometry, f: (v: THREE.Vector3) => void) => {
   const p = g.attributes.position;
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
@@ -37,14 +37,14 @@ const geoGlandula = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
   const r = 1 + 0.05 * Math.sin(v.x * 23) * Math.sin(v.y * 19 + v.z * 9);
   v.multiplyScalar(r);
 });
-const geoCerebro = deformar(new THREE.SphereGeometry(1, 128, 96), (v) => {
+export const geoCerebro = deformar(new THREE.SphereGeometry(1, 128, 96), (v) => {
   v.x *= 1.15;
   v.z *= 0.95;
   v.y *= 0.85;
   const r = 1 + 0.045 * Math.sin(v.x * 17 + v.y * 5) * Math.sin(v.y * 15 + v.z * 13) + 0.02 * Math.sin(v.z * 31);
   v.multiplyScalar(r);
 });
-const geoCorazon = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
+export const geoCorazon = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
   // más ancho arriba, en punta abajo
   const abajo = clamp(-v.y);
   v.x *= 1 - 0.45 * abajo;
@@ -65,7 +65,7 @@ const geoHigado = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
   v.z *= 0.6;
 });
 
-const matOrgano = (color: string, extra: Record<string, unknown> = {}) => <meshPhysicalMaterial color={color} roughness={0.42} clearcoat={0.7} clearcoatRoughness={0.25} sheen={1} sheenColor="#ffb0a0" {...extra} />;
+export const matOrgano = (color: string, extra: Record<string, unknown> = {}) => <meshPhysicalMaterial color={color} roughness={0.42} clearcoat={0.7} clearcoatRoughness={0.25} sheen={1} sheenColor="#ffb0a0" {...extra} />;
 
 const Glandula: React.FC<{pos: [number, number, number]; s: number; brillo: number; espejo?: boolean}> = ({pos, s, brillo, espejo}) => {
   const fres = useMemo(() => fresnelMat(new THREE.Color(ORO), 1.6), []);
@@ -81,8 +81,9 @@ const Glandula: React.FC<{pos: [number, number, number]; s: number; brillo: numb
 // cuerpo translúcido con órganos (cada órgano con su nivel de brillo dorado)
 type Brillos = {cerebro?: number; corazon?: number; pulmones?: number; higado?: number; glandulas?: number; medula?: number};
 const MEDULA = new THREE.CatmullRomCurve3([V(0, 3.25, -0.12), V(0, 2.4, -0.25), V(0, 1.4, -0.22), V(0, 0.95, -0.2)]);
-const Cuerpo3D: React.FC<{t: number; b?: Brillos; senal?: number}> = ({t, b = {}, senal = -1}) => {
+export const Cuerpo3D: React.FC<{t: number; b?: Brillos; senal?: number; pielColor?: string; ancho?: number; mujer?: boolean; sinGlandulas?: boolean; children?: React.ReactNode}> = ({t, b = {}, senal = -1, pielColor = '#5fd8ea', ancho = 1, mujer, sinGlandulas, children}) => {
   const piel = useMemo(() => fresnelMat(new THREE.Color('#5fd8ea'), 2.2), []);
+  piel.uniforms.uColor.value.set(pielColor);
   const oro = useMemo(() => fresnelMat(new THREE.Color(ORO), 1.5), []);
   const g = (k?: number) => k ?? 0;
   return (
@@ -94,12 +95,25 @@ const Cuerpo3D: React.FC<{t: number; b?: Brillos; senal?: number}> = ({t, b = {}
       <mesh position={[0, 2.95, 0]} material={piel}>
         <cylinderGeometry args={[0.16, 0.18, 0.4, 24, 1, true]} />
       </mesh>
-      <mesh position={[0, 1.85, 0]} scale={[1, 1.3, 0.55]} material={piel}>
+      <mesh position={[0, 1.85, 0]} scale={[ancho * (mujer ? 0.9 : 1), 1.3, 0.55]} material={piel}>
         <sphereGeometry args={[0.75, 48, 36]} />
       </mesh>
+      {mujer && (
+        <>
+          <mesh position={[0, 1.05, 0]} scale={[1.3 * ancho, 0.62, 0.75]} material={piel}>
+            <sphereGeometry args={[0.5, 48, 36]} />
+          </mesh>
+          <mesh position={[0, 3.56, -0.07]} scale={[1.08, 1.06, 1.04]} material={piel}>
+            <sphereGeometry args={[0.45, 48, 36]} />
+          </mesh>
+          <mesh position={[0, 3.05, -0.28]} scale={[1, 1, 0.5]} material={piel}>
+            <capsuleGeometry args={[0.36, 0.6, 8, 24]} />
+          </mesh>
+        </>
+      )}
       {[-1, 1].map((s) => (
         <React.Fragment key={s}>
-          <mesh position={[s * 0.95, 1.6, 0]} rotation={[0, 0, s * 0.12]} material={piel}>
+          <mesh position={[s * (0.95 * ancho - (mujer ? 0.08 : 0)), 1.6, 0]} rotation={[0, 0, s * 0.12]} material={piel}>
             <capsuleGeometry args={[0.13, 1.5, 8, 16]} />
           </mesh>
           <mesh position={[s * 0.35, -0.3, 0]} material={piel}>
@@ -122,8 +136,13 @@ const Cuerpo3D: React.FC<{t: number; b?: Brillos; senal?: number}> = ({t, b = {}
       <mesh geometry={geoHigado} position={[-0.18, 1.62, 0.05]} scale={0.3}>{matOrgano('#9c3a28', {emissive: '#6a3c00', emissiveIntensity: 0.5 * g(b.higado)})}</mesh>
       <Rinon3D pos={[-0.26, 1.15, -0.05]} rotY={Math.PI} brillo={0.4} escala={0.17} t={t} />
       <Rinon3D pos={[0.26, 1.15, -0.05]} rotY={0} brillo={0.4} escala={0.17} t={t} />
-      <Glandula pos={[-0.27, 1.31, -0.05]} s={0.08} brillo={0.6 + g(b.glandulas)} espejo />
-      <Glandula pos={[0.27, 1.31, -0.05]} s={0.08} brillo={0.6 + g(b.glandulas)} />
+      {!sinGlandulas && (
+        <>
+          <Glandula pos={[-0.27, 1.31, -0.05]} s={0.08} brillo={0.6 + g(b.glandulas)} espejo />
+          <Glandula pos={[0.27, 1.31, -0.05]} s={0.08} brillo={0.6 + g(b.glandulas)} />
+        </>
+      )}
+      {children}
       {/* señal dorada que baja por la médula */}
       {senal >= 0 && senal <= 1 && (
         <>
