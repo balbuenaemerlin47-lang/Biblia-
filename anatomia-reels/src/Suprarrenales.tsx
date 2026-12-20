@@ -52,7 +52,7 @@ export const geoCorazon = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
   if (v.y < 0) v.y *= 1.35;
   v.x += 0.12 * Math.max(0, v.y) * Math.sign(v.x);
 });
-const geoPulmon = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
+export const geoPulmon = deformar(new THREE.SphereGeometry(1, 96, 64), (v) => {
   v.x *= 0.55;
   v.z *= 0.5;
   v.y *= 1.0;

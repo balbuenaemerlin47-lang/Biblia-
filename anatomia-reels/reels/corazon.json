@@ -1,0 +1,183 @@
+{
+ "tipo": "corazon",
+ "titulo": "corazon",
+ "duracion": 33.2,
+ "voz": "corazon/voz.mp3",
+ "sonidos": [
+  {
+   "t": 0,
+   "tipo": "drone",
+   "vol": 0.25
+  },
+  {
+   "t": 0.05,
+   "tipo": "boom",
+   "vol": 0.35
+  },
+  {
+   "t": 0.15,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 3.68,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 4.05,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 6.0,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 6.37,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 7.63,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 8.0,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 9.84,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 10.21,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 13.48,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 13.85,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 16.18,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 16.55,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 19.83,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 20.2,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 23.36,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 23.73,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 26.58,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 26.95,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 28.12,
+   "tipo": "whoosh",
+   "vol": 0.3
+  },
+  {
+   "t": 28.49,
+   "tipo": "teclas",
+   "vol": 0.2
+  },
+  {
+   "t": 8.1,
+   "tipo": "clac",
+   "vol": 0.3
+  },
+  {
+   "t": 8.4,
+   "tipo": "clac",
+   "vol": 0.3
+  },
+  {
+   "t": 8.7,
+   "tipo": "clac",
+   "vol": 0.3
+  },
+  {
+   "t": 9.0,
+   "tipo": "clac",
+   "vol": 0.3
+  },
+  {
+   "t": 14.0,
+   "tipo": "boom",
+   "vol": 0.35
+  },
+  {
+   "t": 16.6,
+   "tipo": "zap",
+   "vol": 0.35
+  },
+  {
+   "t": 17.7,
+   "tipo": "zap",
+   "vol": 0.3
+  },
+  {
+   "t": 18.8,
+   "tipo": "zap",
+   "vol": 0.3
+  },
+  {
+   "t": 20.4,
+   "tipo": "ping",
+   "vol": 0.3
+  },
+  {
+   "t": 24.0,
+   "tipo": "clac",
+   "vol": 0.4
+  },
+  {
+   "t": 26.8,
+   "tipo": "boom",
+   "vol": 0.5
+  },
+  {
+   "t": 31.4,
+   "tipo": "riser",
+   "vol": 0.35
+  }
+ ]
+}

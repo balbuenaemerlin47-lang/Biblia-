@@ -11,7 +11,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - Temas que funcionan: enseñar algo de UN órgano, como un dato de estudio o curiosidad del cuerpo.
 - Siempre centrado en el órgano y su salud: qué es, dónde está, qué hace y qué pasa cuando falla. NO usar temas de síntoma o situación ("¿por qué te duele el pie?", "¿por qué te mareas?", "¿por qué se te tapan los oídos?"): esos no retienen.
 - Desde dic 2026 ya no hacemos temas de extirpación de órganos: solo enseñanza y curiosidades.
-- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides.
+- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides, corazón.
 
 ## 2. Guion
 - Duración: 35 a 45 s (máximo 60 s), unas 90 a 110 palabras.
