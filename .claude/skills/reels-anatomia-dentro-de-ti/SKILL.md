@@ -63,6 +63,8 @@ Cuando Emerlin pida un prompt o una foto para Facebook, entrega prompts completo
 
 **Alterna dos tipos, siempre pensados para que comenten o compartan:**
 - **Juego:** pregunta grande arriba y opciones A, B y C en botones de colores. Varía la pregunta (qué órgano es, cuál hace tal función, cuál es el más grande). No marques la correcta en la imagen; da la respuesta aparte, para el comentario.
+  - La imagen debe corresponder a la pregunta y no regalar la respuesta. "¿Qué órgano es?": un solo órgano grande en el centro. "¿Quién fabrica/hace X?": X en el centro (por ejemplo, una gota de bilis) y abajo tres tarjetas, cada una con un órgano distinto, su letra y su nombre. Nunca pongas el órgano correcto solo en el centro.
+  - Describe cada órgano por su forma y color para que no salga repetido.
 - **Imagen interesante:** un dato sorprendente, una comparación de tamaño, sano contra dañado, o algo del cuerpo que casi nadie ha visto.
 
 **Estilo aprobado:**
