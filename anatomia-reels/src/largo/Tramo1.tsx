@@ -13,7 +13,8 @@ const geoFibra = () => unaVez('fibra', () => pintar(new THREE.CylinderGeometry(1
 const HEX = (() => {
   const o: number[][] = [];
   for (let q = -3; q <= 3; q++) for (let r = -3; r <= 3; r++) if (Math.abs(q + r) <= 3) o.push([(q + r / 2) * 0.5, r * 0.433]);
-  return o;
+  // de adelante hacia atrás y sin las que nunca se ven: lo tapado no se pinta
+  return o.filter(([z, y]) => z > -0.6 || Math.abs(y) > 0.8).sort((p, q) => q[0] + 0.4 * q[1] - p[0] - 0.4 * p[1]);
 })();
 const Musculo: React.FC<{contrae?: number; fino?: number; brillo?: number; color?: string}> = ({contrae = 0, fino = 0, brillo = 0, color = '#ff6a20'}) => (
   <Instancias geo={geoFibra()} n={HEX.length} f={(i) => {

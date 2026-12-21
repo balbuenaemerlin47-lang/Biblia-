@@ -2,7 +2,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {useFuente} from '../Reel';
-import {Escena, Plano} from './Kit';
+import {CAL, Escena, Plano} from './Kit';
 import {TRAMO1} from './Tramo1';
 import {TRAMO2} from './Tramo2';
 import {TRAMO3} from './Tramo3';
@@ -12,7 +12,8 @@ export const TRAMOS: Record<string, {planos: Plano[]; ini: number; fin: number}>
   '2': {planos: TRAMO2, ini: 286.3, fin: 351.33},
   '3': {planos: TRAMO3, ini: 425.5, fin: 505.1},
 };
-export const Largo: React.FC<Record<string, unknown>> = ({tramo}) => {
+export const Largo: React.FC<Record<string, unknown>> = ({tramo, cal}) => {
+  Object.assign(CAL, cal ?? {});
   useFuente();
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();

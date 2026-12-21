@@ -74,6 +74,8 @@ export const Letras: React.FC<{texto: string; t: number}> = ({texto, t}) => {
   );
 };
 
+// calidad: aa = antialias, dpr = resolución del 3D, simple = sin doble capa de barniz
+export const CAL = {aa: true, dpr: 1, simple: false};
 export const Escena: React.FC<{p: Plano; t: number; b: number; primero: boolean; ultimo: boolean}> = ({p, t, b, primero, ultimo}) => {
   const {width, height} = useVideoConfig();
   const k = clamp((t - p.a) / (b - p.a));
@@ -83,7 +85,7 @@ export const Escena: React.FC<{p: Plano; t: number; b: number; primero: boolean;
   return (
     <AbsoluteFill style={{background: p.fondo ?? TEAL}}>
       <AbsoluteFill style={{filter: g > 0.02 ? `blur(${g * 14}px)` : undefined, transform: `scale(${1 + 0.1 * g})`}}>
-        <ThreeCanvas width={width} height={height} gl={{antialias: true, alpha: true}}>
+        <ThreeCanvas width={width} height={height} dpr={CAL.dpr} gl={{antialias: CAL.aa, alpha: true}}>
           <Ambiente i={0.35} />
           <p.C {...args} />
         </ThreeCanvas>
@@ -151,7 +153,8 @@ export const barrido = (c: THREE.Curve<THREE.Vector3>, r: (u: number, a: number)
 };
 export const curva = (pts: number[][]) => new THREE.CatmullRomCurve3(pts.map((p) => V(p[0], p[1], p[2])));
 
-export const Humedo: React.FC<Record<string, unknown>> = (p) => <meshPhysicalMaterial roughness={0.42} clearcoat={0.45} clearcoatRoughness={0.35} {...p} />;
+const simple = ({clearcoat, clearcoatRoughness, sheen, sheenColor, roughness = 0.42, ...r}: Record<string, unknown>) => ({...r, roughness: (roughness as number) * (1 - 0.35 * ((clearcoat as number) ?? 0.45))});
+export const Humedo: React.FC<Record<string, unknown>> = (p) => (CAL.simple ? <meshStandardMaterial {...simple(p)} /> : <meshPhysicalMaterial roughness={0.42} clearcoat={0.45} clearcoatRoughness={0.35} {...p} />);
 
 // contorno luminoso
 export const Borde: React.FC<{geo: THREE.BufferGeometry; color?: string; color2?: string; f?: number; pot?: number; escala?: number | [number, number, number]; suave?: boolean}> = ({geo, color = '#4dd8ff', color2, f = 1, pot = 2.6, escala = 1.004, suave}) => {
@@ -169,7 +172,7 @@ export const Borde: React.FC<{geo: THREE.BufferGeometry; color?: string; color2?
 type Pelo = {n: number; largo: number; grosor?: number; raiz: string; punta: string; op?: number; quieto?: boolean};
 export const Pelaje: React.FC<{k: string; forma: Forma; t: number; o: Pelo; filtro?: (d: THREE.Vector3) => boolean; vel?: number}> = ({k, forma, t, o, filtro, vel = 9}) => {
   const geo = useMemo(() => unaVez('pelo' + k, () => {
-    const base = new THREE.CylinderGeometry(0.0018, 0.0042, 1, 4, 6, true).translate(0, 0.5, 0);
+    const base = new THREE.CylinderGeometry(0.0018, 0.0042, 1, 3, o.quieto ? 3 : 6, true).translate(0, 0.5, 0);
     const g = new THREE.InstancedBufferGeometry();
     g.index = base.index;
     g.setAttribute('position', base.attributes.position);
@@ -296,7 +299,7 @@ export const Instancias: React.FC<{geo: THREE.BufferGeometry; n: number; f: (i: 
   return <instancedMesh ref={ref} args={[geo, undefined, n]} frustumCulled={false}>{children}</instancedMesh>;
 };
 export const geoGlobulo = () => unaVez('globulo', () => {
-  const g = new THREE.SphereGeometry(1, 28, 18), p = g.attributes.position;
+  const g = new THREE.SphereGeometry(1, 20, 12), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const r = Math.min(1, Math.hypot(p.getX(i), p.getZ(i))), s = Math.sign(p.getY(i));
     p.setY(i, s * 0.5 * Math.sqrt(1 - r * r) * (0.35 + 1.45 * r * r) );
