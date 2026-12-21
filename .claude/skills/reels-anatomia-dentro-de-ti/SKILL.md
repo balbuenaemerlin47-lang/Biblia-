@@ -1,6 +1,6 @@
 ---
 name: reels-anatomia-dentro-de-ti
-description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "dame otro tema" o mande la voz de un guion para animarlo.
+description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "dame otro tema" o mande la voz de un guion para animarlo. Úsala también cuando pida un prompt, una idea o una foto de anatomía para Facebook.
 ---
 
 # Reels de anatomía "Dentro de Ti" (40 a 60 s, vertical)
@@ -56,3 +56,23 @@ Después del guion, detente: Emerlin solo manda la voz. No se piden imágenes ni
 - Cortes: pausas de la voz con `ffmpeg -af silencedetect=n=-35dB:d=0.15`. Para pausas cortas usa d=0.07. Los tiempos de cada palabra se reparten por sílabas dentro de cada tramo de voz.
 - Fotogramas de prueba: `npx remotion still src/index.ts <Comp> out.png --frame=N --props=reels/<tema>.json --scale=0.25 --gl=angle --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
 - Render: `node scripts/render.mjs <tema> --concurrency=2 --gl=angle` (sale en out/<tema>.mp4).
+
+## Fotos para Facebook (prompts para Flow)
+
+Cuando Emerlin pida un prompt o una foto para Facebook, entrega prompts completos, listos para copiar, cada uno en su bloque. Cada prompt debe funcionar solo, sin subir otra imagen. Si es un prompt para editar una foto que ya tiene, dilo claro: hay que subirla junto con el texto.
+
+**Alterna dos tipos, siempre pensados para que comenten o compartan:**
+- **Juego:** pregunta grande arriba y opciones A, B y C en botones de colores. Varía la pregunta (qué órgano es, cuál hace tal función, cuál es el más grande). No marques la correcta en la imagen; da la respuesta aparte, para el comentario.
+- **Imagen interesante:** un dato sorprendente, una comparación de tamaño, sano contra dañado, o algo del cuerpo que casi nadie ha visto.
+
+**Estilo aprobado:**
+- Vertical 4:5. Fondo colorido en degradado con rayos de luz, destellos y confeti. Letras gruesas redondeadas en 3D, amarillas con borde azul oscuro. Botones 3D brillantes. Cambia los colores en cada foto.
+- El órgano SIEMPRE fotorrealista, como render médico 3D de atlas: textura orgánica, capilares, brillo húmedo, volumen y sombras. Nunca infantil, caricatura ni plástico.
+- En el prompt separa en párrafos ÓRGANO (fotorrealista), FONDO, TEXTO ARRIBA y ABAJO. Si pides "estilo de juego" para toda la imagen, el órgano sale infantil.
+- Textos exactos entre comillas, pocos y grandes. Pide ortografía exacta en español, márgenes amplios, nada tapando los textos y ningún otro texto, etiqueta, interfaz ni marca de agua.
+
+**Entrega con cada foto:** el prompt, el texto del post (título en mayúsculas, frase corta con pregunta y exactamente 5 hashtags) y la respuesta si es juego.
+
+**Reglas:** datos médicos correctos; sin sangre explícita; sin "comenta SÍ" ni "comparte si...". Aquí sí se pueden repetir órganos ya usados en videos.
+
+Si el órgano sale infantil, que mande la foto del diseño y otra del órgano realista sobre fondo oscuro liso, y se unen con código (recorte con OpenCV, 1080x1350).
