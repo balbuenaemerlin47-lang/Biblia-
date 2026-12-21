@@ -11,6 +11,7 @@ import {Tres} from './Tres';
 import {Trompa} from './Trompa';
 import {Suprarrenales} from './Suprarrenales';
 import {Tiroides} from './Tiroides';
+import {MuestraXenobot} from './MuestraXenobot';
 import {Corazon} from './Corazon';
 import type {Reel as ReelT} from './tipos';
 import cerebro from '../reels/cerebro.json';
@@ -186,5 +187,6 @@ export const Root: React.FC = () => (
       return {fps, durationInFrames: Math.round(r.duracion * fps)};
     }}
   />
+  <Composition id="MuestraXenobot" component={MuestraXenobot} width={1920} height={1080} fps={30} durationInFrames={310} />
   </>
 );
