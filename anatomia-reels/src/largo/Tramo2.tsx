@@ -303,7 +303,7 @@ const domGraf: React.FC<P> = ({t}) => {
 const EJE = curva([[0.62, 0.42, 0], [0.42, 0.86, 0], [-0.12, 0.98, 0], [-0.62, 0.62, 0], [-0.82, 0, 0], [-0.66, -0.58, 0], [-0.2, -0.9, 0], [0.26, -0.8, 0.04], [0.44, -0.48, 0.08]]);
 const geoEmb = () => unaVez('emb', () => {
   const rad = (u: number) => 0.40 * Math.exp(-(((u - 0.13) / 0.12) ** 2)) + 0.30 * Math.exp(-(((u - 0.42) / 0.24) ** 2)) + 0.05;
-  return barrido(EJE, (u, a) => rad(u) * Math.min(1, Math.sqrt(u * 14) + 0.02) * Math.min(1, Math.sqrt((1 - u) * 9) + 0.02) * (1 + (u > 0.3 ? 0.05 * Math.sin(u * 230) * clamp(Math.cos(a)) : 0.03 * Math.sin(u * 40))), 260, 44, 0.8);
+  return barrido(EJE, (u, a) => rad(u) * Math.min(1, Math.sqrt(u * 14) + 0.02) * Math.min(1, Math.sqrt((1 - u) * 9) + 0.02) * (1 + (u > 0.3 ? 0.06 * Math.sin(u * 230) * (0.35 + 0.65 * Math.abs(Math.cos(a))) : 0.03 * Math.sin(u * 40))), 260, 44, 0.8);
 });
 const Embrion: React.FC<P> = ({t, a, k}) => {
   const lat = Math.exp(-((((t * 2.2) % 1) - 0.2) ** 2) / 0.02);
@@ -316,7 +316,7 @@ const Embrion: React.FC<P> = ({t, a, k}) => {
         <mesh geometry={geoEmb()}><Humedo color="#f2b0a0" roughness={0.35} clearcoat={0.8} emissive="#c8402e" emissiveIntensity={0.2} transparent opacity={0.94} /></mesh>
         <Borde geo={geoEmb()} color="#ffd8c8" color2="#ff8a70" f={0.6} pot={2.4} />
         {[-1, 1].map((s) => <group key={s}>
-          <mesh position={[0.52, 0.66, s * 0.27]} scale={[0.1, 0.1, 0.06]} geometry={esfera()}><meshPhysicalMaterial color="#1c1420" roughness={0.15} clearcoat={1} /></mesh>
+          <mesh position={[0.5, 0.68, s * 0.31]} scale={[0.1, 0.1, 0.07]} geometry={esfera()}><meshPhysicalMaterial color="#1c1420" roughness={0.15} clearcoat={1} /></mesh>
           <mesh position={[-0.32, 0.2, s * 0.27]} rotation={[0, 0, -0.5]} scale={[0.23, 0.1, 0.09]} geometry={esfera()}><Humedo color="#f2b0a0" emissive="#c8402e" emissiveIntensity={0.2} /></mesh>
           <mesh position={[-0.22, -0.52, s * 0.22]} rotation={[0, 0, 0.5]} scale={[0.22, 0.1, 0.09]} geometry={esfera()}><Humedo color="#f2b0a0" emissive="#c8402e" emissiveIntensity={0.2} /></mesh>
         </group>)}

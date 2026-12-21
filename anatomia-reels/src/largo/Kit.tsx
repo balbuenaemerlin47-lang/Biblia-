@@ -140,7 +140,7 @@ export const barrido = (c: THREE.Curve<THREE.Vector3>, r: (u: number, a: number)
       const a = (j / nv) * Math.PI * 2, R = r(i / nu, a);
       const q = p.clone().addScaledVector(f.normals[i], Math.cos(a) * R).addScaledVector(f.binormals[i], Math.sin(a) * R * aplana);
       pos.push(q.x, q.y, q.z);
-      if (i < nu && j < nv) { const m = i * (nv + 1) + j; idx.push(m, m + nv + 1, m + 1, m + 1, m + nv + 1, m + nv + 2); }
+      if (i < nu && j < nv) { const m = i * (nv + 1) + j; idx.push(m, m + 1, m + nv + 1, m + 1, m + nv + 2, m + nv + 1); }
     }
   }
   const g = new THREE.BufferGeometry();

@@ -90,7 +90,7 @@ const RED = unaVez('red', () => {
   for (const [x, y, r] of [[-4.6, 0.9, 0.17], [-4.8, -1.5, 0.13], [-4.4, 2.2, 0.1]]) o.push({c: curva([[x - 6, y - 0.6, 0], [x - 2, y - 0.1, 0], [x + 0.05, y, 0.12 * Math.sin(x * 3 + y * 2)]]), r: r * 1.0, n: 0});
   return o;
 });
-const geoRed = () => unaVez('geoRed', () => RED.map((v) => barrido(v.c, (u) => v.r * (v.c.points[0].x < -9 ? 1 : 1 - 0.25 * u), 22, 9)));
+const geoRed = () => unaVez('geoRed', () => RED.map((v) => barrido(v.c, (u) => v.r * (v.c.points[0].x < -9 ? 1 : 1 - 0.25 * u), 24, 16)));
 const SeEnfria: React.FC<P> = ({t, a, k}) => (
   <>
     <Cam pos={mez([-3.0, -0.6, 3.6], [-1.3, -0.2, 5.6], ease(k))} mira={mez([-2.7, 0.2, 0], [-1.5, 0.3, 0], ease(k))} fov={40} />
@@ -98,7 +98,8 @@ const SeEnfria: React.FC<P> = ({t, a, k}) => (
     {geoRed().map((g, i) => {
       const on = 1 - paso(t, a + 0.4 + (5 - RED[i].n) * 0.45, a + 1.4 + (5 - RED[i].n) * 0.45);
       const c = new THREE.Color('#2c4f86').lerp(new THREE.Color('#e0402a'), on);
-      return <mesh key={i} geometry={g}><Humedo color={c} emissive="#ff5a1c" emissiveIntensity={0.4 * on} /></mesh>;
+      const mat = <Humedo color={c} emissive="#ff5a1c" emissiveIntensity={0.4 * on} />, q = RED[i].c.points[0];
+      return <group key={i}><mesh geometry={g}>{mat}</mesh><mesh geometry={esfera(20, 14)} position={q} scale={RED[i].r * 1.04}>{mat}</mesh></group>;
     })}
     <Puntos n={200} tam={0.06} op={0.6} color="#9fc8ff" f={(i) => [(azar(i) - 0.5) * 11, (azar(i + 60) - 0.5) * 7, (azar(i + 70) - 0.5) * 4]} />
   </>
