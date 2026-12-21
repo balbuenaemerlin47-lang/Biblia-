@@ -1,4 +1,4 @@
-// node scripts/render-largo.mjs <bundle> <proceso 0..n-1> <n>  -> out/largo/tN-XXXX.mp4 en partes de 10 s (retoma donde se quedó).
+// node scripts/render-largo.mjs <bundle> <proceso 0..n-1> <n> [tramos 1,2,...]  -> out/largo/tN-XXXX.mp4 en partes de 10 s (retoma donde se quedó).
 // El GL por software usa un núcleo por navegador: se lanzan n procesos con un navegador cada uno.
 import {openBrowser, renderMedia, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -7,7 +7,7 @@ let n = 0;
 const browserExecutable = process.env.REMOTION_CHROME ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const chromiumOptions = {gl: 'angle'};
 fs.mkdirSync('out/largo', {recursive: true});
-for (const tramo of ['1', '2', '3']) {
+for (const tramo of (process.argv[5] ?? '1,2,3,4,5').split(',')) {
   const inputProps = {tramo};
   const b = await openBrowser('chrome', {browserExecutable, chromiumOptions});
   const composition = await selectComposition({serveUrl, id: 'Largo', inputProps, puppeteerInstance: b, chromiumOptions});

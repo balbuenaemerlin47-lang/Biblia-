@@ -53,7 +53,7 @@ const EdadEjercicio: React.FC<P> = ({t, k}) => {
 const cPiel = new THREE.Color('#e0a07c'), cPiel2 = new THREE.Color('#c97f60');
 const pielSana = () => placaPiel('pielSana', 9, 6, 300, 200, (x, y, c) => { c.copy(cPiel).lerp(cPiel2, 0.5 + 0.5 * ruido(x * 1.3, y * 1.5, 2)); });
 const vello = (d: THREE.Vector3) => V(d.x * 4.5, 0, d.z * 3.2);
-const Piel: React.FC<{tono: string; emis?: string; ei?: number; t: number; pelo?: boolean}> = ({tono, emis = '#000000', ei = 0, t, pelo = true}) => (
+export const Piel: React.FC<{tono: string; emis?: string; ei?: number; t: number; pelo?: boolean}> = ({tono, emis = '#000000', ei = 0, t, pelo = true}) => (
   <group rotation={[-Math.PI / 2, 0, 0]}>
     <mesh geometry={pielSana()}><Humedo vertexColors color={tono} roughness={0.5} clearcoat={0.25} emissive={emis} emissiveIntensity={ei} sheen={0.7} sheenColor="#ffb0a0" /></mesh>
     {pelo && <group rotation={[Math.PI / 2, 0, 0]}><Pelaje k="vello" forma={vello} t={t} vel={1.2} filtro={(d) => d.y > 0} o={{n: 900, largo: 0.42, grosor: 1.1, raiz: '#6a4028', punta: '#d8b08c', op: 0.9}} /></group>}

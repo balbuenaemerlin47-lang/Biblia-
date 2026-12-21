@@ -1,7 +1,7 @@
 // node scripts/fotos-largo.mjs <bundle> <tramo> <carpeta> <seg,seg,...>  -> fotogramas de revisión (tiempo del video original)
 import {openBrowser, renderStill, selectComposition} from '@remotion/renderer';
 const [serveUrl, tramo, dir, ts] = process.argv.slice(2);
-const ini = {1: 148.9, 2: 286.3, 3: 425.5}[tramo];
+const ini = {1: 148.9, 2: 286.3, 3: 425.5, 4: 199.47, 5: 385.97}[tramo];
 const browserExecutable = process.env.REMOTION_CHROME ?? '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const chromiumOptions = {gl: 'angle'};
 const b = await openBrowser('chrome', {browserExecutable, chromiumOptions});

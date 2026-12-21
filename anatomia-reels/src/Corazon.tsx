@@ -84,7 +84,7 @@ const PUL_D = new THREE.CatmullRomCurve3([V(0.25, 1.5, 0.1), V(-0.4, 1.4, -0.15)
 const CAVA = new THREE.CatmullRomCurve3([V(-0.6, 2.1, -0.05), V(-0.62, 1.2, 0.0), V(-0.58, 0.55, 0.05)]);
 
 type CorazonP = {t: number; ritmo?: number; brillo?: number; transp?: number; coron?: number; flujo?: number; tapon?: number; muerto?: number; onda?: number; camaras?: number; vasos?: boolean; falla?: number};
-const Corazon3D: React.FC<CorazonP> = ({t, ritmo = 1.2, brillo = 0.6, transp = 0, coron = 0, flujo = 0, tapon = 0, muerto = 0, onda = -1, camaras = -1, vasos = true, falla = 0}) => {
+export const Corazon3D: React.FC<CorazonP> = ({t, ritmo = 1.2, brillo = 0.6, transp = 0, coron = 0, flujo = 0, tapon = 0, muerto = 0, onda = -1, camaras = -1, vasos = true, falla = 0}) => {
   const fres = useMemo(() => fresnelMat(new THREE.Color(ORO), 1.6), []);
   const lat = latido(t, ritmo) * (1 - falla);
   fres.uniforms.uFuerza.value = brillo * (0.6 + 0.6 * lat);
