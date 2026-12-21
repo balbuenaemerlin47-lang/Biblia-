@@ -109,9 +109,28 @@ export const pintar = (g: THREE.BufferGeometry, f: (v: THREE.Vector3, c: THREE.C
     c.toArray(col, i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.computeVertexNormals();
+  coser(g);
   return g;
 };
+// normales suaves también en la costura de la malla (vértices repetidos en el mismo punto)
+export function coser(g: THREE.BufferGeometry) {
+  g.computeVertexNormals();
+  const p = g.attributes.position, n = g.attributes.normal, grupos = new Map<string, number[]>();
+  for (let i = 0; i < p.count; i++) {
+    const k = [p.getX(i), p.getY(i), p.getZ(i)].map((x) => Math.round(x * 1e4)).join();
+    const e = grupos.get(k); if (e) e.push(i); else grupos.set(k, [i]);
+  }
+  for (const e of grupos.values()) {
+    if (e.length < 2) continue;
+    const ns = e.map((i) => new THREE.Vector3(n.getX(i), n.getY(i), n.getZ(i)));
+    e.forEach((i, j) => {
+      const m = new THREE.Vector3();
+      for (const q of ns) if (q.dot(ns[j]) > 0.5) m.add(q);
+      if (m.lengthSq() > 0) { m.normalize(); n.setXYZ(i, m.x, m.y, m.z); }
+    });
+  }
+  return g;
+}
 export type Forma = (d: THREE.Vector3) => THREE.Vector3;
 // superficie cubierta de células redondeadas
 export const pielCelular = (key: string, forma: Forma, o: {n?: number; u?: number; v?: number; amp?: number; ancho?: number; surco?: string; piel?: string; claro?: string; nucleo?: string; semilla?: number; jitter?: number} = {}) => unaVez(key, () => {
@@ -148,7 +167,7 @@ export const barrido = (c: THREE.Curve<THREE.Vector3>, r: (u: number, a: number)
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setIndex(idx);
-  g.computeVertexNormals();
+  coser(g);
   return g;
 };
 export const curva = (pts: number[][]) => new THREE.CatmullRomCurve3(pts.map((p) => V(p[0], p[1], p[2])));
@@ -304,7 +323,7 @@ export const geoGlobulo = () => unaVez('globulo', () => {
     const r = Math.min(1, Math.hypot(p.getX(i), p.getZ(i))), s = Math.sign(p.getY(i));
     p.setY(i, s * 0.5 * Math.sqrt(1 - r * r) * (0.35 + 1.45 * r * r) );
   }
-  g.computeVertexNormals();
+  coser(g);
   return g;
 });
 export const esfera = (u = 24, v = 16) => unaVez(`esf${u}-${v}`, () => new THREE.SphereGeometry(1, u, v));
