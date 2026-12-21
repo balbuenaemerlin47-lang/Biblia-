@@ -11,6 +11,7 @@ import {Tres} from './Tres';
 import {Trompa} from './Trompa';
 import {Suprarrenales} from './Suprarrenales';
 import {Tiroides} from './Tiroides';
+import {Largo, TRAMOS} from './largo/Largo';
 import {MuestraXenobot} from './MuestraXenobot';
 import {Corazon} from './Corazon';
 import type {Reel as ReelT} from './tipos';
@@ -188,5 +189,18 @@ export const Root: React.FC = () => (
     }}
   />
   <Composition id="MuestraXenobot" component={MuestraXenobot} width={1920} height={1080} fps={30} durationInFrames={310} />
+  <Composition
+    id="Largo"
+    component={Largo}
+    width={1920}
+    height={1080}
+    fps={30}
+    durationInFrames={30}
+    defaultProps={{tramo: '1'} as Record<string, unknown>}
+    calculateMetadata={({props}) => {
+      const r = TRAMOS[String(props.tramo)];
+      return {durationInFrames: Math.round((r.fin - r.ini) * 30)};
+    }}
+  />
   </>
 );
