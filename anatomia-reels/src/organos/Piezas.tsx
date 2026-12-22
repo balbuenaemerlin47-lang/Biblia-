@@ -38,24 +38,27 @@ float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 float fb(vec3 p){return rn(p)*.6+rn(p*2.3+3.)*.3+rn(p*5.1+7.)*.1;}`;
 
 // v: vida/brillo de color · dis: 0..1 se deshace · sil: 0..1 silueta negra · luz: halo de contorno · holo: 0..1 cristal azul
-export type Est = {v?: number; dis?: number; sil?: number; luz?: number; color?: string; holo?: number; cerca?: number; corte?: number; latido?: [number, number, number, number]};
+export type Est = {v?: number; dis?: number; sil?: number; luz?: number; color?: string; holo?: number; cerca?: number; corte?: number; latido?: [number, number, number, number]; hin?: number; grasa?: number; cic?: number};
 export const Tejido: React.FC<{k: Pieza; e?: Est; brillo?: number; poro?: number; bulto?: number; pos?: [number, number, number]; esc?: number; onda?: [number, number]; orden?: number}> = ({k, e = {}, brillo = 0.5, poro = 26, bulto = 0.55, pos = [0, 0, 0], esc = 1, onda, orden = 0}) => {
-  const {v = 1, dis = 0, sil = 0, luz = 0, color = '#ffb03a', holo = 0, cerca = 0, corte = 99} = e;
+  const {v = 1, dis = 0, sil = 0, luz = 0, color = '#ffb03a', holo = 0, cerca = 0, corte = 99, hin = 0, grasa = 0, cic = 0} = e;
   const corta = !PERF.zeta || dis > 0 || cerca > 0 || corte < 50;
   const m = useMemo(() => {
-    const u = {uV: {value: 1}, uDis: {value: 0}, uSil: {value: 0}, uLuz: {value: 0}, uCol: {value: new THREE.Color()}, uHolo: {value: 0}, uCerca: {value: 0}, uCorte: {value: 99}, uOnda: {value: new THREE.Vector2()}, uCaja: {value: new THREE.Vector2((MAN[k] as M).min[1] * E, (MAN[k] as M).max[1] * E)}};
+    const u = {uV: {value: 1}, uDis: {value: 0}, uSil: {value: 0}, uLuz: {value: 0}, uCol: {value: new THREE.Color()}, uHolo: {value: 0}, uCerca: {value: 0}, uCorte: {value: 99}, uOnda: {value: new THREE.Vector2()}, uEnf: {value: new THREE.Vector3()}, uCaja: {value: new THREE.Vector2((MAN[k] as M).min[1] * E, (MAN[k] as M).max[1] * E)}};
     const q = PERF.std ? new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.4}) : new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.5, clearcoat: PERF.capa ? brillo : 0, clearcoatRoughness: 0.3, sheen: 0.12, sheenColor: new THREE.Color('#ff9a80'), sheenRoughness: 0.5});
     q.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u);
-      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform vec2 uOnda;`)
-        .replace('#include <begin_vertex>', `vO=position; vec3 transformed=position; transformed+=normal*uOnda.x*sin(position.y*7.+position.x*4.-uOnda.y);`);
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform float uV,uDis,uSil,uLuz,uHolo,uCerca,uCorte; uniform vec3 uCol; uniform vec2 uCaja; ${RUIDO}`)
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform vec2 uOnda; uniform vec3 uEnf; ${RUIDO}`)
+        .replace('#include <begin_vertex>', `vO=position; vec3 transformed=position; transformed+=normal*uOnda.x*sin(position.y*7.+position.x*4.-uOnda.y); transformed+=normal*uEnf.x; if(uEnf.z>0.) transformed+=normal*uEnf.z*.09*(rn(position*7.)-.45);`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform float uV,uDis,uSil,uLuz,uHolo,uCerca,uCorte; uniform vec3 uCol,uEnf; uniform vec2 uCaja; ${RUIDO}`)
         .replace('#include <clipping_planes_fragment>', !corta ? '#include <clipping_planes_fragment>\n float nD=1.,cX=9.,eC=1.;' : `#include <clipping_planes_fragment>
           float nD=.02+.96*clamp(.90*(uCaja.y-vO.y)/(uCaja.y-uCaja.x)+.10*fb(vO*4.),0.,1.); if(nD<uDis) discard; float eC=${k === 'apendice' ? '.12' : '1.'}; float cX=(uCorte-vO.x)/eC+.12*fb(vO*8./eC); if(cX<0.) discard;
           float dC=length(vViewPosition); if(uCerca>0. && dC<uCerca*(.8+.4*h31(vec3(gl_FragCoord.xy,1.)))) discard;`)
         .replace('#include <normal_fragment_maps>', !PERF.ruido ? '' : `#include <normal_fragment_maps>
           { float d0=length(vViewPosition); float am=${bulto.toFixed(2)}*.55*clamp(2.6/d0,.12,1.); vec3 q=vO*${poro.toFixed(1)}; float a=fb(q); float ee=.35;
             vec3 gr=vec3(fb(q+vec3(ee,0,0))-a,fb(q+vec3(0,ee,0))-a,fb(q+vec3(0,0,ee))-a)/ee; vec3 gv=(viewMatrix*vec4(gr,0.)).xyz; normal=normalize(normal-am*(gv-normal*dot(gv,normal))); }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          if(uEnf.y>0.){ float g=smoothstep(.62-.42*uEnf.y,.78-.30*uEnf.y,fb(vO*9.)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.42,.13),uEnf.y*(.28+.6*g)); }
+          if(uEnf.z>0.){ float c=abs(fb(vO*6.)-.5)*2.; vec3 no=mix(vec3(.30,.10,.06),vec3(.46,.20,.10),fb(vO*13.)); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.60,.36,.27),no,smoothstep(.0,.13,c)),uEnf.z*.85); }`)
         .replace('#include <opaque_fragment>', `
           float fr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.4);
           { vec3 hV=normalize(normalize((viewMatrix*vec4(-.42,.62,.66,0.)).xyz)+normalize(vViewPosition)); float hs=max(dot(normalize(normal),hV),0.); outgoingLight+=vec3(1.,.95,.9)*(pow(hs,90.)*.55+pow(hs,18.)*.07)*${PERF.std ? brillo.toFixed(2) : '0.'}; }
@@ -65,15 +68,17 @@ export const Tejido: React.FC<{k: Pieza; e?: Est; brillo?: number; poro?: number
           vec3 az=vec3(.10,.42,.85)*(fr*1.6+.07+.12*vColor.r);
           outgoingLight=mix(outgoingLight,az,uHolo);
           outgoingLight=mix(outgoingLight,vec3(.004,.006,.010)+uCol*pow(fr,1.6)*uLuz*1.4,uSil);
-          if(uDis>0.) outgoingLight+=vec3(.03,.30,.95)*1.5*pow(smoothstep(.09,0.,nD-uDis),2.);
-          if(uCorte<50. && eC>.5) outgoingLight+=vec3(.03,.30,.95)*1.5*pow(smoothstep(.12,0.,cX),2.);
+          if(uDis>0.) outgoingLight=mix(outgoingLight,vec3(.04,.30,.75)*.8,pow(smoothstep(.05,0.,nD-uDis),2.));
+          if(uCorte<50. && eC>.5) outgoingLight=mix(outgoingLight,vec3(.05,.42,1.)*.9,pow(smoothstep(.09,0.,cX),1.5));
           #include <opaque_fragment>`);
     };
-    q.customProgramCacheKey = () => (k === 'apendice' ? 'apendice' : 'organo') + corta;
+    q.customProgramCacheKey = () => (k === 'apendice' || k === 'pancreas' ? k : 'organo') + corta;
+    if (k === 'pancreas') q.color.setRGB(1.08, 0.96, 1.4);
     return Object.assign(q, {u});
   }, [k, corta]);
   const u = m.u;
   u.uV.value = v; u.uDis.value = dis >= 1 ? 2 : dis; u.uSil.value = sil; u.uLuz.value = luz; u.uCol.value.set(color); u.uHolo.value = holo; u.uCerca.value = cerca; u.uCorte.value = corte;
+  u.uEnf.value.set(hin, grasa, cic);
   u.uOnda.value.set(onda?.[0] ?? 0, onda?.[1] ?? 0);
   if (dis >= 1 || (PERF.solo && PERF.solo !== k)) return null;
   const s = e.latido;
@@ -83,14 +88,14 @@ export const Tejido: React.FC<{k: Pieza; e?: Est; brillo?: number; poro?: number
 };
 
 // piel de cristal azul: solo contorno, desaparece cerca de la cámara para dejar entrar
-export const Cristal: React.FC<{g: THREE.BufferGeometry; f?: number; color?: string; pot?: number; cerca?: [number, number]; orden?: number; barrido?: number}> = ({g, f = 1, color = '#2f9dff', pot = 2.2, cerca = [0.6, 2.6], orden = 8, barrido = -99}) => {
+export const Cristal: React.FC<{g: THREE.BufferGeometry; f?: number; color?: string; pot?: number; cerca?: [number, number]; orden?: number; barrido?: number; corteX?: number}> = ({g, f = 1, color = '#2f9dff', pot = 2.2, cerca = [0.6, 2.6], orden = 8, barrido = -99, corteX = 99}) => {
   const m = useMemo(() => new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, side: THREE.FrontSide,
-    uniforms: {c: {value: new THREE.Color(color)}, f: {value: 1}, q: {value: new THREE.Vector2(...cerca)}, b: {value: -99}},
+    uniforms: {c: {value: new THREE.Color(color)}, f: {value: 1}, q: {value: new THREE.Vector2(...cerca)}, b: {value: -99}, x: {value: 99}, w: {value: 0}},
     vertexShader: `varying vec3 n; varying vec3 v; varying vec3 o; void main(){ vec4 m=modelViewMatrix*vec4(position,1.); n=normalize(normalMatrix*normal); v=-m.xyz; o=position; gl_Position=projectionMatrix*m; }`,
-    fragmentShader: `uniform vec3 c; uniform float f,b; uniform vec2 q; varying vec3 n,v,o; void main(){ float d=length(v); float k=pow(1.-abs(dot(normalize(n),v/d)),${pot.toFixed(2)}); float l=exp(-pow((o.y-b)*2.2,2.)); vec3 r=c*(k*1.1+.018)+vec3(.6,.85,1.)*k*k*.5+vec3(.4,.8,1.)*l*(k+.12); gl_FragColor=vec4(r*f*smoothstep(q.x,q.y,d),1.); }`,
+    fragmentShader: `uniform vec3 c; uniform float f,b,x,w; uniform vec2 q; varying vec3 n,v,o; void main(){ if(o.x>x) discard; float d=length(v); float k=pow(1.-abs(dot(normalize(n),v/d)),${pot.toFixed(2)}); float l=exp(-pow((o.y-b)*2.2,2.)); vec3 r=c*(k*1.1+.018)+vec3(.6,.85,1.)*k*k*.5+vec3(.4,.8,1.)*l*(k+.12)+(x<9.&&x>.05?vec3(.1,.3,.5)*exp(-pow((o.x-x)*9.,2.)):vec3(0.)); if(w>.5) r*=smoothstep(.75,1.25,length((o-vec3(0.,7.95,.75))/vec3(.42,.5,.75))); gl_FragColor=vec4(r*f*smoothstep(q.x,q.y,d),1.); }`,
   }), [color, pot]);
-  m.uniforms.f.value = f; m.uniforms.b.value = barrido; m.uniforms.q.value.set(...cerca);
+  m.uniforms.f.value = f; m.uniforms.b.value = barrido; m.uniforms.x.value = corteX; m.uniforms.w.value = g === geos.piel ? 1 : 0; m.uniforms.q.value.set(...cerca);
   return f > 0.003 ? <mesh geometry={g} material={m} renderOrder={orden} /> : null;
 };
 

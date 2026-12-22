@@ -13,6 +13,7 @@ import {Suprarrenales} from './Suprarrenales';
 import {Tiroides} from './Tiroides';
 import {Largo, TRAMOS} from './largo/Largo';
 import {MuestraOrganos} from './organos/Muestra';
+import {CadaOrgano, FIN as FIN_ORGANOS} from './organos/Completo';
 import {MuestraXenobot} from './MuestraXenobot';
 import {Corazon} from './Corazon';
 import type {Reel as ReelT} from './tipos';
@@ -190,6 +191,7 @@ export const Root: React.FC = () => (
     }}
   />
   <Composition id="MuestraOrganos" component={MuestraOrganos} width={1920} height={1080} fps={30} durationInFrames={1539} />
+  <Composition id="CadaOrgano" component={CadaOrgano} width={1920} height={1080} fps={30} durationInFrames={FIN_ORGANOS * 30} />
   <Composition id="MuestraXenobot" component={MuestraXenobot} width={1920} height={1080} fps={30} durationInFrames={310} />
   <Composition
     id="Largo"

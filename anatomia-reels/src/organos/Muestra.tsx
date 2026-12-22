@@ -9,7 +9,7 @@ import {useFuente} from '../Reel';
 import {azar, barrido, clamp, Instancias, Letras, mez, paso, Puntos, V} from '../largo/Kit';
 import {bacteria, coser, Cristal, EJE_AP, esqueleto, Est, geo, PERF, Pieza, Tejido, useMallas, Vaso, vasosAzules, vasosRojos} from './Piezas';
 
-type K = [number, number[], number[], number]; // t, posición, mira, fov
+export type K = [number, number[], number[], number]; // t, posición, mira, fov
 const CAM: K[] = [
   [-1, [2.6, 12.1, 2.7], [0.44, 11.78, 0.35], 34],
   [2.2, [1.35, 11.75, 2.95], [0.42, 11.78, 0.35], 35],
@@ -62,7 +62,7 @@ const Camara: React.FC<{t: number}> = ({t}) => {
   cam.fov = q[6]; cam.near = t > 43 ? 0.004 : 0.02; cam.far = 80; cam.updateProjectionMatrix();
   return null;
 };
-const Ambiente: React.FC<{i: number}> = ({i}) => {
+export const Ambiente: React.FC<{i: number}> = ({i}) => {
   const {gl, scene} = useThree();
   React.useLayoutEffect(() => {
     const g = new THREE.PMREMGenerator(gl); scene.environment = g.fromScene(new RoomEnvironment(), 0.04).texture; g.dispose();
@@ -71,16 +71,16 @@ const Ambiente: React.FC<{i: number}> = ({i}) => {
   (scene as unknown as {environmentIntensity: number}).environmentIntensity = i;
   return null;
 };
-const sube = (t: number, a: number, b: number, c = 1e9, d = 1e9 + 1) => paso(t, a, b) * (1 - paso(t, c, d));
-const pulso = (t: number, a: number, s = 0.5) => Math.exp(-(((t - a) / s) ** 2));
+export const sube = (t: number, a: number, b: number, c = 1e9, d = 1e9 + 1) => paso(t, a, b) * (1 - paso(t, c, d));
+export const pulso = (t: number, a: number, s = 0.5) => Math.exp(-(((t - a) / s) ** 2));
 // latido doble (lub-dub), 72 por minuto; se detiene entre 9,3 y 12,6
-const fase = (t: number) => (t * 1.2) % 1;
-const lat = (t: number) => { const f = fase(t); return Math.exp(-(((f - 0.12) / 0.07) ** 2)) + 0.55 * Math.exp(-(((f - 0.36) / 0.08) ** 2)); };
+export const fase = (t: number) => (t * 1.2) % 1;
+export const lat = (t: number) => { const f = fase(t); return Math.exp(-(((f - 0.12) / 0.07) ** 2)) + 0.55 * Math.exp(-(((f - 0.36) / 0.08) ** 2)); };
 
-const PIEZAS: Pieza[] = ['pulmones', 'corazon', 'grandes', 'higado', 'vesicula', 'estomago', 'esofago', 'bazo', 'pancreas', 'rinones', 'delgado', 'colon', 'apendice', 'cerebro'];
+export const PIEZAS: Pieza[] = ['pulmones', 'corazon', 'grandes', 'higado', 'vesicula', 'estomago', 'esofago', 'bazo', 'pancreas', 'rinones', 'delgado', 'colon', 'apendice', 'cerebro'];
 const TOUR: Partial<Record<Pieza, number>> = {cerebro: 18.3, pulmones: 19.0, corazon: 19.5, grandes: 19.5, higado: 20.1, estomago: 20.5, bazo: 20.7, pancreas: 20.9, delgado: 21.3, colon: 21.6};
 
-const Mundo: React.FC<{t: number}> = ({t}) => {
+export const useUnDibujo = () => {
   const {gl} = useThree();
   // r3f pide dibujar unas 10 veces por cuadro: solo se dibuja cuando la escena cambió
   const G = gl as unknown as {sucio?: boolean; envuelto?: boolean};
@@ -89,6 +89,9 @@ const Mundo: React.FC<{t: number}> = ({t}) => {
     gl.render = (a, b) => { if (gl.getRenderTarget()) return r(a, b); if (!G.sucio) return; G.sucio = false; const t0 = performance.now(); r(a, b); if (PERF.mide) console.log('render', (performance.now() - t0).toFixed(0), gl.info.render.triangles); };
   }
   React.useLayoutEffect(() => { G.sucio = true; });
+};
+const Mundo: React.FC<{t: number}> = ({t}) => {
+  useUnDibujo();
   const parado = sube(t, 9.15, 9.6, 12.2, 13.4); // corazón detenido
   const L = lat(t) * (1 - parado) + 0.12 * parado;
   const sil = sube(t, 27.4, 28.9, 34.9, 36.6); // siluetas
@@ -170,12 +173,14 @@ const Mundo: React.FC<{t: number}> = ({t}) => {
 };
 // sin estómago, el esófago se une directo al intestino: tubo de luz con comida que pasa
 const RUTA = new THREE.CatmullRomCurve3([[0.02, 13.6, -0.44], [0.08, 12.7, -0.35], [0.2, 12.28, -0.1], [0.32, 12.0, 0.2], [0.34, 11.7, 0.36], [0.22, 11.45, 0.42], [0.1, 11.2, 0.5]].map((p) => V(p[0], p[1], p[2])));
-const Puente: React.FC<{k: number; t: number}> = ({k, t}) => {
+export const Puente: React.FC<{k: number; t: number}> = ({k, t}) => {
   const g = useMemo(() => barrido(new THREE.CatmullRomCurve3(RUTA.getPoints(60).slice(22)), (u, a) => 0.125 + 0.012 * Math.sin(u * 34) + 0.006 * Math.sin(a * 3), 90, 20), []);
   g.setDrawRange(Math.floor(90 * (1 - k)) * 120, Infinity);
   return <>{k > 0.01 && <mesh geometry={g}><meshPhysicalMaterial color="#b4574a" roughness={0.45} clearcoat={0.7} clearcoatRoughness={0.3} side={THREE.DoubleSide} emissive="#5a1c10" emissiveIntensity={0.25} /></mesh>}
     <Puntos n={26} tam={0.13} op={0.75 * k * (1 - paso(t, 6.2, 7.6))} color="#ffd27a" encima f={(i) => { const p = RUTA.getPointAt(0.6 + 0.4 * ((azar(i) + t * 0.22) % 1)); return [p.x + (azar(i + 60) - 0.5) * 0.09, p.y, p.z + (azar(i + 90) - 0.5) * 0.09]; }} /></>;
 };
+export const piedra = (sem: number, amp = 0.16) => { const g = new THREE.IcosahedronGeometry(1, 5), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = 1 + amp * (Math.sin(x * 3 + sem) * Math.sin(y * 3.4 + sem * 2) + 0.5 * Math.sin(z * 7 + sem) * Math.sin(x * 6)); p.setXYZ(i, x * r, y * r, z * r); } return coser(g); };
+let pAp: THREE.BufferGeometry | null = null; const piedraAp = () => (pAp ??= piedra(3));
 // interior del apéndice: túnel vivo con bacterias buenas
 const Dentro: React.FC<{t: number}> = ({t}) => {
   const {g, mt} = useMemo(() => {
@@ -192,9 +197,12 @@ const Dentro: React.FC<{t: number}> = ({t}) => {
   const fr = useMemo(() => EJE_AP.computeFrenetFrames(100, false), []);
   const ver = paso(t, 44.2, 45.4), foco = enEje(avance(t) + 0.08);
   const ojo = enEje(avance(t));
+  const mal = paso(t, 51.6, 53.4), tp = enEje(0.1 + 0.045 * 5.7 + 0.25);
+  mt.color.set('#ffffff').lerp(new THREE.Color('#ff5a48'), 0.75 * mal); mt.emissiveIntensity = 0.2 + mal * (0.5 + 0.25 * Math.sin(t * 5));
   const COL = ['#b9c46a', '#7fb06a', '#d8c98a', '#8fae58'];
   return <>
     {t > 43.5 && <mesh geometry={g} material={mt} />}
+    {t > 51.2 && <mesh geometry={piedraAp()} position={[tp.x, tp.y, tp.z]} rotation={[t * 0.1, 0.4, 0]} scale={0.031 * paso(t, 51.3, 52.7)}><meshPhysicalMaterial color="#6b4423" roughness={0.75} clearcoat={0.4} /></mesh>}
     <pointLight position={[foco.x, foco.y + 0.01, foco.z]} intensity={0.0055 * ver} distance={0.7} color="#ffd9a0" />
     <Instancias geo={bacteria()} n={900} f={(i) => {
       const u = clamp(0.03 + 0.95 * azar(i) + 0.006 * Math.sin(t * 0.8 + i)), j = Math.round(u * 100), p = EJE_AP.getPointAt(u), a = azar(i + 500) * 6.28 + 0.25 * Math.sin(t * 0.6 + i * 1.7), r = 0.0335 * (0.66 + 0.34 * clamp(u * 8.4)) * (i % 7 ? 0.9 + 0.1 * azar(i + 900) : 0.35 + 0.5 * azar(i + 900));
@@ -207,7 +215,7 @@ const Dentro: React.FC<{t: number}> = ({t}) => {
 const TXT: [string, number, number][] = [
   ['VIVEN SIN *ESTÓMAGO*', 1.0, 4.1], ['SIN *CORAZÓN*...', 8.7, 10.2], ['INCONSCIENTE EN *SEGUNDOS*', 10.7, 12.6],
   ['ÓRGANO POR *ÓRGANO*', 20.0, 21.6], ['NI LOS *EXTRAÑARÍAS*', 22.4, 23.9], ['NO DAN *TIEMPO*', 24.5, 26.0],
-  ['¿EL MÁS *PELIGROSO*?', 29.2, 31.1], ['FALLA SIN *AVISAR*', 33.2, 35.4], ['EL *APÉNDICE*', 41.2, 42.8], ['*BACTERIAS* BUENAS', 46.3, 49.0], ['AYUDA A TUS *DEFENSAS*', 49.8, 51.4],
+  ['¿EL MÁS *PELIGROSO*?', 29.2, 31.1], ['FALLA SIN *AVISAR*', 33.2, 35.4], ['EL *APÉNDICE*', 41.2, 42.8], ['*BACTERIAS* BUENAS', 46.3, 49.0], ['AYUDA A TUS *DEFENSAS*', 49.8, 51.4], ['SE *TAPA*', 52.2, 54.2],
 ];
 export const MuestraOrganos: React.FC<{perf?: Partial<typeof PERF>}> = ({perf}) => {
   Object.assign(PERF, perf ?? {});
