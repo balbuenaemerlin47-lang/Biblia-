@@ -1,0 +1,12478 @@
+{
+"total": 565.9700000000001,
+"blocks": [
+{
+"off": 0.25,
+"cut": 155.47
+},
+{
+"off": 156.27,
+"cut": 129.74
+},
+{
+"off": 286.56000000000006,
+"cut": 143.65
+},
+{
+"off": 430.7600000000001,
+"cut": 132.16
+}
+],
+"lines": [
+{
+"b": 0,
+"w0": 0,
+"w1": 3,
+"t0": 0.25,
+"text": "Tu corazón se detiene.",
+"tEndVoice": 1.77,
+"t1": 1.9599999999999997,
+"scene": 1,
+"ontext": "TU CORAZÓN SE DETIENE",
+"edit": "Abre SIN negro: el video empieza ya en movimiento. Latido fuerte en el segundo 0 y otro en el segundo 1; en el segundo 3, silencio total de 0,5 s cuando el corazón se para. El texto entra de golpe con el primer latido.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 4,
+"w1": 11,
+"t0": 2.01,
+"text": "Para los médicos, en ese instante, ya moriste.",
+"tEndVoice": 5.29,
+"t1": 5.48,
+"scene": 2,
+"ontext": "PARA EL MUNDO, YA MORISTE",
+"edit": "Corte directo. Tono plano tipo hospital (un pitido largo, MUY bajo) solo bajo esta frase, que se corta en seco al final.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 12,
+"w1": 21,
+"t0": 5.53,
+"text": "Pero dentro de ti, casi nada se ha apagado todavía.",
+"tEndVoice": 9.21,
+"t1": 9.239999999999998,
+"scene": 3,
+"ontext": "PERO DENTRO DE TI...",
+"edit": "Corte en movimiento. Entra la música del Acto 1 (ambiente oscuro). Brillo suave cuando se encienden los órganos.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 22,
+"w1": 28,
+"t0": 9.29,
+"text": "Tu hígado sigue vivo. Tus riñones, también.",
+"tEndVoice": 12.49,
+"t1": 12.44,
+"scene": 4,
+"ontext": "HÍGADO Y RIÑONES: VIVOS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 29,
+"w1": 44,
+"t0": 12.49,
+"text": "Y en las próximas horas, cientos de genes que llevaban años dormidos se van a encender.",
+"tEndVoice": 18.25,
+"t1": 18.2,
+"scene": 5,
+"ontext": "GENES QUE SE DESPIERTAN",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 45,
+"w1": 61,
+"t0": 18.25,
+"text": "Hoy vamos a seguir el reloj, órgano por órgano, desde el minuto cero hasta el día catorce.",
+"tEndVoice": 23.77,
+"t1": 23.9,
+"scene": 6,
+"ontext": "DEL MINUTO 0 AL DÍA 14",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 62,
+"w1": 72,
+"t0": 23.95,
+"text": "Y lo más extraño no pasa al principio. Pasa al final.",
+"tEndVoice": 28.43,
+"t1": 28.38,
+"scene": 7,
+"ontext": "LO MÁS RARO PASA AL FINAL",
+"edit": "Riser de 2 s que termina en un golpe seco en «al final». Corte a negro de 6 fotogramas antes de la siguiente escena (el único negro del video, aparte del final).",
+"act": "GANCHO"
+},
+{
+"b": 0,
+"w0": 73,
+"w1": 88,
+"t0": 28.43,
+"text": "Solemos pensar que la muerte es como apagar una luz: un clic, y todo se acaba.",
+"tEndVoice": 33.87,
+"t1": 33.900000000000006,
+"scene": 8,
+"ontext": "¿UN SOLO CLIC?",
+"edit": "Cambio de acto: whoosh + flash blanco suave (4-6 fotogramas) y cambia la música (ver guía). Texto: entra al empezar la pregunta y da un pequeño salto al final.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 89,
+"w1": 102,
+"t0": 33.95,
+"text": "Pero tu cuerpo no es una sola luz. Son unos treinta billones de células.",
+"tEndVoice": 38.99,
+"t1": 38.940000000000005,
+"scene": 9,
+"ontext": "30 BILLONES DE CÉLULAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 103,
+"w1": 118,
+"t0": 38.99,
+"text": "Y cada una tiene su propia reserva de energía, su propio ritmo y su propio final.",
+"tEndVoice": 44.41,
+"t1": 44.36,
+"scene": 10,
+"ontext": "CADA UNA, SU FINAL",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 119,
+"w1": 131,
+"t0": 44.41,
+"text": "Por eso tus órganos no se apagan juntos. Se apagan uno tras otro.",
+"tEndVoice": 49.21,
+"t1": 49.160000000000004,
+"scene": 11,
+"ontext": "UNO TRAS OTRO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 132,
+"w1": 144,
+"t0": 49.21,
+"text": "Y conocer ese orden salva vidas todos los días. Ya verás por qué.",
+"tEndVoice": 53.85,
+"t1": 53.800000000000004,
+"scene": 12,
+"ontext": "ESTO SALVA VIDAS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 145,
+"w1": 156,
+"t0": 53.85,
+"text": "Pero antes, una pregunta: ¿cuál crees que es el primero en apagarse?",
+"tEndVoice": 57.85,
+"t1": 57.800000000000004,
+"scene": 13,
+"ontext": "¿CUÁL SE APAGA PRIMERO?",
+"edit": "Pausa la música 0,5 s después de la pregunta para que el espectador piense. Riser corto.",
+"act": "LA MUERTE NO ES UN INTERRUPTOR"
+},
+{
+"b": 0,
+"w0": 157,
+"w1": 167,
+"t0": 57.85,
+"text": "La respuesta es el órgano que más energía gasta: tu cerebro.",
+"tEndVoice": 61.53,
+"t1": 61.540000000000006,
+"scene": 14,
+"ontext": "TU CEREBRO",
+"edit": "Zoom punch-in fuerte (115 % → 100 %) con impacto en la palabra «cerebro».",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 168,
+"w1": 186,
+"t0": 61.59,
+"text": "Pesa apenas un dos por ciento de tu cuerpo, pero consume cerca del veinte por ciento de tu oxígeno.",
+"tEndVoice": 67.51,
+"t1": 67.54,
+"scene": 15,
+"ontext": "2% DEL PESO, 20% DEL OXÍGENO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 187,
+"w1": 202,
+"t0": 67.59,
+"text": "Y no tiene reservas. Vive al día, segundo a segundo, de la sangre que le llega.",
+"tEndVoice": 73.27,
+"t1": 73.22,
+"scene": 16,
+"ontext": "NO TIENE RESERVAS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 203,
+"w1": 212,
+"t0": 73.27,
+"text": "Cuando el corazón se detiene, esa sangre deja de llegar.",
+"tEndVoice": 76.72,
+"t1": 76.67,
+"scene": 17,
+"ontext": "LA SANGRE DEJA DE LLEGAR",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 213,
+"w1": 225,
+"t0": 76.72,
+"text": "Entre diez y treinta segundos después, la actividad eléctrica de su superficie desaparece.",
+"tEndVoice": 81.84,
+"t1": 81.95,
+"scene": 18,
+"ontext": "10-30 SEGUNDOS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 226,
+"w1": 237,
+"t0": 82.0,
+"text": "Las neuronas aguantan unos minutos más, gastando lo poco que les queda.",
+"tEndVoice": 86.08,
+"t1": 86.03,
+"scene": 19,
+"ontext": "UNOS MINUTOS MÁS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 238,
+"w1": 251,
+"t0": 86.08,
+"text": "Sin oxígeno, una neurona no puede fabricar la energía que necesita para mantenerse encendida.",
+"tEndVoice": 91.2,
+"t1": 91.49000000000001,
+"scene": 20,
+"ontext": "SIN OXÍGENO, SIN ENERGÍA",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 252,
+"w1": 272,
+"t0": 91.54,
+"text": "Pero a partir de unos cuatro o cinco minutos sin oxígeno, empiezan a sufrir daños que ya no tienen vuelta atrás.",
+"tEndVoice": 97.62,
+"t1": 97.57000000000001,
+"scene": 21,
+"ontext": "4 A 5 MINUTOS",
+"edit": "Corte directo en la primera sílaba. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 273,
+"w1": 283,
+"t0": 97.62,
+"text": "Por eso, en una emergencia, cada minuto de reanimación cuenta tanto.",
+"tEndVoice": 102.02,
+"t1": 101.97,
+"scene": 22,
+"ontext": "CADA MINUTO CUENTA",
+"edit": "Un solo latido fuerte cuando el corazón late en el clip.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 284,
+"w1": 298,
+"t0": 102.02,
+"text": "El cerebro se apaga primero. Pero el resto del cuerpo todavía no se ha rendido.",
+"tEndVoice": 106.74,
+"t1": 106.85000000000001,
+"scene": 23,
+"ontext": "EL RESTO NO SE RINDE",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "MINUTO 0 A 10: EL CEREBRO"
+},
+{
+"b": 0,
+"w0": 299,
+"w1": 315,
+"t0": 106.9,
+"text": "Sin oxígeno, cada célula pasa a vivir de su última reserva de energía: una molécula llamada ATP.",
+"tEndVoice": 113.3,
+"t1": 113.3,
+"scene": 24,
+"ontext": "ATP: SU ÚLTIMA ENERGÍA",
+"edit": "Cambio de acto: whoosh + flash blanco suave (4-6 fotogramas) y cambia la música (ver guía). Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 316,
+"w1": 331,
+"t0": 113.35,
+"text": "El ATP es lo que permite que tus músculos se contraigan, y también que se relajen.",
+"tEndVoice": 117.99,
+"t1": 117.94,
+"scene": 25,
+"ontext": "CONTRAER Y RELAJAR",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 332,
+"w1": 343,
+"t0": 117.99,
+"text": "Y esa reserva se agota, en promedio, en un par de horas.",
+"tEndVoice": 121.83,
+"t1": 121.78,
+"scene": 26,
+"ontext": "UN PAR DE HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 344,
+"w1": 356,
+"t0": 121.83,
+"text": "Cuando se acaba, las fibras del músculo se quedan enganchadas unas con otras.",
+"tEndVoice": 127.43,
+"t1": 127.54,
+"scene": 27,
+"ontext": "SE QUEDAN ENGANCHADAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 357,
+"w1": 366,
+"t0": 127.59,
+"text": "Eso es la rigidez del cuerpo después de la muerte.",
+"tEndVoice": 131.43,
+"t1": 131.61999999999998,
+"scene": 28,
+"ontext": "LA RIGIDEZ",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 367,
+"w1": 384,
+"t0": 131.67,
+"text": "Empieza a notarse entre dos y seis horas después, primero en los músculos más pequeños de la cara.",
+"tEndVoice": 138.39,
+"t1": 138.39999999999998,
+"scene": 29,
+"ontext": "2 A 6 HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 385,
+"w1": 396,
+"t0": 138.45,
+"text": "Llega a todo el cuerpo entre las doce y las veinticuatro horas.",
+"tEndVoice": 142.77,
+"t1": 142.72,
+"scene": 30,
+"ontext": "12 A 24 HORAS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 397,
+"w1": 409,
+"t0": 142.77,
+"text": "Y desaparece uno o dos días después, cuando esas fibras empiezan a deshacerse.",
+"tEndVoice": 148.21,
+"t1": 149.11999999999998,
+"scene": 31,
+"ontext": "DESAPARECE EN 1-2 DÍAS",
+"edit": "Corte directo en la primera sílaba. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 0,
+"w0": 410,
+"w1": 425,
+"t0": 149.17,
+"text": "El calor, la edad o el ejercicio antes de morir pueden adelantar o retrasar estos tiempos.",
+"tEndVoice": 155.67,
+"t1": 156.22,
+"scene": 32,
+"ontext": "LOS TIEMPOS CAMBIAN",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: viento frío muy suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 426,
+"w1": 436,
+"t0": 156.27,
+"text": "Y mientras eso pasa, tu cuerpo empieza a perder su calor.",
+"tEndVoice": 160.11,
+"t1": 160.06,
+"scene": 33,
+"ontext": "PIERDE SU CALOR",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 437,
+"w1": 451,
+"t0": 160.11,
+"text": "Ya no hay nada que lo produzca, así que se va enfriando poco a poco.",
+"tEndVoice": 164.03,
+"t1": 163.98,
+"scene": 34,
+"ontext": "SE ENFRÍA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: viento frío muy suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 452,
+"w1": 466,
+"t0": 164.03,
+"text": "Una fórmula clásica de los forenses calcula que baja casi un grado centígrado por hora.",
+"tEndVoice": 169.07,
+"t1": 169.01999999999998,
+"scene": 35,
+"ontext": "CASI 1 °C POR HORA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 467,
+"w1": 487,
+"t0": 169.07,
+"text": "Aunque en la vida real no es tan exacto: depende del clima, de la ropa y de la grasa del cuerpo.",
+"tEndVoice": 175.23,
+"t1": 175.2,
+"scene": 36,
+"ontext": "NO ES TAN EXACTO",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 488,
+"w1": 500,
+"t0": 175.25,
+"text": "La sangre también cambia. Sin el corazón empujándola, la gravedad toma el control.",
+"tEndVoice": 180.69,
+"t1": 180.64,
+"scene": 37,
+"ontext": "LA GRAVEDAD MANDA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 501,
+"w1": 516,
+"t0": 180.69,
+"text": "Entre veinte y treinta minutos después, empieza a bajar hacia las partes más bajas del cuerpo.",
+"tEndVoice": 186.45,
+"t1": 186.39999999999998,
+"scene": 38,
+"ontext": "20 A 30 MINUTOS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 517,
+"w1": 530,
+"t0": 186.45,
+"text": "Hacia las dos horas, se empieza a notar como manchas rojizas en la piel.",
+"tEndVoice": 190.37,
+"t1": 190.32,
+"scene": 39,
+"ontext": "MANCHAS A LAS 2 HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 531,
+"w1": 542,
+"t0": 190.37,
+"text": "Y entre las ocho y las doce horas llega a su máximo.",
+"tEndVoice": 193.81,
+"t1": 193.83999999999997,
+"scene": 40,
+"ontext": "MÁXIMO: 8 A 12 H",
+"edit": "Corte directo en la primera sílaba. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 543,
+"w1": 557,
+"t0": 193.89,
+"text": "Los forenses usan estas señales como relojes del cuerpo para calcular cuándo ocurrió la muerte.",
+"tEndVoice": 199.57,
+"t1": 199.51999999999998,
+"scene": 41,
+"ontext": "RELOJES DEL CUERPO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 558,
+"w1": 573,
+"t0": 199.57,
+"text": "Pero hay un órgano que aguanta seis veces más que el corazón. Ahora te digo cuál.",
+"tEndVoice": 205.57,
+"t1": 205.6,
+"scene": 42,
+"ontext": "¿CUÁL AGUANTA MÁS?",
+"edit": "Cliffhanger: riser de 3 s y corte seco a la siguiente escena. La música baja casi a cero en «Ahora te digo cuál».",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 574,
+"w1": 587,
+"t0": 205.65,
+"text": "Mientras tanto, dentro del pecho, empieza la carrera más importante: la de los órganos.",
+"tEndVoice": 210.77,
+"t1": 210.88,
+"scene": 43,
+"ontext": "LA CARRERA DE LOS ÓRGANOS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: tic-tac de reloj, bajo. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 588,
+"w1": 600,
+"t0": 210.93,
+"text": "El corazón y los pulmones son los primeros en salir de la carrera.",
+"tEndVoice": 214.53,
+"t1": 214.48,
+"scene": 44,
+"ontext": "CORAZÓN Y PULMONES",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 601,
+"w1": 618,
+"t0": 214.53,
+"text": "Una vez que se recuperan para un trasplante, solo aguantan entre cuatro y seis horas fuera del cuerpo.",
+"tEndVoice": 219.41,
+"t1": 219.35999999999999,
+"scene": 45,
+"ontext": "4 A 6 HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 619,
+"w1": 631,
+"t0": 219.41,
+"text": "Por eso un trasplante de corazón es una verdadera carrera contra el reloj.",
+"tEndVoice": 223.49,
+"t1": 223.63,
+"scene": 46,
+"ontext": "CARRERA CONTRA EL RELOJ",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "HORA 0 A 24: LA ENERGÍA SE ACABA Y EMPIEZA LA CARRERA"
+},
+{
+"b": 1,
+"w0": 632,
+"w1": 642,
+"t0": 223.68,
+"text": "Pero otros órganos son mucho más resistentes de lo que imaginas.",
+"tEndVoice": 226.88,
+"t1": 226.82999999999998,
+"scene": 47,
+"ontext": "MÁS RESISTENTES",
+"edit": "Cambio de acto: whoosh + flash blanco suave (4-6 fotogramas) y cambia la música (ver guía). Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 643,
+"w1": 651,
+"t0": 226.88,
+"text": "El hígado puede aguantar entre ocho y doce horas.",
+"tEndVoice": 229.52,
+"t1": 229.47,
+"scene": 48,
+"ontext": "HÍGADO: 8 A 12 H",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 652,
+"w1": 657,
+"t0": 229.52,
+"text": "El intestino, entre ocho y dieciséis.",
+"tEndVoice": 231.76,
+"t1": 231.70999999999998,
+"scene": 49,
+"ontext": "INTESTINO: 8 A 16 H",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 658,
+"w1": 663,
+"t0": 231.76,
+"text": "El páncreas, entre doce y dieciocho.",
+"tEndVoice": 234.0,
+"t1": 233.95,
+"scene": 50,
+"ontext": "PÁNCREAS: 12 A 18 H",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 664,
+"w1": 676,
+"t0": 234.0,
+"text": "Y los riñones son los campeones: entre veinticuatro y treinta y seis horas.",
+"tEndVoice": 238.48,
+"t1": 238.45,
+"scene": 51,
+"ontext": "RIÑONES: 24 A 36 H",
+"edit": "Golpe de impacto + texto grande en el centro. Es la respuesta al cliffhanger: mantén el texto 1 s más que los demás.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 677,
+"w1": 694,
+"t0": 238.5,
+"text": "Es decir: una vez recuperados, pueden esperar hasta un día y medio para darle vida a otra persona.",
+"tEndVoice": 243.78,
+"t1": 243.73,
+"scene": 52,
+"ontext": "HASTA UN DÍA Y MEDIO",
+"edit": "Corte directo en la primera sílaba. Efecto: viento frío muy suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 695,
+"w1": 711,
+"t0": 243.78,
+"text": "Pero el récord no lo tiene un órgano entero. Lo tiene una pieza diminuta de tu ojo.",
+"tEndVoice": 249.46,
+"t1": 249.41,
+"scene": 53,
+"ontext": "EL RÉCORD",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 712,
+"w1": 723,
+"t0": 249.46,
+"text": "Es la córnea, la capa transparente que tienes al frente del ojo.",
+"tEndVoice": 253.14,
+"t1": 253.08999999999997,
+"scene": 54,
+"ontext": "LA CÓRNEA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 724,
+"w1": 733,
+"t0": 253.14,
+"text": "Se puede recuperar hasta veinticuatro horas después de la muerte...",
+"tEndVoice": 256.5,
+"t1": 256.45,
+"scene": 55,
+"ontext": "HASTA 24 HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 734,
+"w1": 746,
+"t0": 256.5,
+"text": "...y guardarse hasta catorce días antes de devolverle la vista a otra persona.",
+"tEndVoice": 260.83,
+"t1": 260.78,
+"scene": 56,
+"ontext": "14 DÍAS GUARDADA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 747,
+"w1": 766,
+"t0": 260.83,
+"text": "Lo mismo pasa con la piel, los huesos y las válvulas del corazón: se pueden recuperar durante el primer día.",
+"tEndVoice": 267.31,
+"t1": 267.26,
+"scene": 57,
+"ontext": "PIEL, HUESOS, VÁLVULAS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 767,
+"w1": 780,
+"t0": 267.31,
+"text": "Y pueden ayudar a personas con quemaduras o a quien necesita reparar un hueso.",
+"tEndVoice": 273.23,
+"t1": 273.42,
+"scene": 58,
+"ontext": "AYUDAN A OTROS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 781,
+"w1": 794,
+"t0": 273.47,
+"text": "Así que, mientras para el mundo ya no estás, partes de ti siguen funcionando.",
+"tEndVoice": 279.07,
+"t1": 279.53999999999996,
+"scene": 59,
+"ontext": "PARTES DE TI SIGUEN",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 1,
+"w0": 795,
+"w1": 810,
+"t0": 279.59,
+"text": "Pero lo que ocurre dentro de tus células en ese mismo momento es todavía más sorprendente.",
+"tEndVoice": 285.53,
+"t1": 286.51,
+"scene": 60,
+"ontext": "DENTRO DE TUS CÉLULAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "LOS ÓRGANOS QUE AGUANTAN MÁS"
+},
+{
+"b": 2,
+"w0": 811,
+"w1": 826,
+"t0": 286.56,
+"text": "Cada una de tus células guarda en su núcleo el mismo manual de instrucciones: tu ADN.",
+"tEndVoice": 292.8,
+"t1": 293.07,
+"scene": 61,
+"ontext": "TU ADN",
+"edit": "Cambio de acto: whoosh + flash blanco suave (4-6 fotogramas) y cambia la música (ver guía). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 827,
+"w1": 840,
+"t0": 293.12,
+"text": "Mientras vives, solo algunas partes de ese manual están abiertas. El resto está cerrado.",
+"tEndVoice": 298.24,
+"t1": 298.43,
+"scene": 62,
+"ontext": "SOLO ALGUNAS PARTES",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 841,
+"w1": 854,
+"t0": 298.48,
+"text": "Durante mucho tiempo se pensó que, al morir, ese manual se cerraba para siempre.",
+"tEndVoice": 303.6,
+"t1": 303.57,
+"scene": 63,
+"ontext": "¿SE CERRABA PARA SIEMPRE?",
+"edit": "Corte directo en la primera sílaba. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra al empezar la pregunta y da un pequeño salto al final.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 855,
+"w1": 868,
+"t0": 303.62,
+"text": "Pero un equipo encabezado por los científicos Peter Noble y Alex Pozhitkov decidió comprobarlo.",
+"tEndVoice": 309.06,
+"t1": 309.25,
+"scene": 64,
+"ontext": "LO COMPROBARON",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 869,
+"w1": 882,
+"t0": 309.3,
+"text": "Estudiaron ratones y peces cebra después de morir, y midieron qué genes seguían activos.",
+"tEndVoice": 314.58,
+"t1": 314.53,
+"scene": 65,
+"ontext": "RATONES Y PECES CEBRA",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 883,
+"w1": 888,
+"t0": 314.58,
+"text": "Y encontraron algo que nadie esperaba.",
+"tEndVoice": 317.22,
+"t1": 317.65,
+"scene": 66,
+"ontext": "NADIE LO ESPERABA",
+"edit": "Silencio de música de 0,5 s antes de «nadie», luego brillo + impacto suave.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 889,
+"w1": 903,
+"t0": 317.7,
+"text": "Más de quinientos genes en cada animal alcanzaron su máxima actividad después de la muerte.",
+"tEndVoice": 323.38,
+"t1": 323.33,
+"scene": 67,
+"ontext": "MÁS DE 500 GENES",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 904,
+"w1": 919,
+"t0": 323.38,
+"text": "Algunos se encendieron enseguida y llegaron a su punto más alto cerca de veinticuatro horas después.",
+"tEndVoice": 328.66,
+"t1": 328.61,
+"scene": 68,
+"ontext": "PICO A LAS 24 HORAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 920,
+"w1": 927,
+"t0": 328.66,
+"text": "Otros se encendieron hasta dos días más tarde.",
+"tEndVoice": 331.78,
+"t1": 331.72999999999996,
+"scene": 69,
+"ontext": "HASTA 2 DÍAS DESPUÉS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 928,
+"w1": 945,
+"t0": 331.78,
+"text": "Y entre ellos había genes que solo se usan antes de nacer, cuando el cuerpo se está formando.",
+"tEndVoice": 337.78,
+"t1": 337.72999999999996,
+"scene": 70,
+"ontext": "GENES DE ANTES DE NACER",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 946,
+"w1": 961,
+"t0": 337.78,
+"text": "Genes que llevaban apagados desde la etapa de embrión, y que la muerte volvió a encender.",
+"tEndVoice": 343.03,
+"t1": 343.06,
+"scene": 71,
+"ontext": "LA MUERTE LOS ENCENDIÓ",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 962,
+"w1": 969,
+"t0": 343.11,
+"text": "También se encendieron genes relacionados con el cáncer.",
+"tEndVoice": 346.31,
+"t1": 346.26,
+"scene": 72,
+"ontext": "GENES DEL CÁNCER",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 970,
+"w1": 983,
+"t0": 346.31,
+"text": "Los científicos le dieron un nombre a esta actividad: el transcriptoma de la muerte.",
+"tEndVoice": 351.43,
+"t1": 351.38,
+"scene": 73,
+"ontext": "TRANSCRIPTOMA DE LA MUERTE",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 984,
+"w1": 998,
+"t0": 351.43,
+"text": "Y no solo en animales. En personas que murieron por un infarto o un accidente,",
+"tEndVoice": 355.99,
+"t1": 355.94,
+"scene": 74,
+"ontext": "TAMBIÉN EN PERSONAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 999,
+"w1": 1016,
+"t0": 355.99,
+"text": "se encontraron genes del músculo del corazón y de la cicatrización todavía activos más de doce horas después.",
+"tEndVoice": 362.46,
+"t1": 362.40999999999997,
+"scene": 75,
+"ontext": "+12 HORAS ACTIVOS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 1017,
+"w1": 1026,
+"t0": 362.46,
+"text": "Ojo: todavía no se sabe del todo por qué pasa.",
+"tEndVoice": 365.58,
+"t1": 365.53,
+"scene": 76,
+"ontext": "AÚN ES UN MISTERIO",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 1027,
+"w1": 1044,
+"t0": 365.58,
+"text": "Pero nos dice algo importante: la muerte no apaga la vida de golpe. La apaga célula por célula.",
+"tEndVoice": 372.14,
+"t1": 372.09,
+"scene": 77,
+"ontext": "CÉLULA POR CÉLULA",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 1045,
+"w1": 1062,
+"t0": 372.14,
+"text": "¿Y para qué sirve saber esto? Algún día podría ayudar a calcular la hora exacta de una muerte.",
+"tEndVoice": 377.9,
+"t1": 377.84999999999997,
+"scene": 78,
+"ontext": "¿PARA QUÉ SIRVE?",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: brillo (shimmer) cuando se encienden las luces. Texto: entra al empezar la pregunta y da un pequeño salto al final.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 1063,
+"w1": 1076,
+"t0": 377.9,
+"text": "Y también a entender mejor cuándo un órgano donado es más seguro para trasplantar.",
+"tEndVoice": 382.3,
+"t1": 382.67,
+"scene": 79,
+"ontext": "TRASPLANTES MÁS SEGUROS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: viento frío muy suave. Texto: entra con pop en la palabra clave y sale con el corte. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "DÍA 1 Y 2: LOS GENES QUE DESPIERTAN"
+},
+{
+"b": 2,
+"w0": 1077,
+"w1": 1088,
+"t0": 382.72,
+"text": "Y aquí aparece uno de los mitos más famosos sobre la muerte.",
+"tEndVoice": 386.08,
+"t1": 386.03,
+"scene": 80,
+"ontext": "UN MITO FAMOSO",
+"edit": "Cambio de acto: whoosh + flash blanco suave (4-6 fotogramas) y cambia la música (ver guía). Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1089,
+"w1": 1101,
+"t0": 386.08,
+"text": "¿Has oído que el pelo y las uñas siguen creciendo después de morir?",
+"tEndVoice": 389.76,
+"t1": 389.71,
+"scene": 81,
+"ontext": "¿SIGUEN CRECIENDO?",
+"edit": "Cambio de música al tema ligero del mito. Sonido de «pregunta» (ding suave).",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1102,
+"w1": 1112,
+"t0": 389.76,
+"text": "Parece cierto, porque se ven más largos. Pero es un mito.",
+"tEndVoice": 393.76,
+"t1": 393.71,
+"scene": 82,
+"ontext": "ES UN MITO",
+"edit": "En «es un mito»: efecto de error (buzzer suave) y el texto se tacha o tiembla.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1113,
+"w1": 1132,
+"t0": 393.76,
+"text": "Para crecer, el pelo y las uñas necesitan células que se dividan, y eso necesita energía que ya no hay.",
+"tEndVoice": 400.06,
+"t1": 400.01,
+"scene": 83,
+"ontext": "SIN ENERGÍA NO CRECEN",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1133,
+"w1": 1146,
+"t0": 400.06,
+"text": "Lo que pasa es que la piel pierde agua y se retrae un poco.",
+"tEndVoice": 403.66,
+"t1": 403.61,
+"scene": 84,
+"ontext": "LA PIEL SE RETRAE",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1147,
+"w1": 1163,
+"t0": 403.66,
+"text": "Y al retirarse, deja ver una parte del pelo y de la uña que antes estaba escondida.",
+"tEndVoice": 410.06,
+"t1": 410.57,
+"scene": 85,
+"ontext": "LO QUE ESTABA ESCONDIDO",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1164,
+"w1": 1174,
+"t0": 410.62,
+"text": "No crecen. Es la piel la que se va hacia atrás.",
+"tEndVoice": 414.94,
+"t1": 415.45,
+"scene": 86,
+"ontext": "NO CRECEN",
+"edit": "Corte directo en la primera sílaba. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1175,
+"w1": 1194,
+"t0": 415.5,
+"text": "Repasemos: el cerebro se apaga en minutos, la rigidez llega en horas y los genes despiertan hasta el segundo día.",
+"tEndVoice": 425.22,
+"t1": 425.72999999999996,
+"scene": 87,
+"ontext": "REPASO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: tic-tac de reloj, bajo. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 2,
+"w0": 1195,
+"w1": 1206,
+"t0": 425.78,
+"text": "Y lo que viene ahora cambia lo que entendemos por estar vivo.",
+"tEndVoice": 430.28,
+"t1": 430.71,
+"scene": 88,
+"ontext": "¿QUÉ ES ESTAR VIVO?",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra al empezar la pregunta y da un pequeño salto al final. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "MITO O REALIDAD"
+},
+{
+"b": 3,
+"w0": 1207,
+"w1": 1219,
+"t0": 430.76,
+"text": "Ahora sí, lo más extraño de todo. Lo que te prometí al principio.",
+"tEndVoice": 435.0,
+"t1": 435.11,
+"scene": 89,
+"ontext": "LO MÁS EXTRAÑO",
+"edit": "Cambio a la música de asombro. Whoosh largo + flash blanco suave. Este es el inicio del tercer acto: sube un poco el volumen de la música.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1220,
+"w1": 1238,
+"t0": 435.16,
+"text": "En dos mil veintiuno, unos investigadores tomaron células de piel de rana y las mantuvieron vivas en el laboratorio.",
+"tEndVoice": 441.4,
+"t1": 441.51,
+"scene": 90,
+"ontext": "CÉLULAS DE RANA",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1239,
+"w1": 1253,
+"t0": 441.56,
+"text": "Y esas células, en lugar de morir, se reorganizaron solas en un pequeño ser nuevo.",
+"tEndVoice": 446.76,
+"t1": 446.71,
+"scene": 91,
+"ontext": "UN SER NUEVO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1254,
+"w1": 1269,
+"t0": 446.76,
+"text": "Estaban separadas del cuerpo que las formó. Y aun así, encontraron otra forma de seguir vivas.",
+"tEndVoice": 452.51,
+"t1": 452.46,
+"scene": 92,
+"ontext": "OTRA FORMA DE VIVIR",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1270,
+"w1": 1281,
+"t0": 452.51,
+"text": "Lo llamaron xenobot. Y usaba sus pelitos microscópicos, los cilios, para moverse.",
+"tEndVoice": 457.95,
+"t1": 457.9,
+"scene": 93,
+"ontext": "XENOBOT",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: burbujas suaves. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1282,
+"w1": 1292,
+"t0": 457.95,
+"text": "Esos cilios normalmente sirven para mover moco. Ahora servían para nadar.",
+"tEndVoice": 462.67,
+"t1": 462.62,
+"scene": 94,
+"ontext": "AHORA NADAN",
+"edit": "Corte directo en la primera sílaba. Efecto: burbujas suaves. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1293,
+"w1": 1306,
+"t0": 462.67,
+"text": "Además, podían recoger pequeñas partículas a su alrededor y curarse solos si se dañaban.",
+"tEndVoice": 467.79,
+"t1": 467.82,
+"scene": 95,
+"ontext": "SE CURAN SOLOS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: burbujas suaves. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1307,
+"w1": 1318,
+"t0": 467.87,
+"text": "También podían guardar información y controlar cuántas copias hacían de sí mismos.",
+"tEndVoice": 472.34,
+"t1": 472.28999999999996,
+"scene": 96,
+"ontext": "GUARDAN INFORMACIÓN",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: burbujas suaves. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1319,
+"w1": 1331,
+"t0": 472.34,
+"text": "Después se hizo algo parecido con células del pulmón humano. Las llamaron antrobots.",
+"tEndVoice": 476.98,
+"t1": 477.33,
+"scene": 97,
+"ontext": "ANTROBOTS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: burbujas suaves. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1332,
+"w1": 1346,
+"t0": 477.38,
+"text": "Pueden moverse, repararse a sí mismos, y hasta ayudar a reparar neuronas que tienen cerca.",
+"tEndVoice": 482.9,
+"t1": 482.84999999999997,
+"scene": 98,
+"ontext": "REPARAN NEURONAS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1347,
+"w1": 1362,
+"t0": 482.9,
+"text": "Peter Noble y Alex Pozhitkov, los mismos científicos de los genes, lo llamaron un tercer estado.",
+"tEndVoice": 488.9,
+"t1": 488.84999999999997,
+"scene": 99,
+"ontext": "UN TERCER ESTADO",
+"edit": "Corte directo en la primera sílaba. Efecto: viento frío muy suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1363,
+"w1": 1373,
+"t0": 488.9,
+"text": "Ni vida, ni muerte. Algo en medio que todavía no entendemos.",
+"tEndVoice": 493.35,
+"t1": 493.46,
+"scene": 100,
+"ontext": "NI VIDA, NI MUERTE",
+"edit": "Baja la música y deja solo un tono grave sostenido. Texto centrado, entra palabra por palabra: «NI VIDA» … «NI MUERTE».",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1374,
+"w1": 1390,
+"t0": 493.51,
+"text": "Eso sí: solo pasa en el laboratorio, cuando las células reciben nutrientes, oxígeno y las señales correctas.",
+"tEndVoice": 499.59,
+"t1": 499.62,
+"scene": 101,
+"ontext": "SOLO EN EL LABORATORIO",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1391,
+"w1": 1406,
+"t0": 499.67,
+"text": "Algunos científicos creen que algún día estas células podrían llevar medicamentos justo a donde hacen falta.",
+"tEndVoice": 505.26,
+"t1": 505.21,
+"scene": 102,
+"ontext": "MEDICINA DEL FUTURO",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte. Final de bloque: riser en los últimos 2 s y rampa lenta (100 % → 80 %) para enganchar con lo que viene.",
+"act": "EL FINAL MÁS EXTRAÑO: EL TERCER ESTADO"
+},
+{
+"b": 3,
+"w0": 1407,
+"w1": 1423,
+"t0": 505.26,
+"text": "Así que la muerte no es un interruptor. Es un apagado lento, en orden, órgano por órgano.",
+"tEndVoice": 511.74,
+"t1": 512.49,
+"scene": 103,
+"ontext": "UN APAGADO LENTO",
+"edit": "Entra la música emotiva del cierre (piano). Transición suave de disolución (12 fotogramas), la única disolución larga del video.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1424,
+"w1": 1440,
+"t0": 512.54,
+"text": "La próxima vez que pienses en la muerte, recuerda esto: tu cuerpo no se rinde de golpe.",
+"tEndVoice": 517.66,
+"t1": 517.61,
+"scene": 104,
+"ontext": "NO SE RINDE DE GOLPE",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1441,
+"w1": 1460,
+"t0": 517.66,
+"text": "Primero el cerebro, en minutos. Luego el corazón y los pulmones. Al final, los riñones, la córnea y la piel.",
+"tEndVoice": 524.7,
+"t1": 524.6500000000001,
+"scene": 105,
+"ontext": "CEREBRO, CORAZÓN, RIÑONES",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Efecto: latido suave. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1461,
+"w1": 1475,
+"t0": 524.7,
+"text": "Y en ese tiempo, tu cuerpo todavía puede hacer algo enorme: ayudar a otras personas.",
+"tEndVoice": 530.21,
+"t1": 530.1600000000001,
+"scene": 106,
+"ontext": "AYUDAR A OTROS",
+"edit": "Corte en movimiento: corta mientras el clip anterior aún se mueve, para que el movimiento siga. Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1476,
+"w1": 1493,
+"t0": 530.21,
+"text": "Por eso existe la donación de órganos. Porque partes de ti siguen vivas cuando tú ya no estás.",
+"tEndVoice": 535.97,
+"t1": 535.9200000000001,
+"scene": 107,
+"ontext": "DONACIÓN DE ÓRGANOS",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1494,
+"w1": 1509,
+"t0": 535.97,
+"text": "Según la red de donación de Estados Unidos, un solo donante puede salvar hasta ocho vidas",
+"tEndVoice": 540.61,
+"t1": 540.5600000000001,
+"scene": 108,
+"ontext": "HASTA 8 VIDAS",
+"edit": "El número «8» entra con pop grande y un sonido cálido (campana suave).",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1510,
+"w1": 1519,
+"t0": 540.61,
+"text": "y mejorar la de más de setenta y cinco personas.",
+"tEndVoice": 543.41,
+"t1": 543.44,
+"scene": 109,
+"ontext": "+75 PERSONAS",
+"edit": "Corte directo en la primera sílaba. Efecto: impacto grave cuando la voz dice el número. Texto: entra con pop (80 % → 100 %) cuando la voz dice el número.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1520,
+"w1": 1536,
+"t0": 543.49,
+"text": "Tu cuerpo trabaja para ti toda la vida. Y, si tú quieres, puede seguir haciéndolo por otros.",
+"tEndVoice": 549.14,
+"t1": 549.09,
+"scene": 110,
+"ontext": "SIGUE AYUDANDO",
+"edit": "Entrada con zoom punch-in (110 % → 100 % en 6 fotogramas). Sin efecto: deja que suene la música. Texto: entra con pop en la palabra clave y sale con el corte.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1537,
+"w1": 1554,
+"t0": 549.14,
+"text": "¿Qué parte de tu cuerpo quieres que sigamos por dentro en el próximo video? Escríbelo en los comentarios.",
+"tEndVoice": 556.34,
+"t1": 556.37,
+"scene": 111,
+"ontext": "¿QUÉ SIGUE? COMÉNTALO",
+"edit": "Clip del túnel: velocidad en rampa (100 % → 130 % en el túnel). Whoosh largo. La música sube y termina con el fundido a negro.",
+"act": "CIERRE"
+},
+{
+"b": 3,
+"w0": 1555,
+"w1": 1570,
+"t0": 556.42,
+"text": "Y si te gustó este viaje, suscríbete para el próximo recorrido por dentro de tu cuerpo.",
+"tEndVoice": 562.92,
+"t1": 565.9700000000001,
+"scene": 112,
+"ontext": "SUSCRÍBETE",
+"edit": "Fundido a negro. Añade aquí la pantalla final de YouTube (20 s) con tu siguiente video.",
+"act": "CIERRE"
+}
+],
+"words": [
+{
+"w": "Tu",
+"t0": 0.25,
+"t1": 0.49,
+"b": 0,
+"s": 0
+},
+{
+"w": "corazón",
+"t0": 0.49,
+"t1": 0.81,
+"b": 0,
+"s": 0
+},
+{
+"w": "se",
+"t0": 0.81,
+"t1": 0.97,
+"b": 0,
+"s": 0
+},
+{
+"w": "detiene.",
+"t0": 0.97,
+"t1": 1.97,
+"b": 0,
+"s": 0
+},
+{
+"w": "Para",
+"t0": 2.01,
+"t1": 2.25,
+"b": 0,
+"s": 1
+},
+{
+"w": "los",
+"t0": 2.25,
+"t1": 2.49,
+"b": 0,
+"s": 1
+},
+{
+"w": "médicos,",
+"t0": 2.49,
+"t1": 3.13,
+"b": 0,
+"s": 1
+},
+{
+"w": "en",
+"t0": 3.13,
+"t1": 3.37,
+"b": 0,
+"s": 1
+},
+{
+"w": "ese",
+"t0": 3.37,
+"t1": 3.61,
+"b": 0,
+"s": 1
+},
+{
+"w": "instante,",
+"t0": 3.61,
+"t1": 4.17,
+"b": 0,
+"s": 1
+},
+{
+"w": "ya",
+"t0": 4.17,
+"t1": 4.49,
+"b": 0,
+"s": 1
+},
+{
+"w": "moriste.",
+"t0": 4.49,
+"t1": 5.49,
+"b": 0,
+"s": 1
+},
+{
+"w": "Pero",
+"t0": 5.53,
+"t1": 5.85,
+"b": 0,
+"s": 2
+},
+{
+"w": "dentro",
+"t0": 5.85,
+"t1": 6.17,
+"b": 0,
+"s": 2
+},
+{
+"w": "de",
+"t0": 6.17,
+"t1": 6.49,
+"b": 0,
+"s": 2
+},
+{
+"w": "ti,",
+"t0": 6.49,
+"t1": 6.89,
+"b": 0,
+"s": 2
+},
+{
+"w": "casi",
+"t0": 6.89,
+"t1": 7.29,
+"b": 0,
+"s": 2
+},
+{
+"w": "nada",
+"t0": 7.29,
+"t1": 7.53,
+"b": 0,
+"s": 2
+},
+{
+"w": "se",
+"t0": 7.53,
+"t1": 7.69,
+"b": 0,
+"s": 2
+},
+{
+"w": "ha",
+"t0": 7.69,
+"t1": 7.85,
+"b": 0,
+"s": 2
+},
+{
+"w": "apagado",
+"t0": 7.85,
+"t1": 8.41,
+"b": 0,
+"s": 2
+},
+{
+"w": "todavía.",
+"t0": 8.41,
+"t1": 9.29,
+"b": 0,
+"s": 2
+},
+{
+"w": "Tu",
+"t0": 9.29,
+"t1": 9.53,
+"b": 0,
+"s": 3
+},
+{
+"w": "hígado",
+"t0": 9.53,
+"t1": 10.09,
+"b": 0,
+"s": 3
+},
+{
+"w": "sigue",
+"t0": 10.09,
+"t1": 10.41,
+"b": 0,
+"s": 3
+},
+{
+"w": "vivo.",
+"t0": 10.41,
+"t1": 10.97,
+"b": 0,
+"s": 3
+},
+{
+"w": "Tus",
+"t0": 10.97,
+"t1": 11.21,
+"b": 0,
+"s": 3
+},
+{
+"w": "riñones,",
+"t0": 11.21,
+"t1": 11.93,
+"b": 0,
+"s": 3
+},
+{
+"w": "también.",
+"t0": 11.93,
+"t1": 12.49,
+"b": 0,
+"s": 3
+},
+{
+"w": "Y",
+"t0": 12.49,
+"t1": 12.73,
+"b": 0,
+"s": 4
+},
+{
+"w": "en",
+"t0": 12.73,
+"t1": 12.89,
+"b": 0,
+"s": 4
+},
+{
+"w": "las",
+"t0": 12.89,
+"t1": 13.05,
+"b": 0,
+"s": 4
+},
+{
+"w": "próximas",
+"t0": 13.05,
+"t1": 13.45,
+"b": 0,
+"s": 4
+},
+{
+"w": "horas,",
+"t0": 13.45,
+"t1": 13.93,
+"b": 0,
+"s": 4
+},
+{
+"w": "cientos",
+"t0": 13.93,
+"t1": 14.33,
+"b": 0,
+"s": 4
+},
+{
+"w": "de",
+"t0": 14.33,
+"t1": 14.57,
+"b": 0,
+"s": 4
+},
+{
+"w": "genes",
+"t0": 14.57,
+"t1": 14.97,
+"b": 0,
+"s": 4
+},
+{
+"w": "que",
+"t0": 14.97,
+"t1": 15.13,
+"b": 0,
+"s": 4
+},
+{
+"w": "llevaban",
+"t0": 15.13,
+"t1": 15.69,
+"b": 0,
+"s": 4
+},
+{
+"w": "años",
+"t0": 15.69,
+"t1": 16.17,
+"b": 0,
+"s": 4
+},
+{
+"w": "dormidos",
+"t0": 16.17,
+"t1": 16.89,
+"b": 0,
+"s": 4
+},
+{
+"w": "se",
+"t0": 16.89,
+"t1": 17.13,
+"b": 0,
+"s": 4
+},
+{
+"w": "van",
+"t0": 17.13,
+"t1": 17.29,
+"b": 0,
+"s": 4
+},
+{
+"w": "a",
+"t0": 17.29,
+"t1": 17.45,
+"b": 0,
+"s": 4
+},
+{
+"w": "encender.",
+"t0": 17.45,
+"t1": 18.25,
+"b": 0,
+"s": 4
+},
+{
+"w": "Hoy",
+"t0": 18.25,
+"t1": 18.57,
+"b": 0,
+"s": 5
+},
+{
+"w": "vamos",
+"t0": 18.57,
+"t1": 18.81,
+"b": 0,
+"s": 5
+},
+{
+"w": "a",
+"t0": 18.81,
+"t1": 18.97,
+"b": 0,
+"s": 5
+},
+{
+"w": "seguir",
+"t0": 18.97,
+"t1": 19.21,
+"b": 0,
+"s": 5
+},
+{
+"w": "el",
+"t0": 19.21,
+"t1": 19.37,
+"b": 0,
+"s": 5
+},
+{
+"w": "reloj,",
+"t0": 19.37,
+"t1": 19.93,
+"b": 0,
+"s": 5
+},
+{
+"w": "órgano",
+"t0": 19.93,
+"t1": 20.41,
+"b": 0,
+"s": 5
+},
+{
+"w": "por",
+"t0": 20.41,
+"t1": 20.57,
+"b": 0,
+"s": 5
+},
+{
+"w": "órgano,",
+"t0": 20.57,
+"t1": 21.13,
+"b": 0,
+"s": 5
+},
+{
+"w": "desde",
+"t0": 21.13,
+"t1": 21.37,
+"b": 0,
+"s": 5
+},
+{
+"w": "el",
+"t0": 21.37,
+"t1": 21.53,
+"b": 0,
+"s": 5
+},
+{
+"w": "minuto",
+"t0": 21.53,
+"t1": 21.93,
+"b": 0,
+"s": 5
+},
+{
+"w": "cero",
+"t0": 21.93,
+"t1": 22.33,
+"b": 0,
+"s": 5
+},
+{
+"w": "hasta",
+"t0": 22.33,
+"t1": 22.57,
+"b": 0,
+"s": 5
+},
+{
+"w": "el",
+"t0": 22.57,
+"t1": 22.73,
+"b": 0,
+"s": 5
+},
+{
+"w": "día",
+"t0": 22.73,
+"t1": 22.97,
+"b": 0,
+"s": 5
+},
+{
+"w": "catorce.",
+"t0": 22.97,
+"t1": 23.95,
+"b": 0,
+"s": 5
+},
+{
+"w": "Y",
+"t0": 23.95,
+"t1": 24.19,
+"b": 0,
+"s": 6
+},
+{
+"w": "lo",
+"t0": 24.19,
+"t1": 24.35,
+"b": 0,
+"s": 6
+},
+{
+"w": "más",
+"t0": 24.35,
+"t1": 24.51,
+"b": 0,
+"s": 6
+},
+{
+"w": "extraño",
+"t0": 24.51,
+"t1": 25.23,
+"b": 0,
+"s": 6
+},
+{
+"w": "no",
+"t0": 25.23,
+"t1": 25.47,
+"b": 0,
+"s": 6
+},
+{
+"w": "pasa",
+"t0": 25.47,
+"t1": 25.79,
+"b": 0,
+"s": 6
+},
+{
+"w": "al",
+"t0": 25.79,
+"t1": 26.03,
+"b": 0,
+"s": 6
+},
+{
+"w": "principio.",
+"t0": 26.03,
+"t1": 26.91,
+"b": 0,
+"s": 6
+},
+{
+"w": "Pasa",
+"t0": 26.91,
+"t1": 27.39,
+"b": 0,
+"s": 6
+},
+{
+"w": "al",
+"t0": 27.39,
+"t1": 27.71,
+"b": 0,
+"s": 6
+},
+{
+"w": "final.",
+"t0": 27.71,
+"t1": 28.43,
+"b": 0,
+"s": 6
+},
+{
+"w": "Solemos",
+"t0": 28.43,
+"t1": 29.15,
+"b": 0,
+"s": 7
+},
+{
+"w": "pensar",
+"t0": 29.15,
+"t1": 29.47,
+"b": 0,
+"s": 7
+},
+{
+"w": "que",
+"t0": 29.47,
+"t1": 29.63,
+"b": 0,
+"s": 7
+},
+{
+"w": "la",
+"t0": 29.63,
+"t1": 29.71,
+"b": 0,
+"s": 7
+},
+{
+"w": "muerte",
+"t0": 29.71,
+"t1": 30.03,
+"b": 0,
+"s": 7
+},
+{
+"w": "es",
+"t0": 30.03,
+"t1": 30.19,
+"b": 0,
+"s": 7
+},
+{
+"w": "como",
+"t0": 30.19,
+"t1": 30.43,
+"b": 0,
+"s": 7
+},
+{
+"w": "apagar",
+"t0": 30.43,
+"t1": 30.91,
+"b": 0,
+"s": 7
+},
+{
+"w": "una",
+"t0": 30.91,
+"t1": 31.07,
+"b": 0,
+"s": 7
+},
+{
+"w": "luz:",
+"t0": 31.07,
+"t1": 31.63,
+"b": 0,
+"s": 7
+},
+{
+"w": "un",
+"t0": 31.63,
+"t1": 31.87,
+"b": 0,
+"s": 7
+},
+{
+"w": "clic,",
+"t0": 31.87,
+"t1": 32.43,
+"b": 0,
+"s": 7
+},
+{
+"w": "y",
+"t0": 32.43,
+"t1": 32.67,
+"b": 0,
+"s": 7
+},
+{
+"w": "todo",
+"t0": 32.67,
+"t1": 32.91,
+"b": 0,
+"s": 7
+},
+{
+"w": "se",
+"t0": 32.91,
+"t1": 33.07,
+"b": 0,
+"s": 7
+},
+{
+"w": "acaba.",
+"t0": 33.07,
+"t1": 33.95,
+"b": 0,
+"s": 7
+},
+{
+"w": "Pero",
+"t0": 33.95,
+"t1": 34.27,
+"b": 0,
+"s": 8
+},
+{
+"w": "tu",
+"t0": 34.27,
+"t1": 34.43,
+"b": 0,
+"s": 8
+},
+{
+"w": "cuerpo",
+"t0": 34.43,
+"t1": 34.83,
+"b": 0,
+"s": 8
+},
+{
+"w": "no",
+"t0": 34.83,
+"t1": 34.99,
+"b": 0,
+"s": 8
+},
+{
+"w": "es",
+"t0": 34.99,
+"t1": 35.23,
+"b": 0,
+"s": 8
+},
+{
+"w": "una",
+"t0": 35.23,
+"t1": 35.39,
+"b": 0,
+"s": 8
+},
+{
+"w": "sola",
+"t0": 35.39,
+"t1": 35.71,
+"b": 0,
+"s": 8
+},
+{
+"w": "luz.",
+"t0": 35.71,
+"t1": 36.35,
+"b": 0,
+"s": 8
+},
+{
+"w": "Son",
+"t0": 36.35,
+"t1": 36.59,
+"b": 0,
+"s": 8
+},
+{
+"w": "unos",
+"t0": 36.59,
+"t1": 36.91,
+"b": 0,
+"s": 8
+},
+{
+"w": "treinta",
+"t0": 36.91,
+"t1": 37.55,
+"b": 0,
+"s": 8
+},
+{
+"w": "billones",
+"t0": 37.55,
+"t1": 38.03,
+"b": 0,
+"s": 8
+},
+{
+"w": "de",
+"t0": 38.03,
+"t1": 38.19,
+"b": 0,
+"s": 8
+},
+{
+"w": "células.",
+"t0": 38.19,
+"t1": 38.99,
+"b": 0,
+"s": 8
+},
+{
+"w": "Y",
+"t0": 38.99,
+"t1": 39.23,
+"b": 0,
+"s": 9
+},
+{
+"w": "cada",
+"t0": 39.23,
+"t1": 39.55,
+"b": 0,
+"s": 9
+},
+{
+"w": "una",
+"t0": 39.55,
+"t1": 39.79,
+"b": 0,
+"s": 9
+},
+{
+"w": "tiene",
+"t0": 39.79,
+"t1": 40.03,
+"b": 0,
+"s": 9
+},
+{
+"w": "su",
+"t0": 40.03,
+"t1": 40.19,
+"b": 0,
+"s": 9
+},
+{
+"w": "propia",
+"t0": 40.19,
+"t1": 40.43,
+"b": 0,
+"s": 9
+},
+{
+"w": "reserva",
+"t0": 40.43,
+"t1": 40.91,
+"b": 0,
+"s": 9
+},
+{
+"w": "de",
+"t0": 40.91,
+"t1": 41.07,
+"b": 0,
+"s": 9
+},
+{
+"w": "energía,",
+"t0": 41.07,
+"t1": 41.79,
+"b": 0,
+"s": 9
+},
+{
+"w": "su",
+"t0": 41.79,
+"t1": 41.95,
+"b": 0,
+"s": 9
+},
+{
+"w": "propio",
+"t0": 41.95,
+"t1": 42.27,
+"b": 0,
+"s": 9
+},
+{
+"w": "ritmo",
+"t0": 42.27,
+"t1": 42.97,
+"b": 0,
+"s": 9
+},
+{
+"w": "y",
+"t0": 42.97,
+"t1": 43.21,
+"b": 0,
+"s": 9
+},
+{
+"w": "su",
+"t0": 43.21,
+"t1": 43.37,
+"b": 0,
+"s": 9
+},
+{
+"w": "propio",
+"t0": 43.37,
+"t1": 43.85,
+"b": 0,
+"s": 9
+},
+{
+"w": "final.",
+"t0": 43.85,
+"t1": 44.41,
+"b": 0,
+"s": 9
+},
+{
+"w": "Por",
+"t0": 44.41,
+"t1": 44.73,
+"b": 0,
+"s": 10
+},
+{
+"w": "eso",
+"t0": 44.73,
+"t1": 45.05,
+"b": 0,
+"s": 10
+},
+{
+"w": "tus",
+"t0": 45.05,
+"t1": 45.21,
+"b": 0,
+"s": 10
+},
+{
+"w": "órganos",
+"t0": 45.21,
+"t1": 45.69,
+"b": 0,
+"s": 10
+},
+{
+"w": "no",
+"t0": 45.69,
+"t1": 45.85,
+"b": 0,
+"s": 10
+},
+{
+"w": "se",
+"t0": 45.85,
+"t1": 46.01,
+"b": 0,
+"s": 10
+},
+{
+"w": "apagan",
+"t0": 46.01,
+"t1": 46.49,
+"b": 0,
+"s": 10
+},
+{
+"w": "juntos.",
+"t0": 46.49,
+"t1": 47.05,
+"b": 0,
+"s": 10
+},
+{
+"w": "Se",
+"t0": 47.05,
+"t1": 47.21,
+"b": 0,
+"s": 10
+},
+{
+"w": "apagan",
+"t0": 47.21,
+"t1": 47.93,
+"b": 0,
+"s": 10
+},
+{
+"w": "uno",
+"t0": 47.93,
+"t1": 48.25,
+"b": 0,
+"s": 10
+},
+{
+"w": "tras",
+"t0": 48.25,
+"t1": 48.57,
+"b": 0,
+"s": 10
+},
+{
+"w": "otro.",
+"t0": 48.57,
+"t1": 49.21,
+"b": 0,
+"s": 10
+},
+{
+"w": "Y",
+"t0": 49.21,
+"t1": 49.45,
+"b": 0,
+"s": 11
+},
+{
+"w": "conocer",
+"t0": 49.45,
+"t1": 49.93,
+"b": 0,
+"s": 11
+},
+{
+"w": "ese",
+"t0": 49.93,
+"t1": 50.17,
+"b": 0,
+"s": 11
+},
+{
+"w": "orden",
+"t0": 50.17,
+"t1": 50.57,
+"b": 0,
+"s": 11
+},
+{
+"w": "salva",
+"t0": 50.57,
+"t1": 51.05,
+"b": 0,
+"s": 11
+},
+{
+"w": "vidas",
+"t0": 51.05,
+"t1": 51.45,
+"b": 0,
+"s": 11
+},
+{
+"w": "todos",
+"t0": 51.45,
+"t1": 51.69,
+"b": 0,
+"s": 11
+},
+{
+"w": "los",
+"t0": 51.69,
+"t1": 51.85,
+"b": 0,
+"s": 11
+},
+{
+"w": "días.",
+"t0": 51.85,
+"t1": 52.41,
+"b": 0,
+"s": 11
+},
+{
+"w": "Ya",
+"t0": 52.41,
+"t1": 52.73,
+"b": 0,
+"s": 11
+},
+{
+"w": "verás",
+"t0": 52.73,
+"t1": 53.13,
+"b": 0,
+"s": 11
+},
+{
+"w": "por",
+"t0": 53.13,
+"t1": 53.37,
+"b": 0,
+"s": 11
+},
+{
+"w": "qué.",
+"t0": 53.37,
+"t1": 53.85,
+"b": 0,
+"s": 11
+},
+{
+"w": "Pero",
+"t0": 53.85,
+"t1": 54.17,
+"b": 0,
+"s": 12
+},
+{
+"w": "antes,",
+"t0": 54.17,
+"t1": 54.65,
+"b": 0,
+"s": 12
+},
+{
+"w": "una",
+"t0": 54.65,
+"t1": 54.89,
+"b": 0,
+"s": 12
+},
+{
+"w": "pregunta:",
+"t0": 54.89,
+"t1": 55.37,
+"b": 0,
+"s": 12
+},
+{
+"w": "¿cuál",
+"t0": 55.37,
+"t1": 55.85,
+"b": 0,
+"s": 12
+},
+{
+"w": "crees",
+"t0": 55.85,
+"t1": 56.17,
+"b": 0,
+"s": 12
+},
+{
+"w": "que",
+"t0": 56.17,
+"t1": 56.33,
+"b": 0,
+"s": 12
+},
+{
+"w": "es",
+"t0": 56.33,
+"t1": 56.49,
+"b": 0,
+"s": 12
+},
+{
+"w": "el",
+"t0": 56.49,
+"t1": 56.57,
+"b": 0,
+"s": 12
+},
+{
+"w": "primero",
+"t0": 56.57,
+"t1": 56.81,
+"b": 0,
+"s": 12
+},
+{
+"w": "en",
+"t0": 56.81,
+"t1": 57.05,
+"b": 0,
+"s": 12
+},
+{
+"w": "apagarse?",
+"t0": 57.05,
+"t1": 57.85,
+"b": 0,
+"s": 12
+},
+{
+"w": "La",
+"t0": 57.85,
+"t1": 58.01,
+"b": 0,
+"s": 13
+},
+{
+"w": "respuesta",
+"t0": 58.01,
+"t1": 58.49,
+"b": 0,
+"s": 13
+},
+{
+"w": "es",
+"t0": 58.49,
+"t1": 58.65,
+"b": 0,
+"s": 13
+},
+{
+"w": "el",
+"t0": 58.65,
+"t1": 58.81,
+"b": 0,
+"s": 13
+},
+{
+"w": "órgano",
+"t0": 58.81,
+"t1": 59.21,
+"b": 0,
+"s": 13
+},
+{
+"w": "que",
+"t0": 59.21,
+"t1": 59.37,
+"b": 0,
+"s": 13
+},
+{
+"w": "más",
+"t0": 59.37,
+"t1": 59.53,
+"b": 0,
+"s": 13
+},
+{
+"w": "energía",
+"t0": 59.53,
+"t1": 59.93,
+"b": 0,
+"s": 13
+},
+{
+"w": "gasta:",
+"t0": 59.93,
+"t1": 60.57,
+"b": 0,
+"s": 13
+},
+{
+"w": "tu",
+"t0": 60.57,
+"t1": 60.73,
+"b": 0,
+"s": 13
+},
+{
+"w": "cerebro.",
+"t0": 60.73,
+"t1": 61.59,
+"b": 0,
+"s": 13
+},
+{
+"w": "Pesa",
+"t0": 61.59,
+"t1": 62.15,
+"b": 0,
+"s": 14
+},
+{
+"w": "apenas",
+"t0": 62.15,
+"t1": 62.55,
+"b": 0,
+"s": 14
+},
+{
+"w": "un",
+"t0": 62.55,
+"t1": 62.79,
+"b": 0,
+"s": 14
+},
+{
+"w": "dos",
+"t0": 62.79,
+"t1": 62.97,
+"b": 0,
+"s": 14
+},
+{
+"w": "por",
+"t0": 62.97,
+"t1": 63.15,
+"b": 0,
+"s": 14
+},
+{
+"w": "ciento",
+"t0": 63.15,
+"t1": 63.51,
+"b": 0,
+"s": 14
+},
+{
+"w": "de",
+"t0": 63.51,
+"t1": 63.59,
+"b": 0,
+"s": 14
+},
+{
+"w": "tu",
+"t0": 63.59,
+"t1": 63.75,
+"b": 0,
+"s": 14
+},
+{
+"w": "cuerpo,",
+"t0": 63.75,
+"t1": 64.39,
+"b": 0,
+"s": 14
+},
+{
+"w": "pero",
+"t0": 64.39,
+"t1": 64.55,
+"b": 0,
+"s": 14
+},
+{
+"w": "consume",
+"t0": 64.55,
+"t1": 65.11,
+"b": 0,
+"s": 14
+},
+{
+"w": "cerca",
+"t0": 65.11,
+"t1": 65.35,
+"b": 0,
+"s": 14
+},
+{
+"w": "del",
+"t0": 65.35,
+"t1": 65.59,
+"b": 0,
+"s": 14
+},
+{
+"w": "veinte",
+"t0": 65.59,
+"t1": 65.91,
+"b": 0,
+"s": 14
+},
+{
+"w": "por",
+"t0": 65.91,
+"t1": 66.07,
+"b": 0,
+"s": 14
+},
+{
+"w": "ciento",
+"t0": 66.07,
+"t1": 66.39,
+"b": 0,
+"s": 14
+},
+{
+"w": "de",
+"t0": 66.39,
+"t1": 66.55,
+"b": 0,
+"s": 14
+},
+{
+"w": "tu",
+"t0": 66.55,
+"t1": 66.71,
+"b": 0,
+"s": 14
+},
+{
+"w": "oxígeno.",
+"t0": 66.71,
+"t1": 67.59,
+"b": 0,
+"s": 14
+},
+{
+"w": "Y",
+"t0": 67.59,
+"t1": 67.91,
+"b": 0,
+"s": 15
+},
+{
+"w": "no",
+"t0": 67.91,
+"t1": 68.15,
+"b": 0,
+"s": 15
+},
+{
+"w": "tiene",
+"t0": 68.15,
+"t1": 68.47,
+"b": 0,
+"s": 15
+},
+{
+"w": "reservas.",
+"t0": 68.47,
+"t1": 69.27,
+"b": 0,
+"s": 15
+},
+{
+"w": "Vive",
+"t0": 69.27,
+"t1": 69.83,
+"b": 0,
+"s": 15
+},
+{
+"w": "al",
+"t0": 69.83,
+"t1": 70.07,
+"b": 0,
+"s": 15
+},
+{
+"w": "día,",
+"t0": 70.07,
+"t1": 70.55,
+"b": 0,
+"s": 15
+},
+{
+"w": "segundo",
+"t0": 70.55,
+"t1": 71.03,
+"b": 0,
+"s": 15
+},
+{
+"w": "a",
+"t0": 71.03,
+"t1": 71.19,
+"b": 0,
+"s": 15
+},
+{
+"w": "segundo,",
+"t0": 71.19,
+"t1": 71.67,
+"b": 0,
+"s": 15
+},
+{
+"w": "de",
+"t0": 71.67,
+"t1": 71.75,
+"b": 0,
+"s": 15
+},
+{
+"w": "la",
+"t0": 71.75,
+"t1": 71.91,
+"b": 0,
+"s": 15
+},
+{
+"w": "sangre",
+"t0": 71.91,
+"t1": 72.15,
+"b": 0,
+"s": 15
+},
+{
+"w": "que",
+"t0": 72.15,
+"t1": 72.39,
+"b": 0,
+"s": 15
+},
+{
+"w": "le",
+"t0": 72.39,
+"t1": 72.55,
+"b": 0,
+"s": 15
+},
+{
+"w": "llega.",
+"t0": 72.55,
+"t1": 73.27,
+"b": 0,
+"s": 15
+},
+{
+"w": "Cuando",
+"t0": 73.27,
+"t1": 73.67,
+"b": 0,
+"s": 16
+},
+{
+"w": "el",
+"t0": 73.67,
+"t1": 73.75,
+"b": 0,
+"s": 16
+},
+{
+"w": "corazón",
+"t0": 73.75,
+"t1": 74.15,
+"b": 0,
+"s": 16
+},
+{
+"w": "se",
+"t0": 74.15,
+"t1": 74.31,
+"b": 0,
+"s": 16
+},
+{
+"w": "detiene,",
+"t0": 74.31,
+"t1": 75.03,
+"b": 0,
+"s": 16
+},
+{
+"w": "esa",
+"t0": 75.03,
+"t1": 75.27,
+"b": 0,
+"s": 16
+},
+{
+"w": "sangre",
+"t0": 75.27,
+"t1": 75.59,
+"b": 0,
+"s": 16
+},
+{
+"w": "deja",
+"t0": 75.59,
+"t1": 75.91,
+"b": 0,
+"s": 16
+},
+{
+"w": "de",
+"t0": 75.91,
+"t1": 75.99,
+"b": 0,
+"s": 16
+},
+{
+"w": "llegar.",
+"t0": 75.99,
+"t1": 76.72,
+"b": 0,
+"s": 16
+},
+{
+"w": "Entre",
+"t0": 76.72,
+"t1": 77.12,
+"b": 0,
+"s": 17
+},
+{
+"w": "diez",
+"t0": 77.12,
+"t1": 77.52,
+"b": 0,
+"s": 17
+},
+{
+"w": "y",
+"t0": 77.52,
+"t1": 77.68,
+"b": 0,
+"s": 17
+},
+{
+"w": "treinta",
+"t0": 77.68,
+"t1": 78.0,
+"b": 0,
+"s": 17
+},
+{
+"w": "segundos",
+"t0": 78.0,
+"t1": 78.4,
+"b": 0,
+"s": 17
+},
+{
+"w": "después,",
+"t0": 78.4,
+"t1": 78.96,
+"b": 0,
+"s": 17
+},
+{
+"w": "la",
+"t0": 78.96,
+"t1": 79.12,
+"b": 0,
+"s": 17
+},
+{
+"w": "actividad",
+"t0": 79.12,
+"t1": 79.6,
+"b": 0,
+"s": 17
+},
+{
+"w": "eléctrica",
+"t0": 79.6,
+"t1": 80.16,
+"b": 0,
+"s": 17
+},
+{
+"w": "de",
+"t0": 80.16,
+"t1": 80.24,
+"b": 0,
+"s": 17
+},
+{
+"w": "su",
+"t0": 80.24,
+"t1": 80.4,
+"b": 0,
+"s": 17
+},
+{
+"w": "superficie",
+"t0": 80.4,
+"t1": 81.04,
+"b": 0,
+"s": 17
+},
+{
+"w": "desaparece.",
+"t0": 81.04,
+"t1": 82.0,
+"b": 0,
+"s": 17
+},
+{
+"w": "Las",
+"t0": 82.0,
+"t1": 82.24,
+"b": 0,
+"s": 18
+},
+{
+"w": "neuronas",
+"t0": 82.24,
+"t1": 82.8,
+"b": 0,
+"s": 18
+},
+{
+"w": "aguantan",
+"t0": 82.8,
+"t1": 83.36,
+"b": 0,
+"s": 18
+},
+{
+"w": "unos",
+"t0": 83.36,
+"t1": 83.6,
+"b": 0,
+"s": 18
+},
+{
+"w": "minutos",
+"t0": 83.6,
+"t1": 84.0,
+"b": 0,
+"s": 18
+},
+{
+"w": "más,",
+"t0": 84.0,
+"t1": 84.32,
+"b": 0,
+"s": 18
+},
+{
+"w": "gastando",
+"t0": 84.32,
+"t1": 84.8,
+"b": 0,
+"s": 18
+},
+{
+"w": "lo",
+"t0": 84.8,
+"t1": 84.96,
+"b": 0,
+"s": 18
+},
+{
+"w": "poco",
+"t0": 84.96,
+"t1": 85.2,
+"b": 0,
+"s": 18
+},
+{
+"w": "que",
+"t0": 85.2,
+"t1": 85.36,
+"b": 0,
+"s": 18
+},
+{
+"w": "les",
+"t0": 85.36,
+"t1": 85.52,
+"b": 0,
+"s": 18
+},
+{
+"w": "queda.",
+"t0": 85.52,
+"t1": 86.08,
+"b": 0,
+"s": 18
+},
+{
+"w": "Sin",
+"t0": 86.08,
+"t1": 86.4,
+"b": 0,
+"s": 19
+},
+{
+"w": "oxígeno,",
+"t0": 86.4,
+"t1": 87.12,
+"b": 0,
+"s": 19
+},
+{
+"w": "una",
+"t0": 87.12,
+"t1": 87.36,
+"b": 0,
+"s": 19
+},
+{
+"w": "neurona",
+"t0": 87.36,
+"t1": 87.76,
+"b": 0,
+"s": 19
+},
+{
+"w": "no",
+"t0": 87.76,
+"t1": 87.92,
+"b": 0,
+"s": 19
+},
+{
+"w": "puede",
+"t0": 87.92,
+"t1": 88.08,
+"b": 0,
+"s": 19
+},
+{
+"w": "fabricar",
+"t0": 88.08,
+"t1": 88.56,
+"b": 0,
+"s": 19
+},
+{
+"w": "la",
+"t0": 88.56,
+"t1": 88.72,
+"b": 0,
+"s": 19
+},
+{
+"w": "energía",
+"t0": 88.72,
+"t1": 89.12,
+"b": 0,
+"s": 19
+},
+{
+"w": "que",
+"t0": 89.12,
+"t1": 89.28,
+"b": 0,
+"s": 19
+},
+{
+"w": "necesita",
+"t0": 89.28,
+"t1": 89.68,
+"b": 0,
+"s": 19
+},
+{
+"w": "para",
+"t0": 89.68,
+"t1": 89.84,
+"b": 0,
+"s": 19
+},
+{
+"w": "mantenerse",
+"t0": 89.84,
+"t1": 90.4,
+"b": 0,
+"s": 19
+},
+{
+"w": "encendida.",
+"t0": 90.4,
+"t1": 91.4,
+"b": 0,
+"s": 19
+},
+{
+"w": "Pero",
+"t0": 91.54,
+"t1": 91.78,
+"b": 0,
+"s": 20
+},
+{
+"w": "a",
+"t0": 91.78,
+"t1": 91.94,
+"b": 0,
+"s": 20
+},
+{
+"w": "partir",
+"t0": 91.94,
+"t1": 92.18,
+"b": 0,
+"s": 20
+},
+{
+"w": "de",
+"t0": 92.18,
+"t1": 92.34,
+"b": 0,
+"s": 20
+},
+{
+"w": "unos",
+"t0": 92.34,
+"t1": 92.58,
+"b": 0,
+"s": 20
+},
+{
+"w": "cuatro",
+"t0": 92.58,
+"t1": 92.9,
+"b": 0,
+"s": 20
+},
+{
+"w": "o",
+"t0": 92.9,
+"t1": 93.06,
+"b": 0,
+"s": 20
+},
+{
+"w": "cinco",
+"t0": 93.06,
+"t1": 93.3,
+"b": 0,
+"s": 20
+},
+{
+"w": "minutos",
+"t0": 93.3,
+"t1": 93.7,
+"b": 0,
+"s": 20
+},
+{
+"w": "sin",
+"t0": 93.7,
+"t1": 93.86,
+"b": 0,
+"s": 20
+},
+{
+"w": "oxígeno,",
+"t0": 93.86,
+"t1": 94.58,
+"b": 0,
+"s": 20
+},
+{
+"w": "empiezan",
+"t0": 94.58,
+"t1": 95.06,
+"b": 0,
+"s": 20
+},
+{
+"w": "a",
+"t0": 95.06,
+"t1": 95.14,
+"b": 0,
+"s": 20
+},
+{
+"w": "sufrir",
+"t0": 95.14,
+"t1": 95.46,
+"b": 0,
+"s": 20
+},
+{
+"w": "daños",
+"t0": 95.46,
+"t1": 95.86,
+"b": 0,
+"s": 20
+},
+{
+"w": "que",
+"t0": 95.86,
+"t1": 96.02,
+"b": 0,
+"s": 20
+},
+{
+"w": "ya",
+"t0": 96.02,
+"t1": 96.18,
+"b": 0,
+"s": 20
+},
+{
+"w": "no",
+"t0": 96.18,
+"t1": 96.34,
+"b": 0,
+"s": 20
+},
+{
+"w": "tienen",
+"t0": 96.34,
+"t1": 96.66,
+"b": 0,
+"s": 20
+},
+{
+"w": "vuelta",
+"t0": 96.66,
+"t1": 96.98,
+"b": 0,
+"s": 20
+},
+{
+"w": "atrás.",
+"t0": 96.98,
+"t1": 97.62,
+"b": 0,
+"s": 20
+},
+{
+"w": "Por",
+"t0": 97.62,
+"t1": 97.94,
+"b": 0,
+"s": 21
+},
+{
+"w": "eso,",
+"t0": 97.94,
+"t1": 98.18,
+"b": 0,
+"s": 21
+},
+{
+"w": "en",
+"t0": 98.18,
+"t1": 98.42,
+"b": 0,
+"s": 21
+},
+{
+"w": "una",
+"t0": 98.42,
+"t1": 98.58,
+"b": 0,
+"s": 21
+},
+{
+"w": "emergencia,",
+"t0": 98.58,
+"t1": 99.38,
+"b": 0,
+"s": 21
+},
+{
+"w": "cada",
+"t0": 99.38,
+"t1": 99.62,
+"b": 0,
+"s": 21
+},
+{
+"w": "minuto",
+"t0": 99.62,
+"t1": 99.94,
+"b": 0,
+"s": 21
+},
+{
+"w": "de",
+"t0": 99.94,
+"t1": 100.1,
+"b": 0,
+"s": 21
+},
+{
+"w": "reanimación",
+"t0": 100.1,
+"t1": 100.9,
+"b": 0,
+"s": 21
+},
+{
+"w": "cuenta",
+"t0": 100.9,
+"t1": 101.46,
+"b": 0,
+"s": 21
+},
+{
+"w": "tanto.",
+"t0": 101.46,
+"t1": 102.02,
+"b": 0,
+"s": 21
+},
+{
+"w": "El",
+"t0": 102.02,
+"t1": 102.26,
+"b": 0,
+"s": 22
+},
+{
+"w": "cerebro",
+"t0": 102.26,
+"t1": 102.74,
+"b": 0,
+"s": 22
+},
+{
+"w": "se",
+"t0": 102.74,
+"t1": 102.9,
+"b": 0,
+"s": 22
+},
+{
+"w": "apaga",
+"t0": 102.9,
+"t1": 103.3,
+"b": 0,
+"s": 22
+},
+{
+"w": "primero.",
+"t0": 103.3,
+"t1": 103.94,
+"b": 0,
+"s": 22
+},
+{
+"w": "Pero",
+"t0": 103.94,
+"t1": 104.18,
+"b": 0,
+"s": 22
+},
+{
+"w": "el",
+"t0": 104.18,
+"t1": 104.26,
+"b": 0,
+"s": 22
+},
+{
+"w": "resto",
+"t0": 104.26,
+"t1": 104.5,
+"b": 0,
+"s": 22
+},
+{
+"w": "del",
+"t0": 104.5,
+"t1": 104.66,
+"b": 0,
+"s": 22
+},
+{
+"w": "cuerpo",
+"t0": 104.66,
+"t1": 104.98,
+"b": 0,
+"s": 22
+},
+{
+"w": "todavía",
+"t0": 104.98,
+"t1": 105.38,
+"b": 0,
+"s": 22
+},
+{
+"w": "no",
+"t0": 105.38,
+"t1": 105.54,
+"b": 0,
+"s": 22
+},
+{
+"w": "se",
+"t0": 105.54,
+"t1": 105.7,
+"b": 0,
+"s": 22
+},
+{
+"w": "ha",
+"t0": 105.7,
+"t1": 105.94,
+"b": 0,
+"s": 22
+},
+{
+"w": "rendido.",
+"t0": 105.94,
+"t1": 106.9,
+"b": 0,
+"s": 22
+},
+{
+"w": "Sin",
+"t0": 106.9,
+"t1": 107.14,
+"b": 0,
+"s": 23
+},
+{
+"w": "oxígeno,",
+"t0": 107.14,
+"t1": 107.86,
+"b": 0,
+"s": 23
+},
+{
+"w": "cada",
+"t0": 107.86,
+"t1": 108.1,
+"b": 0,
+"s": 23
+},
+{
+"w": "célula",
+"t0": 108.1,
+"t1": 108.5,
+"b": 0,
+"s": 23
+},
+{
+"w": "pasa",
+"t0": 108.5,
+"t1": 108.82,
+"b": 0,
+"s": 23
+},
+{
+"w": "a",
+"t0": 108.82,
+"t1": 108.9,
+"b": 0,
+"s": 23
+},
+{
+"w": "vivir",
+"t0": 108.9,
+"t1": 109.22,
+"b": 0,
+"s": 23
+},
+{
+"w": "de",
+"t0": 109.22,
+"t1": 109.38,
+"b": 0,
+"s": 23
+},
+{
+"w": "su",
+"t0": 109.38,
+"t1": 109.54,
+"b": 0,
+"s": 23
+},
+{
+"w": "última",
+"t0": 109.54,
+"t1": 109.94,
+"b": 0,
+"s": 23
+},
+{
+"w": "reserva",
+"t0": 109.94,
+"t1": 110.42,
+"b": 0,
+"s": 23
+},
+{
+"w": "de",
+"t0": 110.42,
+"t1": 110.58,
+"b": 0,
+"s": 23
+},
+{
+"w": "energía:",
+"t0": 110.58,
+"t1": 111.3,
+"b": 0,
+"s": 23
+},
+{
+"w": "una",
+"t0": 111.3,
+"t1": 111.54,
+"b": 0,
+"s": 23
+},
+{
+"w": "molécula",
+"t0": 111.54,
+"t1": 112.02,
+"b": 0,
+"s": 23
+},
+{
+"w": "llamada",
+"t0": 112.02,
+"t1": 112.5,
+"b": 0,
+"s": 23
+},
+{
+"w": "ATP.",
+"t0": 112.5,
+"t1": 113.35,
+"b": 0,
+"s": 23
+},
+{
+"w": "El",
+"t0": 113.35,
+"t1": 113.67,
+"b": 0,
+"s": 24
+},
+{
+"w": "ATP",
+"t0": 113.67,
+"t1": 114.31,
+"b": 0,
+"s": 24
+},
+{
+"w": "es",
+"t0": 114.31,
+"t1": 114.39,
+"b": 0,
+"s": 24
+},
+{
+"w": "lo",
+"t0": 114.39,
+"t1": 114.47,
+"b": 0,
+"s": 24
+},
+{
+"w": "que",
+"t0": 114.47,
+"t1": 114.63,
+"b": 0,
+"s": 24
+},
+{
+"w": "permite",
+"t0": 114.63,
+"t1": 114.95,
+"b": 0,
+"s": 24
+},
+{
+"w": "que",
+"t0": 114.95,
+"t1": 115.11,
+"b": 0,
+"s": 24
+},
+{
+"w": "tus",
+"t0": 115.11,
+"t1": 115.27,
+"b": 0,
+"s": 24
+},
+{
+"w": "músculos",
+"t0": 115.27,
+"t1": 115.67,
+"b": 0,
+"s": 24
+},
+{
+"w": "se",
+"t0": 115.67,
+"t1": 115.75,
+"b": 0,
+"s": 24
+},
+{
+"w": "contraigan,",
+"t0": 115.75,
+"t1": 116.47,
+"b": 0,
+"s": 24
+},
+{
+"w": "y",
+"t0": 116.47,
+"t1": 116.63,
+"b": 0,
+"s": 24
+},
+{
+"w": "también",
+"t0": 116.63,
+"t1": 116.87,
+"b": 0,
+"s": 24
+},
+{
+"w": "que",
+"t0": 116.87,
+"t1": 117.03,
+"b": 0,
+"s": 24
+},
+{
+"w": "se",
+"t0": 117.03,
+"t1": 117.19,
+"b": 0,
+"s": 24
+},
+{
+"w": "relajen.",
+"t0": 117.19,
+"t1": 117.99,
+"b": 0,
+"s": 24
+},
+{
+"w": "Y",
+"t0": 117.99,
+"t1": 118.23,
+"b": 0,
+"s": 25
+},
+{
+"w": "esa",
+"t0": 118.23,
+"t1": 118.47,
+"b": 0,
+"s": 25
+},
+{
+"w": "reserva",
+"t0": 118.47,
+"t1": 118.87,
+"b": 0,
+"s": 25
+},
+{
+"w": "se",
+"t0": 118.87,
+"t1": 119.03,
+"b": 0,
+"s": 25
+},
+{
+"w": "agota,",
+"t0": 119.03,
+"t1": 119.67,
+"b": 0,
+"s": 25
+},
+{
+"w": "en",
+"t0": 119.67,
+"t1": 119.83,
+"b": 0,
+"s": 25
+},
+{
+"w": "promedio,",
+"t0": 119.83,
+"t1": 120.39,
+"b": 0,
+"s": 25
+},
+{
+"w": "en",
+"t0": 120.39,
+"t1": 120.55,
+"b": 0,
+"s": 25
+},
+{
+"w": "un",
+"t0": 120.55,
+"t1": 120.71,
+"b": 0,
+"s": 25
+},
+{
+"w": "par",
+"t0": 120.71,
+"t1": 120.87,
+"b": 0,
+"s": 25
+},
+{
+"w": "de",
+"t0": 120.87,
+"t1": 121.11,
+"b": 0,
+"s": 25
+},
+{
+"w": "horas.",
+"t0": 121.11,
+"t1": 121.83,
+"b": 0,
+"s": 25
+},
+{
+"w": "Cuando",
+"t0": 121.83,
+"t1": 122.23,
+"b": 0,
+"s": 26
+},
+{
+"w": "se",
+"t0": 122.23,
+"t1": 122.47,
+"b": 0,
+"s": 26
+},
+{
+"w": "acaba,",
+"t0": 122.47,
+"t1": 123.19,
+"b": 0,
+"s": 26
+},
+{
+"w": "las",
+"t0": 123.19,
+"t1": 123.35,
+"b": 0,
+"s": 26
+},
+{
+"w": "fibras",
+"t0": 123.35,
+"t1": 123.83,
+"b": 0,
+"s": 26
+},
+{
+"w": "del",
+"t0": 123.83,
+"t1": 123.99,
+"b": 0,
+"s": 26
+},
+{
+"w": "músculo",
+"t0": 123.99,
+"t1": 124.47,
+"b": 0,
+"s": 26
+},
+{
+"w": "se",
+"t0": 124.47,
+"t1": 124.63,
+"b": 0,
+"s": 26
+},
+{
+"w": "quedan",
+"t0": 124.63,
+"t1": 125.03,
+"b": 0,
+"s": 26
+},
+{
+"w": "enganchadas",
+"t0": 125.03,
+"t1": 125.99,
+"b": 0,
+"s": 26
+},
+{
+"w": "unas",
+"t0": 125.99,
+"t1": 126.39,
+"b": 0,
+"s": 26
+},
+{
+"w": "con",
+"t0": 126.39,
+"t1": 126.63,
+"b": 0,
+"s": 26
+},
+{
+"w": "otras.",
+"t0": 126.63,
+"t1": 127.59,
+"b": 0,
+"s": 26
+},
+{
+"w": "Eso",
+"t0": 127.59,
+"t1": 127.99,
+"b": 0,
+"s": 27
+},
+{
+"w": "es",
+"t0": 127.99,
+"t1": 128.23,
+"b": 0,
+"s": 27
+},
+{
+"w": "la",
+"t0": 128.23,
+"t1": 128.47,
+"b": 0,
+"s": 27
+},
+{
+"w": "rigidez",
+"t0": 128.47,
+"t1": 129.11,
+"b": 0,
+"s": 27
+},
+{
+"w": "del",
+"t0": 129.11,
+"t1": 129.27,
+"b": 0,
+"s": 27
+},
+{
+"w": "cuerpo",
+"t0": 129.27,
+"t1": 129.83,
+"b": 0,
+"s": 27
+},
+{
+"w": "después",
+"t0": 129.83,
+"t1": 130.23,
+"b": 0,
+"s": 27
+},
+{
+"w": "de",
+"t0": 130.23,
+"t1": 130.39,
+"b": 0,
+"s": 27
+},
+{
+"w": "la",
+"t0": 130.39,
+"t1": 130.63,
+"b": 0,
+"s": 27
+},
+{
+"w": "muerte.",
+"t0": 130.63,
+"t1": 131.63,
+"b": 0,
+"s": 27
+},
+{
+"w": "Empieza",
+"t0": 131.67,
+"t1": 132.15,
+"b": 0,
+"s": 28
+},
+{
+"w": "a",
+"t0": 132.15,
+"t1": 132.31,
+"b": 0,
+"s": 28
+},
+{
+"w": "notarse",
+"t0": 132.31,
+"t1": 132.87,
+"b": 0,
+"s": 28
+},
+{
+"w": "entre",
+"t0": 132.87,
+"t1": 133.19,
+"b": 0,
+"s": 28
+},
+{
+"w": "dos",
+"t0": 133.19,
+"t1": 133.51,
+"b": 0,
+"s": 28
+},
+{
+"w": "y",
+"t0": 133.51,
+"t1": 133.67,
+"b": 0,
+"s": 28
+},
+{
+"w": "seis",
+"t0": 133.67,
+"t1": 133.99,
+"b": 0,
+"s": 28
+},
+{
+"w": "horas",
+"t0": 133.99,
+"t1": 134.39,
+"b": 0,
+"s": 28
+},
+{
+"w": "después,",
+"t0": 134.39,
+"t1": 135.27,
+"b": 0,
+"s": 28
+},
+{
+"w": "primero",
+"t0": 135.27,
+"t1": 135.59,
+"b": 0,
+"s": 28
+},
+{
+"w": "en",
+"t0": 135.59,
+"t1": 135.75,
+"b": 0,
+"s": 28
+},
+{
+"w": "los",
+"t0": 135.75,
+"t1": 135.91,
+"b": 0,
+"s": 28
+},
+{
+"w": "músculos",
+"t0": 135.91,
+"t1": 136.39,
+"b": 0,
+"s": 28
+},
+{
+"w": "más",
+"t0": 136.39,
+"t1": 136.55,
+"b": 0,
+"s": 28
+},
+{
+"w": "pequeños",
+"t0": 136.55,
+"t1": 137.19,
+"b": 0,
+"s": 28
+},
+{
+"w": "de",
+"t0": 137.19,
+"t1": 137.35,
+"b": 0,
+"s": 28
+},
+{
+"w": "la",
+"t0": 137.35,
+"t1": 137.59,
+"b": 0,
+"s": 28
+},
+{
+"w": "cara.",
+"t0": 137.59,
+"t1": 138.45,
+"b": 0,
+"s": 28
+},
+{
+"w": "Llega",
+"t0": 138.45,
+"t1": 139.17,
+"b": 0,
+"s": 29
+},
+{
+"w": "a",
+"t0": 139.17,
+"t1": 139.33,
+"b": 0,
+"s": 29
+},
+{
+"w": "todo",
+"t0": 139.33,
+"t1": 139.49,
+"b": 0,
+"s": 29
+},
+{
+"w": "el",
+"t0": 139.49,
+"t1": 139.57,
+"b": 0,
+"s": 29
+},
+{
+"w": "cuerpo",
+"t0": 139.57,
+"t1": 140.05,
+"b": 0,
+"s": 29
+},
+{
+"w": "entre",
+"t0": 140.05,
+"t1": 140.29,
+"b": 0,
+"s": 29
+},
+{
+"w": "las",
+"t0": 140.29,
+"t1": 140.45,
+"b": 0,
+"s": 29
+},
+{
+"w": "doce",
+"t0": 140.45,
+"t1": 140.93,
+"b": 0,
+"s": 29
+},
+{
+"w": "y",
+"t0": 140.93,
+"t1": 141.09,
+"b": 0,
+"s": 29
+},
+{
+"w": "las",
+"t0": 141.09,
+"t1": 141.33,
+"b": 0,
+"s": 29
+},
+{
+"w": "veinticuatro",
+"t0": 141.33,
+"t1": 142.13,
+"b": 0,
+"s": 29
+},
+{
+"w": "horas.",
+"t0": 142.13,
+"t1": 142.77,
+"b": 0,
+"s": 29
+},
+{
+"w": "Y",
+"t0": 142.77,
+"t1": 143.01,
+"b": 0,
+"s": 30
+},
+{
+"w": "desaparece",
+"t0": 143.01,
+"t1": 143.89,
+"b": 0,
+"s": 30
+},
+{
+"w": "uno",
+"t0": 143.89,
+"t1": 144.13,
+"b": 0,
+"s": 30
+},
+{
+"w": "o",
+"t0": 144.13,
+"t1": 144.29,
+"b": 0,
+"s": 30
+},
+{
+"w": "dos",
+"t0": 144.29,
+"t1": 144.53,
+"b": 0,
+"s": 30
+},
+{
+"w": "días",
+"t0": 144.53,
+"t1": 144.85,
+"b": 0,
+"s": 30
+},
+{
+"w": "después,",
+"t0": 144.85,
+"t1": 145.57,
+"b": 0,
+"s": 30
+},
+{
+"w": "cuando",
+"t0": 145.57,
+"t1": 145.81,
+"b": 0,
+"s": 30
+},
+{
+"w": "esas",
+"t0": 145.81,
+"t1": 146.05,
+"b": 0,
+"s": 30
+},
+{
+"w": "fibras",
+"t0": 146.05,
+"t1": 146.69,
+"b": 0,
+"s": 30
+},
+{
+"w": "empiezan",
+"t0": 146.69,
+"t1": 147.25,
+"b": 0,
+"s": 30
+},
+{
+"w": "a",
+"t0": 147.25,
+"t1": 147.41,
+"b": 0,
+"s": 30
+},
+{
+"w": "deshacerse.",
+"t0": 147.41,
+"t1": 148.41,
+"b": 0,
+"s": 30
+},
+{
+"w": "El",
+"t0": 149.17,
+"t1": 149.49,
+"b": 0,
+"s": 31
+},
+{
+"w": "calor,",
+"t0": 149.49,
+"t1": 150.37,
+"b": 0,
+"s": 31
+},
+{
+"w": "la",
+"t0": 150.37,
+"t1": 150.61,
+"b": 0,
+"s": 31
+},
+{
+"w": "edad",
+"t0": 150.61,
+"t1": 151.17,
+"b": 0,
+"s": 31
+},
+{
+"w": "o",
+"t0": 151.17,
+"t1": 151.33,
+"b": 0,
+"s": 31
+},
+{
+"w": "el",
+"t0": 151.33,
+"t1": 151.49,
+"b": 0,
+"s": 31
+},
+{
+"w": "ejercicio",
+"t0": 151.49,
+"t1": 152.05,
+"b": 0,
+"s": 31
+},
+{
+"w": "antes",
+"t0": 152.05,
+"t1": 152.29,
+"b": 0,
+"s": 31
+},
+{
+"w": "de",
+"t0": 152.29,
+"t1": 152.45,
+"b": 0,
+"s": 31
+},
+{
+"w": "morir",
+"t0": 152.45,
+"t1": 152.93,
+"b": 0,
+"s": 31
+},
+{
+"w": "pueden",
+"t0": 152.93,
+"t1": 153.25,
+"b": 0,
+"s": 31
+},
+{
+"w": "adelantar",
+"t0": 153.25,
+"t1": 154.05,
+"b": 0,
+"s": 31
+},
+{
+"w": "o",
+"t0": 154.05,
+"t1": 154.21,
+"b": 0,
+"s": 31
+},
+{
+"w": "retrasar",
+"t0": 154.21,
+"t1": 154.85,
+"b": 0,
+"s": 31
+},
+{
+"w": "estos",
+"t0": 154.85,
+"t1": 155.17,
+"b": 0,
+"s": 31
+},
+{
+"w": "tiempos.",
+"t0": 155.17,
+"t1": 155.67,
+"b": 0,
+"s": 31
+},
+{
+"w": "Y",
+"t0": 156.27,
+"t1": 156.43,
+"b": 1,
+"s": 0
+},
+{
+"w": "mientras",
+"t0": 156.43,
+"t1": 156.91,
+"b": 1,
+"s": 0
+},
+{
+"w": "eso",
+"t0": 156.91,
+"t1": 157.15,
+"b": 1,
+"s": 0
+},
+{
+"w": "pasa,",
+"t0": 157.15,
+"t1": 157.71,
+"b": 1,
+"s": 0
+},
+{
+"w": "tu",
+"t0": 157.71,
+"t1": 157.87,
+"b": 1,
+"s": 0
+},
+{
+"w": "cuerpo",
+"t0": 157.87,
+"t1": 158.27,
+"b": 1,
+"s": 0
+},
+{
+"w": "empieza",
+"t0": 158.27,
+"t1": 158.67,
+"b": 1,
+"s": 0
+},
+{
+"w": "a",
+"t0": 158.67,
+"t1": 158.83,
+"b": 1,
+"s": 0
+},
+{
+"w": "perder",
+"t0": 158.83,
+"t1": 159.23,
+"b": 1,
+"s": 0
+},
+{
+"w": "su",
+"t0": 159.23,
+"t1": 159.47,
+"b": 1,
+"s": 0
+},
+{
+"w": "calor.",
+"t0": 159.47,
+"t1": 160.11,
+"b": 1,
+"s": 0
+},
+{
+"w": "Ya",
+"t0": 160.11,
+"t1": 160.35,
+"b": 1,
+"s": 1
+},
+{
+"w": "no",
+"t0": 160.35,
+"t1": 160.51,
+"b": 1,
+"s": 1
+},
+{
+"w": "hay",
+"t0": 160.51,
+"t1": 160.67,
+"b": 1,
+"s": 1
+},
+{
+"w": "nada",
+"t0": 160.67,
+"t1": 160.83,
+"b": 1,
+"s": 1
+},
+{
+"w": "que",
+"t0": 160.83,
+"t1": 160.91,
+"b": 1,
+"s": 1
+},
+{
+"w": "lo",
+"t0": 160.91,
+"t1": 161.07,
+"b": 1,
+"s": 1
+},
+{
+"w": "produzca,",
+"t0": 161.07,
+"t1": 161.71,
+"b": 1,
+"s": 1
+},
+{
+"w": "así",
+"t0": 161.71,
+"t1": 161.87,
+"b": 1,
+"s": 1
+},
+{
+"w": "que",
+"t0": 161.87,
+"t1": 162.03,
+"b": 1,
+"s": 1
+},
+{
+"w": "se",
+"t0": 162.03,
+"t1": 162.19,
+"b": 1,
+"s": 1
+},
+{
+"w": "va",
+"t0": 162.19,
+"t1": 162.35,
+"b": 1,
+"s": 1
+},
+{
+"w": "enfriando",
+"t0": 162.35,
+"t1": 162.99,
+"b": 1,
+"s": 1
+},
+{
+"w": "poco",
+"t0": 162.99,
+"t1": 163.23,
+"b": 1,
+"s": 1
+},
+{
+"w": "a",
+"t0": 163.23,
+"t1": 163.47,
+"b": 1,
+"s": 1
+},
+{
+"w": "poco.",
+"t0": 163.47,
+"t1": 164.03,
+"b": 1,
+"s": 1
+},
+{
+"w": "Una",
+"t0": 164.03,
+"t1": 164.35,
+"b": 1,
+"s": 2
+},
+{
+"w": "fórmula",
+"t0": 164.35,
+"t1": 164.75,
+"b": 1,
+"s": 2
+},
+{
+"w": "clásica",
+"t0": 164.75,
+"t1": 165.07,
+"b": 1,
+"s": 2
+},
+{
+"w": "de",
+"t0": 165.07,
+"t1": 165.15,
+"b": 1,
+"s": 2
+},
+{
+"w": "los",
+"t0": 165.15,
+"t1": 165.31,
+"b": 1,
+"s": 2
+},
+{
+"w": "forenses",
+"t0": 165.31,
+"t1": 165.95,
+"b": 1,
+"s": 2
+},
+{
+"w": "calcula",
+"t0": 165.95,
+"t1": 166.27,
+"b": 1,
+"s": 2
+},
+{
+"w": "que",
+"t0": 166.27,
+"t1": 166.35,
+"b": 1,
+"s": 2
+},
+{
+"w": "baja",
+"t0": 166.35,
+"t1": 166.67,
+"b": 1,
+"s": 2
+},
+{
+"w": "casi",
+"t0": 166.67,
+"t1": 166.99,
+"b": 1,
+"s": 2
+},
+{
+"w": "un",
+"t0": 166.99,
+"t1": 167.23,
+"b": 1,
+"s": 2
+},
+{
+"w": "grado",
+"t0": 167.23,
+"t1": 167.55,
+"b": 1,
+"s": 2
+},
+{
+"w": "centígrado",
+"t0": 167.55,
+"t1": 168.19,
+"b": 1,
+"s": 2
+},
+{
+"w": "por",
+"t0": 168.19,
+"t1": 168.43,
+"b": 1,
+"s": 2
+},
+{
+"w": "hora.",
+"t0": 168.43,
+"t1": 169.07,
+"b": 1,
+"s": 2
+},
+{
+"w": "Aunque",
+"t0": 169.07,
+"t1": 169.55,
+"b": 1,
+"s": 3
+},
+{
+"w": "en",
+"t0": 169.55,
+"t1": 169.71,
+"b": 1,
+"s": 3
+},
+{
+"w": "la",
+"t0": 169.71,
+"t1": 169.87,
+"b": 1,
+"s": 3
+},
+{
+"w": "vida",
+"t0": 169.87,
+"t1": 170.11,
+"b": 1,
+"s": 3
+},
+{
+"w": "real",
+"t0": 170.11,
+"t1": 170.35,
+"b": 1,
+"s": 3
+},
+{
+"w": "no",
+"t0": 170.35,
+"t1": 170.51,
+"b": 1,
+"s": 3
+},
+{
+"w": "es",
+"t0": 170.51,
+"t1": 170.59,
+"b": 1,
+"s": 3
+},
+{
+"w": "tan",
+"t0": 170.59,
+"t1": 170.75,
+"b": 1,
+"s": 3
+},
+{
+"w": "exacto:",
+"t0": 170.75,
+"t1": 171.39,
+"b": 1,
+"s": 3
+},
+{
+"w": "depende",
+"t0": 171.39,
+"t1": 171.87,
+"b": 1,
+"s": 3
+},
+{
+"w": "del",
+"t0": 171.87,
+"t1": 172.03,
+"b": 1,
+"s": 3
+},
+{
+"w": "clima,",
+"t0": 172.03,
+"t1": 172.59,
+"b": 1,
+"s": 3
+},
+{
+"w": "de",
+"t0": 172.59,
+"t1": 172.75,
+"b": 1,
+"s": 3
+},
+{
+"w": "la",
+"t0": 172.75,
+"t1": 172.99,
+"b": 1,
+"s": 3
+},
+{
+"w": "ropa",
+"t0": 172.99,
+"t1": 173.47,
+"b": 1,
+"s": 3
+},
+{
+"w": "y",
+"t0": 173.47,
+"t1": 173.63,
+"b": 1,
+"s": 3
+},
+{
+"w": "de",
+"t0": 173.63,
+"t1": 173.71,
+"b": 1,
+"s": 3
+},
+{
+"w": "la",
+"t0": 173.71,
+"t1": 173.95,
+"b": 1,
+"s": 3
+},
+{
+"w": "grasa",
+"t0": 173.95,
+"t1": 174.27,
+"b": 1,
+"s": 3
+},
+{
+"w": "del",
+"t0": 174.27,
+"t1": 174.43,
+"b": 1,
+"s": 3
+},
+{
+"w": "cuerpo.",
+"t0": 174.43,
+"t1": 175.25,
+"b": 1,
+"s": 3
+},
+{
+"w": "La",
+"t0": 175.25,
+"t1": 175.73,
+"b": 1,
+"s": 4
+},
+{
+"w": "sangre",
+"t0": 175.73,
+"t1": 176.21,
+"b": 1,
+"s": 4
+},
+{
+"w": "también",
+"t0": 176.21,
+"t1": 176.45,
+"b": 1,
+"s": 4
+},
+{
+"w": "cambia.",
+"t0": 176.45,
+"t1": 177.17,
+"b": 1,
+"s": 4
+},
+{
+"w": "Sin",
+"t0": 177.17,
+"t1": 177.49,
+"b": 1,
+"s": 4
+},
+{
+"w": "el",
+"t0": 177.49,
+"t1": 177.57,
+"b": 1,
+"s": 4
+},
+{
+"w": "corazón",
+"t0": 177.57,
+"t1": 177.97,
+"b": 1,
+"s": 4
+},
+{
+"w": "empujándola,",
+"t0": 177.97,
+"t1": 178.77,
+"b": 1,
+"s": 4
+},
+{
+"w": "la",
+"t0": 178.77,
+"t1": 178.93,
+"b": 1,
+"s": 4
+},
+{
+"w": "gravedad",
+"t0": 178.93,
+"t1": 179.41,
+"b": 1,
+"s": 4
+},
+{
+"w": "toma",
+"t0": 179.41,
+"t1": 179.73,
+"b": 1,
+"s": 4
+},
+{
+"w": "el",
+"t0": 179.73,
+"t1": 179.89,
+"b": 1,
+"s": 4
+},
+{
+"w": "control.",
+"t0": 179.89,
+"t1": 180.69,
+"b": 1,
+"s": 4
+},
+{
+"w": "Entre",
+"t0": 180.69,
+"t1": 181.17,
+"b": 1,
+"s": 5
+},
+{
+"w": "veinte",
+"t0": 181.17,
+"t1": 181.65,
+"b": 1,
+"s": 5
+},
+{
+"w": "y",
+"t0": 181.65,
+"t1": 181.81,
+"b": 1,
+"s": 5
+},
+{
+"w": "treinta",
+"t0": 181.81,
+"t1": 182.21,
+"b": 1,
+"s": 5
+},
+{
+"w": "minutos",
+"t0": 182.21,
+"t1": 182.53,
+"b": 1,
+"s": 5
+},
+{
+"w": "después,",
+"t0": 182.53,
+"t1": 183.17,
+"b": 1,
+"s": 5
+},
+{
+"w": "empieza",
+"t0": 183.17,
+"t1": 183.73,
+"b": 1,
+"s": 5
+},
+{
+"w": "a",
+"t0": 183.73,
+"t1": 183.89,
+"b": 1,
+"s": 5
+},
+{
+"w": "bajar",
+"t0": 183.89,
+"t1": 184.29,
+"b": 1,
+"s": 5
+},
+{
+"w": "hacia",
+"t0": 184.29,
+"t1": 184.53,
+"b": 1,
+"s": 5
+},
+{
+"w": "las",
+"t0": 184.53,
+"t1": 184.69,
+"b": 1,
+"s": 5
+},
+{
+"w": "partes",
+"t0": 184.69,
+"t1": 184.93,
+"b": 1,
+"s": 5
+},
+{
+"w": "más",
+"t0": 184.93,
+"t1": 185.09,
+"b": 1,
+"s": 5
+},
+{
+"w": "bajas",
+"t0": 185.09,
+"t1": 185.49,
+"b": 1,
+"s": 5
+},
+{
+"w": "del",
+"t0": 185.49,
+"t1": 185.65,
+"b": 1,
+"s": 5
+},
+{
+"w": "cuerpo.",
+"t0": 185.65,
+"t1": 186.45,
+"b": 1,
+"s": 5
+},
+{
+"w": "Hacia",
+"t0": 186.45,
+"t1": 186.85,
+"b": 1,
+"s": 6
+},
+{
+"w": "las",
+"t0": 186.85,
+"t1": 186.93,
+"b": 1,
+"s": 6
+},
+{
+"w": "dos",
+"t0": 186.93,
+"t1": 187.17,
+"b": 1,
+"s": 6
+},
+{
+"w": "horas,",
+"t0": 187.17,
+"t1": 187.49,
+"b": 1,
+"s": 6
+},
+{
+"w": "se",
+"t0": 187.49,
+"t1": 187.65,
+"b": 1,
+"s": 6
+},
+{
+"w": "empieza",
+"t0": 187.65,
+"t1": 187.97,
+"b": 1,
+"s": 6
+},
+{
+"w": "a",
+"t0": 187.97,
+"t1": 188.05,
+"b": 1,
+"s": 6
+},
+{
+"w": "notar",
+"t0": 188.05,
+"t1": 188.29,
+"b": 1,
+"s": 6
+},
+{
+"w": "como",
+"t0": 188.29,
+"t1": 188.53,
+"b": 1,
+"s": 6
+},
+{
+"w": "manchas",
+"t0": 188.53,
+"t1": 188.93,
+"b": 1,
+"s": 6
+},
+{
+"w": "rojizas",
+"t0": 188.93,
+"t1": 189.57,
+"b": 1,
+"s": 6
+},
+{
+"w": "en",
+"t0": 189.57,
+"t1": 189.65,
+"b": 1,
+"s": 6
+},
+{
+"w": "la",
+"t0": 189.65,
+"t1": 189.81,
+"b": 1,
+"s": 6
+},
+{
+"w": "piel.",
+"t0": 189.81,
+"t1": 190.37,
+"b": 1,
+"s": 6
+},
+{
+"w": "Y",
+"t0": 190.37,
+"t1": 190.53,
+"b": 1,
+"s": 7
+},
+{
+"w": "entre",
+"t0": 190.53,
+"t1": 190.77,
+"b": 1,
+"s": 7
+},
+{
+"w": "las",
+"t0": 190.77,
+"t1": 190.93,
+"b": 1,
+"s": 7
+},
+{
+"w": "ocho",
+"t0": 190.93,
+"t1": 191.25,
+"b": 1,
+"s": 7
+},
+{
+"w": "y",
+"t0": 191.25,
+"t1": 191.41,
+"b": 1,
+"s": 7
+},
+{
+"w": "las",
+"t0": 191.41,
+"t1": 191.49,
+"b": 1,
+"s": 7
+},
+{
+"w": "doce",
+"t0": 191.49,
+"t1": 191.81,
+"b": 1,
+"s": 7
+},
+{
+"w": "horas",
+"t0": 191.81,
+"t1": 192.29,
+"b": 1,
+"s": 7
+},
+{
+"w": "llega",
+"t0": 192.29,
+"t1": 192.69,
+"b": 1,
+"s": 7
+},
+{
+"w": "a",
+"t0": 192.69,
+"t1": 192.77,
+"b": 1,
+"s": 7
+},
+{
+"w": "su",
+"t0": 192.77,
+"t1": 193.01,
+"b": 1,
+"s": 7
+},
+{
+"w": "máximo.",
+"t0": 193.01,
+"t1": 193.89,
+"b": 1,
+"s": 7
+},
+{
+"w": "Los",
+"t0": 193.89,
+"t1": 194.21,
+"b": 1,
+"s": 8
+},
+{
+"w": "forenses",
+"t0": 194.21,
+"t1": 194.93,
+"b": 1,
+"s": 8
+},
+{
+"w": "usan",
+"t0": 194.93,
+"t1": 195.17,
+"b": 1,
+"s": 8
+},
+{
+"w": "estas",
+"t0": 195.17,
+"t1": 195.33,
+"b": 1,
+"s": 8
+},
+{
+"w": "señales",
+"t0": 195.33,
+"t1": 195.65,
+"b": 1,
+"s": 8
+},
+{
+"w": "como",
+"t0": 195.65,
+"t1": 195.89,
+"b": 1,
+"s": 8
+},
+{
+"w": "relojes",
+"t0": 195.89,
+"t1": 196.37,
+"b": 1,
+"s": 8
+},
+{
+"w": "del",
+"t0": 196.37,
+"t1": 196.53,
+"b": 1,
+"s": 8
+},
+{
+"w": "cuerpo",
+"t0": 196.53,
+"t1": 197.09,
+"b": 1,
+"s": 8
+},
+{
+"w": "para",
+"t0": 197.09,
+"t1": 197.25,
+"b": 1,
+"s": 8
+},
+{
+"w": "calcular",
+"t0": 197.25,
+"t1": 197.81,
+"b": 1,
+"s": 8
+},
+{
+"w": "cuándo",
+"t0": 197.81,
+"t1": 198.13,
+"b": 1,
+"s": 8
+},
+{
+"w": "ocurrió",
+"t0": 198.13,
+"t1": 198.77,
+"b": 1,
+"s": 8
+},
+{
+"w": "la",
+"t0": 198.77,
+"t1": 198.93,
+"b": 1,
+"s": 8
+},
+{
+"w": "muerte.",
+"t0": 198.93,
+"t1": 199.57,
+"b": 1,
+"s": 8
+},
+{
+"w": "Pero",
+"t0": 199.57,
+"t1": 200.05,
+"b": 1,
+"s": 9
+},
+{
+"w": "hay",
+"t0": 200.05,
+"t1": 200.21,
+"b": 1,
+"s": 9
+},
+{
+"w": "un",
+"t0": 200.21,
+"t1": 200.37,
+"b": 1,
+"s": 9
+},
+{
+"w": "órgano",
+"t0": 200.37,
+"t1": 200.69,
+"b": 1,
+"s": 9
+},
+{
+"w": "que",
+"t0": 200.69,
+"t1": 200.85,
+"b": 1,
+"s": 9
+},
+{
+"w": "aguanta",
+"t0": 200.85,
+"t1": 201.57,
+"b": 1,
+"s": 9
+},
+{
+"w": "seis",
+"t0": 201.57,
+"t1": 201.89,
+"b": 1,
+"s": 9
+},
+{
+"w": "veces",
+"t0": 201.89,
+"t1": 202.29,
+"b": 1,
+"s": 9
+},
+{
+"w": "más",
+"t0": 202.29,
+"t1": 202.53,
+"b": 1,
+"s": 9
+},
+{
+"w": "que",
+"t0": 202.53,
+"t1": 202.69,
+"b": 1,
+"s": 9
+},
+{
+"w": "el",
+"t0": 202.69,
+"t1": 202.85,
+"b": 1,
+"s": 9
+},
+{
+"w": "corazón.",
+"t0": 202.85,
+"t1": 203.81,
+"b": 1,
+"s": 9
+},
+{
+"w": "Ahora",
+"t0": 203.81,
+"t1": 204.21,
+"b": 1,
+"s": 9
+},
+{
+"w": "te",
+"t0": 204.21,
+"t1": 204.37,
+"b": 1,
+"s": 9
+},
+{
+"w": "digo",
+"t0": 204.37,
+"t1": 204.77,
+"b": 1,
+"s": 9
+},
+{
+"w": "cuál.",
+"t0": 204.77,
+"t1": 205.65,
+"b": 1,
+"s": 9
+},
+{
+"w": "Mientras",
+"t0": 205.65,
+"t1": 206.21,
+"b": 1,
+"s": 10
+},
+{
+"w": "tanto,",
+"t0": 206.21,
+"t1": 206.53,
+"b": 1,
+"s": 10
+},
+{
+"w": "dentro",
+"t0": 206.53,
+"t1": 206.77,
+"b": 1,
+"s": 10
+},
+{
+"w": "del",
+"t0": 206.77,
+"t1": 206.93,
+"b": 1,
+"s": 10
+},
+{
+"w": "pecho,",
+"t0": 206.93,
+"t1": 207.41,
+"b": 1,
+"s": 10
+},
+{
+"w": "empieza",
+"t0": 207.41,
+"t1": 207.81,
+"b": 1,
+"s": 10
+},
+{
+"w": "la",
+"t0": 207.81,
+"t1": 207.97,
+"b": 1,
+"s": 10
+},
+{
+"w": "carrera",
+"t0": 207.97,
+"t1": 208.53,
+"b": 1,
+"s": 10
+},
+{
+"w": "más",
+"t0": 208.53,
+"t1": 208.85,
+"b": 1,
+"s": 10
+},
+{
+"w": "importante:",
+"t0": 208.85,
+"t1": 209.49,
+"b": 1,
+"s": 10
+},
+{
+"w": "la",
+"t0": 209.49,
+"t1": 209.65,
+"b": 1,
+"s": 10
+},
+{
+"w": "de",
+"t0": 209.65,
+"t1": 209.73,
+"b": 1,
+"s": 10
+},
+{
+"w": "los",
+"t0": 209.73,
+"t1": 209.97,
+"b": 1,
+"s": 10
+},
+{
+"w": "órganos.",
+"t0": 209.97,
+"t1": 210.93,
+"b": 1,
+"s": 10
+},
+{
+"w": "El",
+"t0": 210.93,
+"t1": 211.17,
+"b": 1,
+"s": 11
+},
+{
+"w": "corazón",
+"t0": 211.17,
+"t1": 211.57,
+"b": 1,
+"s": 11
+},
+{
+"w": "y",
+"t0": 211.57,
+"t1": 211.73,
+"b": 1,
+"s": 11
+},
+{
+"w": "los",
+"t0": 211.73,
+"t1": 211.89,
+"b": 1,
+"s": 11
+},
+{
+"w": "pulmones",
+"t0": 211.89,
+"t1": 212.45,
+"b": 1,
+"s": 11
+},
+{
+"w": "son",
+"t0": 212.45,
+"t1": 212.61,
+"b": 1,
+"s": 11
+},
+{
+"w": "los",
+"t0": 212.61,
+"t1": 212.77,
+"b": 1,
+"s": 11
+},
+{
+"w": "primeros",
+"t0": 212.77,
+"t1": 213.09,
+"b": 1,
+"s": 11
+},
+{
+"w": "en",
+"t0": 213.09,
+"t1": 213.25,
+"b": 1,
+"s": 11
+},
+{
+"w": "salir",
+"t0": 213.25,
+"t1": 213.57,
+"b": 1,
+"s": 11
+},
+{
+"w": "de",
+"t0": 213.57,
+"t1": 213.73,
+"b": 1,
+"s": 11
+},
+{
+"w": "la",
+"t0": 213.73,
+"t1": 213.81,
+"b": 1,
+"s": 11
+},
+{
+"w": "carrera.",
+"t0": 213.81,
+"t1": 214.53,
+"b": 1,
+"s": 11
+},
+{
+"w": "Una",
+"t0": 214.53,
+"t1": 214.77,
+"b": 1,
+"s": 12
+},
+{
+"w": "vez",
+"t0": 214.77,
+"t1": 214.93,
+"b": 1,
+"s": 12
+},
+{
+"w": "que",
+"t0": 214.93,
+"t1": 215.09,
+"b": 1,
+"s": 12
+},
+{
+"w": "se",
+"t0": 215.09,
+"t1": 215.17,
+"b": 1,
+"s": 12
+},
+{
+"w": "recuperan",
+"t0": 215.17,
+"t1": 215.73,
+"b": 1,
+"s": 12
+},
+{
+"w": "para",
+"t0": 215.73,
+"t1": 215.89,
+"b": 1,
+"s": 12
+},
+{
+"w": "un",
+"t0": 215.89,
+"t1": 215.97,
+"b": 1,
+"s": 12
+},
+{
+"w": "trasplante,",
+"t0": 215.97,
+"t1": 216.45,
+"b": 1,
+"s": 12
+},
+{
+"w": "solo",
+"t0": 216.45,
+"t1": 216.69,
+"b": 1,
+"s": 12
+},
+{
+"w": "aguantan",
+"t0": 216.69,
+"t1": 217.17,
+"b": 1,
+"s": 12
+},
+{
+"w": "entre",
+"t0": 217.17,
+"t1": 217.41,
+"b": 1,
+"s": 12
+},
+{
+"w": "cuatro",
+"t0": 217.41,
+"t1": 217.73,
+"b": 1,
+"s": 12
+},
+{
+"w": "y",
+"t0": 217.73,
+"t1": 217.81,
+"b": 1,
+"s": 12
+},
+{
+"w": "seis",
+"t0": 217.81,
+"t1": 218.05,
+"b": 1,
+"s": 12
+},
+{
+"w": "horas",
+"t0": 218.05,
+"t1": 218.37,
+"b": 1,
+"s": 12
+},
+{
+"w": "fuera",
+"t0": 218.37,
+"t1": 218.61,
+"b": 1,
+"s": 12
+},
+{
+"w": "del",
+"t0": 218.61,
+"t1": 218.77,
+"b": 1,
+"s": 12
+},
+{
+"w": "cuerpo.",
+"t0": 218.77,
+"t1": 219.41,
+"b": 1,
+"s": 12
+},
+{
+"w": "Por",
+"t0": 219.41,
+"t1": 219.65,
+"b": 1,
+"s": 13
+},
+{
+"w": "eso",
+"t0": 219.65,
+"t1": 219.89,
+"b": 1,
+"s": 13
+},
+{
+"w": "un",
+"t0": 219.89,
+"t1": 220.05,
+"b": 1,
+"s": 13
+},
+{
+"w": "trasplante",
+"t0": 220.05,
+"t1": 220.53,
+"b": 1,
+"s": 13
+},
+{
+"w": "de",
+"t0": 220.53,
+"t1": 220.61,
+"b": 1,
+"s": 13
+},
+{
+"w": "corazón",
+"t0": 220.61,
+"t1": 221.01,
+"b": 1,
+"s": 13
+},
+{
+"w": "es",
+"t0": 221.01,
+"t1": 221.17,
+"b": 1,
+"s": 13
+},
+{
+"w": "una",
+"t0": 221.17,
+"t1": 221.33,
+"b": 1,
+"s": 13
+},
+{
+"w": "verdadera",
+"t0": 221.33,
+"t1": 221.89,
+"b": 1,
+"s": 13
+},
+{
+"w": "carrera",
+"t0": 221.89,
+"t1": 222.29,
+"b": 1,
+"s": 13
+},
+{
+"w": "contra",
+"t0": 222.29,
+"t1": 222.53,
+"b": 1,
+"s": 13
+},
+{
+"w": "el",
+"t0": 222.53,
+"t1": 222.69,
+"b": 1,
+"s": 13
+},
+{
+"w": "reloj.",
+"t0": 222.69,
+"t1": 223.68,
+"b": 1,
+"s": 13
+},
+{
+"w": "Pero",
+"t0": 223.68,
+"t1": 224.0,
+"b": 1,
+"s": 14
+},
+{
+"w": "otros",
+"t0": 224.0,
+"t1": 224.32,
+"b": 1,
+"s": 14
+},
+{
+"w": "órganos",
+"t0": 224.32,
+"t1": 224.8,
+"b": 1,
+"s": 14
+},
+{
+"w": "son",
+"t0": 224.8,
+"t1": 224.96,
+"b": 1,
+"s": 14
+},
+{
+"w": "mucho",
+"t0": 224.96,
+"t1": 225.12,
+"b": 1,
+"s": 14
+},
+{
+"w": "más",
+"t0": 225.12,
+"t1": 225.28,
+"b": 1,
+"s": 14
+},
+{
+"w": "resistentes",
+"t0": 225.28,
+"t1": 225.76,
+"b": 1,
+"s": 14
+},
+{
+"w": "de",
+"t0": 225.76,
+"t1": 225.84,
+"b": 1,
+"s": 14
+},
+{
+"w": "lo",
+"t0": 225.84,
+"t1": 225.92,
+"b": 1,
+"s": 14
+},
+{
+"w": "que",
+"t0": 225.92,
+"t1": 226.08,
+"b": 1,
+"s": 14
+},
+{
+"w": "imaginas.",
+"t0": 226.08,
+"t1": 226.88,
+"b": 1,
+"s": 14
+},
+{
+"w": "El",
+"t0": 226.88,
+"t1": 227.04,
+"b": 1,
+"s": 15
+},
+{
+"w": "hígado",
+"t0": 227.04,
+"t1": 227.52,
+"b": 1,
+"s": 15
+},
+{
+"w": "puede",
+"t0": 227.52,
+"t1": 227.68,
+"b": 1,
+"s": 15
+},
+{
+"w": "aguantar",
+"t0": 227.68,
+"t1": 228.16,
+"b": 1,
+"s": 15
+},
+{
+"w": "entre",
+"t0": 228.16,
+"t1": 228.4,
+"b": 1,
+"s": 15
+},
+{
+"w": "ocho",
+"t0": 228.4,
+"t1": 228.64,
+"b": 1,
+"s": 15
+},
+{
+"w": "y",
+"t0": 228.64,
+"t1": 228.72,
+"b": 1,
+"s": 15
+},
+{
+"w": "doce",
+"t0": 228.72,
+"t1": 229.04,
+"b": 1,
+"s": 15
+},
+{
+"w": "horas.",
+"t0": 229.04,
+"t1": 229.52,
+"b": 1,
+"s": 15
+},
+{
+"w": "El",
+"t0": 229.52,
+"t1": 229.68,
+"b": 1,
+"s": 16
+},
+{
+"w": "intestino,",
+"t0": 229.68,
+"t1": 230.32,
+"b": 1,
+"s": 16
+},
+{
+"w": "entre",
+"t0": 230.32,
+"t1": 230.56,
+"b": 1,
+"s": 16
+},
+{
+"w": "ocho",
+"t0": 230.56,
+"t1": 230.8,
+"b": 1,
+"s": 16
+},
+{
+"w": "y",
+"t0": 230.8,
+"t1": 230.96,
+"b": 1,
+"s": 16
+},
+{
+"w": "dieciséis.",
+"t0": 230.96,
+"t1": 231.76,
+"b": 1,
+"s": 16
+},
+{
+"w": "El",
+"t0": 231.76,
+"t1": 231.92,
+"b": 1,
+"s": 17
+},
+{
+"w": "páncreas,",
+"t0": 231.92,
+"t1": 232.64,
+"b": 1,
+"s": 17
+},
+{
+"w": "entre",
+"t0": 232.64,
+"t1": 232.88,
+"b": 1,
+"s": 17
+},
+{
+"w": "doce",
+"t0": 232.88,
+"t1": 233.2,
+"b": 1,
+"s": 17
+},
+{
+"w": "y",
+"t0": 233.2,
+"t1": 233.36,
+"b": 1,
+"s": 17
+},
+{
+"w": "dieciocho.",
+"t0": 233.36,
+"t1": 234.0,
+"b": 1,
+"s": 17
+},
+{
+"w": "Y",
+"t0": 234.0,
+"t1": 234.24,
+"b": 1,
+"s": 18
+},
+{
+"w": "los",
+"t0": 234.24,
+"t1": 234.4,
+"b": 1,
+"s": 18
+},
+{
+"w": "riñones",
+"t0": 234.4,
+"t1": 234.96,
+"b": 1,
+"s": 18
+},
+{
+"w": "son",
+"t0": 234.96,
+"t1": 235.12,
+"b": 1,
+"s": 18
+},
+{
+"w": "los",
+"t0": 235.12,
+"t1": 235.2,
+"b": 1,
+"s": 18
+},
+{
+"w": "campeones:",
+"t0": 235.2,
+"t1": 236.0,
+"b": 1,
+"s": 18
+},
+{
+"w": "entre",
+"t0": 236.0,
+"t1": 236.32,
+"b": 1,
+"s": 18
+},
+{
+"w": "veinticuatro",
+"t0": 236.32,
+"t1": 236.88,
+"b": 1,
+"s": 18
+},
+{
+"w": "y",
+"t0": 236.88,
+"t1": 237.04,
+"b": 1,
+"s": 18
+},
+{
+"w": "treinta",
+"t0": 237.04,
+"t1": 237.413,
+"b": 1,
+"s": 18
+},
+{
+"w": "y",
+"t0": 237.413,
+"t1": 237.467,
+"b": 1,
+"s": 18
+},
+{
+"w": "seis",
+"t0": 237.467,
+"t1": 237.68,
+"b": 1,
+"s": 18
+},
+{
+"w": "horas.",
+"t0": 237.68,
+"t1": 238.5,
+"b": 1,
+"s": 18
+},
+{
+"w": "Es",
+"t0": 238.5,
+"t1": 238.82,
+"b": 1,
+"s": 19
+},
+{
+"w": "decir:",
+"t0": 238.82,
+"t1": 239.14,
+"b": 1,
+"s": 19
+},
+{
+"w": "una",
+"t0": 239.14,
+"t1": 239.38,
+"b": 1,
+"s": 19
+},
+{
+"w": "vez",
+"t0": 239.38,
+"t1": 239.54,
+"b": 1,
+"s": 19
+},
+{
+"w": "recuperados,",
+"t0": 239.54,
+"t1": 240.26,
+"b": 1,
+"s": 19
+},
+{
+"w": "pueden",
+"t0": 240.26,
+"t1": 240.5,
+"b": 1,
+"s": 19
+},
+{
+"w": "esperar",
+"t0": 240.5,
+"t1": 240.82,
+"b": 1,
+"s": 19
+},
+{
+"w": "hasta",
+"t0": 240.82,
+"t1": 241.06,
+"b": 1,
+"s": 19
+},
+{
+"w": "un",
+"t0": 241.06,
+"t1": 241.22,
+"b": 1,
+"s": 19
+},
+{
+"w": "día",
+"t0": 241.22,
+"t1": 241.38,
+"b": 1,
+"s": 19
+},
+{
+"w": "y",
+"t0": 241.38,
+"t1": 241.54,
+"b": 1,
+"s": 19
+},
+{
+"w": "medio",
+"t0": 241.54,
+"t1": 241.86,
+"b": 1,
+"s": 19
+},
+{
+"w": "para",
+"t0": 241.86,
+"t1": 242.02,
+"b": 1,
+"s": 19
+},
+{
+"w": "darle",
+"t0": 242.02,
+"t1": 242.42,
+"b": 1,
+"s": 19
+},
+{
+"w": "vida",
+"t0": 242.42,
+"t1": 242.66,
+"b": 1,
+"s": 19
+},
+{
+"w": "a",
+"t0": 242.66,
+"t1": 242.82,
+"b": 1,
+"s": 19
+},
+{
+"w": "otra",
+"t0": 242.82,
+"t1": 243.22,
+"b": 1,
+"s": 19
+},
+{
+"w": "persona.",
+"t0": 243.22,
+"t1": 243.78,
+"b": 1,
+"s": 19
+},
+{
+"w": "Pero",
+"t0": 243.78,
+"t1": 244.1,
+"b": 1,
+"s": 20
+},
+{
+"w": "el",
+"t0": 244.1,
+"t1": 244.26,
+"b": 1,
+"s": 20
+},
+{
+"w": "récord",
+"t0": 244.26,
+"t1": 244.82,
+"b": 1,
+"s": 20
+},
+{
+"w": "no",
+"t0": 244.82,
+"t1": 244.98,
+"b": 1,
+"s": 20
+},
+{
+"w": "lo",
+"t0": 244.98,
+"t1": 245.22,
+"b": 1,
+"s": 20
+},
+{
+"w": "tiene",
+"t0": 245.22,
+"t1": 245.54,
+"b": 1,
+"s": 20
+},
+{
+"w": "un",
+"t0": 245.54,
+"t1": 245.7,
+"b": 1,
+"s": 20
+},
+{
+"w": "órgano",
+"t0": 245.7,
+"t1": 246.1,
+"b": 1,
+"s": 20
+},
+{
+"w": "entero.",
+"t0": 246.1,
+"t1": 246.74,
+"b": 1,
+"s": 20
+},
+{
+"w": "Lo",
+"t0": 246.74,
+"t1": 246.9,
+"b": 1,
+"s": 20
+},
+{
+"w": "tiene",
+"t0": 246.9,
+"t1": 247.14,
+"b": 1,
+"s": 20
+},
+{
+"w": "una",
+"t0": 247.14,
+"t1": 247.3,
+"b": 1,
+"s": 20
+},
+{
+"w": "pieza",
+"t0": 247.3,
+"t1": 247.7,
+"b": 1,
+"s": 20
+},
+{
+"w": "diminuta",
+"t0": 247.7,
+"t1": 248.34,
+"b": 1,
+"s": 20
+},
+{
+"w": "de",
+"t0": 248.34,
+"t1": 248.5,
+"b": 1,
+"s": 20
+},
+{
+"w": "tu",
+"t0": 248.5,
+"t1": 248.74,
+"b": 1,
+"s": 20
+},
+{
+"w": "ojo.",
+"t0": 248.74,
+"t1": 249.46,
+"b": 1,
+"s": 20
+},
+{
+"w": "Es",
+"t0": 249.46,
+"t1": 249.62,
+"b": 1,
+"s": 21
+},
+{
+"w": "la",
+"t0": 249.62,
+"t1": 249.86,
+"b": 1,
+"s": 21
+},
+{
+"w": "córnea,",
+"t0": 249.86,
+"t1": 250.58,
+"b": 1,
+"s": 21
+},
+{
+"w": "la",
+"t0": 250.58,
+"t1": 250.74,
+"b": 1,
+"s": 21
+},
+{
+"w": "capa",
+"t0": 250.74,
+"t1": 251.06,
+"b": 1,
+"s": 21
+},
+{
+"w": "transparente",
+"t0": 251.06,
+"t1": 251.54,
+"b": 1,
+"s": 21
+},
+{
+"w": "que",
+"t0": 251.54,
+"t1": 251.62,
+"b": 1,
+"s": 21
+},
+{
+"w": "tienes",
+"t0": 251.62,
+"t1": 251.94,
+"b": 1,
+"s": 21
+},
+{
+"w": "al",
+"t0": 251.94,
+"t1": 252.1,
+"b": 1,
+"s": 21
+},
+{
+"w": "frente",
+"t0": 252.1,
+"t1": 252.34,
+"b": 1,
+"s": 21
+},
+{
+"w": "del",
+"t0": 252.34,
+"t1": 252.58,
+"b": 1,
+"s": 21
+},
+{
+"w": "ojo.",
+"t0": 252.58,
+"t1": 253.14,
+"b": 1,
+"s": 21
+},
+{
+"w": "Se",
+"t0": 253.14,
+"t1": 253.38,
+"b": 1,
+"s": 22
+},
+{
+"w": "puede",
+"t0": 253.38,
+"t1": 253.62,
+"b": 1,
+"s": 22
+},
+{
+"w": "recuperar",
+"t0": 253.62,
+"t1": 254.18,
+"b": 1,
+"s": 22
+},
+{
+"w": "hasta",
+"t0": 254.18,
+"t1": 254.5,
+"b": 1,
+"s": 22
+},
+{
+"w": "veinticuatro",
+"t0": 254.5,
+"t1": 255.06,
+"b": 1,
+"s": 22
+},
+{
+"w": "horas",
+"t0": 255.06,
+"t1": 255.3,
+"b": 1,
+"s": 22
+},
+{
+"w": "después",
+"t0": 255.3,
+"t1": 255.7,
+"b": 1,
+"s": 22
+},
+{
+"w": "de",
+"t0": 255.7,
+"t1": 255.78,
+"b": 1,
+"s": 22
+},
+{
+"w": "la",
+"t0": 255.78,
+"t1": 256.02,
+"b": 1,
+"s": 22
+},
+{
+"w": "muerte...",
+"t0": 256.02,
+"t1": 256.5,
+"b": 1,
+"s": 22
+},
+{
+"w": "...y",
+"t0": 256.5,
+"t1": 256.74,
+"b": 1,
+"s": 23
+},
+{
+"w": "guardarse",
+"t0": 256.74,
+"t1": 257.3,
+"b": 1,
+"s": 23
+},
+{
+"w": "hasta",
+"t0": 257.3,
+"t1": 257.46,
+"b": 1,
+"s": 23
+},
+{
+"w": "catorce",
+"t0": 257.46,
+"t1": 257.94,
+"b": 1,
+"s": 23
+},
+{
+"w": "días",
+"t0": 257.94,
+"t1": 258.18,
+"b": 1,
+"s": 23
+},
+{
+"w": "antes",
+"t0": 258.18,
+"t1": 258.5,
+"b": 1,
+"s": 23
+},
+{
+"w": "de",
+"t0": 258.5,
+"t1": 258.58,
+"b": 1,
+"s": 23
+},
+{
+"w": "devolverle",
+"t0": 258.58,
+"t1": 259.22,
+"b": 1,
+"s": 23
+},
+{
+"w": "la",
+"t0": 259.22,
+"t1": 259.38,
+"b": 1,
+"s": 23
+},
+{
+"w": "vista",
+"t0": 259.38,
+"t1": 259.62,
+"b": 1,
+"s": 23
+},
+{
+"w": "a",
+"t0": 259.62,
+"t1": 259.78,
+"b": 1,
+"s": 23
+},
+{
+"w": "otra",
+"t0": 259.78,
+"t1": 260.1,
+"b": 1,
+"s": 23
+},
+{
+"w": "persona.",
+"t0": 260.1,
+"t1": 260.83,
+"b": 1,
+"s": 23
+},
+{
+"w": "Lo",
+"t0": 260.83,
+"t1": 261.15,
+"b": 1,
+"s": 24
+},
+{
+"w": "mismo",
+"t0": 261.15,
+"t1": 261.47,
+"b": 1,
+"s": 24
+},
+{
+"w": "pasa",
+"t0": 261.47,
+"t1": 261.71,
+"b": 1,
+"s": 24
+},
+{
+"w": "con",
+"t0": 261.71,
+"t1": 261.87,
+"b": 1,
+"s": 24
+},
+{
+"w": "la",
+"t0": 261.87,
+"t1": 262.03,
+"b": 1,
+"s": 24
+},
+{
+"w": "piel,",
+"t0": 262.03,
+"t1": 262.51,
+"b": 1,
+"s": 24
+},
+{
+"w": "los",
+"t0": 262.51,
+"t1": 262.75,
+"b": 1,
+"s": 24
+},
+{
+"w": "huesos",
+"t0": 262.75,
+"t1": 263.31,
+"b": 1,
+"s": 24
+},
+{
+"w": "y",
+"t0": 263.31,
+"t1": 263.47,
+"b": 1,
+"s": 24
+},
+{
+"w": "las",
+"t0": 263.47,
+"t1": 263.55,
+"b": 1,
+"s": 24
+},
+{
+"w": "válvulas",
+"t0": 263.55,
+"t1": 264.11,
+"b": 1,
+"s": 24
+},
+{
+"w": "del",
+"t0": 264.11,
+"t1": 264.27,
+"b": 1,
+"s": 24
+},
+{
+"w": "corazón:",
+"t0": 264.27,
+"t1": 264.91,
+"b": 1,
+"s": 24
+},
+{
+"w": "se",
+"t0": 264.91,
+"t1": 265.15,
+"b": 1,
+"s": 24
+},
+{
+"w": "pueden",
+"t0": 265.15,
+"t1": 265.39,
+"b": 1,
+"s": 24
+},
+{
+"w": "recuperar",
+"t0": 265.39,
+"t1": 265.95,
+"b": 1,
+"s": 24
+},
+{
+"w": "durante",
+"t0": 265.95,
+"t1": 266.27,
+"b": 1,
+"s": 24
+},
+{
+"w": "el",
+"t0": 266.27,
+"t1": 266.43,
+"b": 1,
+"s": 24
+},
+{
+"w": "primer",
+"t0": 266.43,
+"t1": 266.75,
+"b": 1,
+"s": 24
+},
+{
+"w": "día.",
+"t0": 266.75,
+"t1": 267.31,
+"b": 1,
+"s": 24
+},
+{
+"w": "Y",
+"t0": 267.31,
+"t1": 267.63,
+"b": 1,
+"s": 25
+},
+{
+"w": "pueden",
+"t0": 267.63,
+"t1": 267.87,
+"b": 1,
+"s": 25
+},
+{
+"w": "ayudar",
+"t0": 267.87,
+"t1": 268.35,
+"b": 1,
+"s": 25
+},
+{
+"w": "a",
+"t0": 268.35,
+"t1": 268.59,
+"b": 1,
+"s": 25
+},
+{
+"w": "personas",
+"t0": 268.59,
+"t1": 268.91,
+"b": 1,
+"s": 25
+},
+{
+"w": "con",
+"t0": 268.91,
+"t1": 269.23,
+"b": 1,
+"s": 25
+},
+{
+"w": "quemaduras",
+"t0": 269.23,
+"t1": 270.23,
+"b": 1,
+"s": 25
+},
+{
+"w": "o",
+"t0": 270.35,
+"t1": 270.51,
+"b": 1,
+"s": 25
+},
+{
+"w": "a",
+"t0": 270.51,
+"t1": 270.67,
+"b": 1,
+"s": 25
+},
+{
+"w": "quien",
+"t0": 270.67,
+"t1": 271.07,
+"b": 1,
+"s": 25
+},
+{
+"w": "necesita",
+"t0": 271.07,
+"t1": 271.71,
+"b": 1,
+"s": 25
+},
+{
+"w": "reparar",
+"t0": 271.71,
+"t1": 272.19,
+"b": 1,
+"s": 25
+},
+{
+"w": "un",
+"t0": 272.19,
+"t1": 272.43,
+"b": 1,
+"s": 25
+},
+{
+"w": "hueso.",
+"t0": 272.43,
+"t1": 273.43,
+"b": 1,
+"s": 25
+},
+{
+"w": "Así",
+"t0": 273.47,
+"t1": 273.95,
+"b": 1,
+"s": 26
+},
+{
+"w": "que,",
+"t0": 273.95,
+"t1": 274.35,
+"b": 1,
+"s": 26
+},
+{
+"w": "mientras",
+"t0": 274.35,
+"t1": 274.91,
+"b": 1,
+"s": 26
+},
+{
+"w": "para",
+"t0": 274.91,
+"t1": 275.07,
+"b": 1,
+"s": 26
+},
+{
+"w": "el",
+"t0": 275.07,
+"t1": 275.31,
+"b": 1,
+"s": 26
+},
+{
+"w": "mundo",
+"t0": 275.31,
+"t1": 275.55,
+"b": 1,
+"s": 26
+},
+{
+"w": "ya",
+"t0": 275.55,
+"t1": 275.79,
+"b": 1,
+"s": 26
+},
+{
+"w": "no",
+"t0": 275.79,
+"t1": 276.03,
+"b": 1,
+"s": 26
+},
+{
+"w": "estás,",
+"t0": 276.03,
+"t1": 276.91,
+"b": 1,
+"s": 26
+},
+{
+"w": "partes",
+"t0": 276.91,
+"t1": 277.31,
+"b": 1,
+"s": 26
+},
+{
+"w": "de",
+"t0": 277.31,
+"t1": 277.55,
+"b": 1,
+"s": 26
+},
+{
+"w": "ti",
+"t0": 277.55,
+"t1": 277.79,
+"b": 1,
+"s": 26
+},
+{
+"w": "siguen",
+"t0": 277.79,
+"t1": 278.27,
+"b": 1,
+"s": 26
+},
+{
+"w": "funcionando.",
+"t0": 278.27,
+"t1": 279.27,
+"b": 1,
+"s": 26
+},
+{
+"w": "Pero",
+"t0": 279.59,
+"t1": 279.91,
+"b": 1,
+"s": 27
+},
+{
+"w": "lo",
+"t0": 279.91,
+"t1": 280.15,
+"b": 1,
+"s": 27
+},
+{
+"w": "que",
+"t0": 280.15,
+"t1": 280.31,
+"b": 1,
+"s": 27
+},
+{
+"w": "ocurre",
+"t0": 280.31,
+"t1": 280.95,
+"b": 1,
+"s": 27
+},
+{
+"w": "dentro",
+"t0": 280.95,
+"t1": 281.27,
+"b": 1,
+"s": 27
+},
+{
+"w": "de",
+"t0": 281.27,
+"t1": 281.51,
+"b": 1,
+"s": 27
+},
+{
+"w": "tus",
+"t0": 281.51,
+"t1": 281.67,
+"b": 1,
+"s": 27
+},
+{
+"w": "células",
+"t0": 281.67,
+"t1": 282.31,
+"b": 1,
+"s": 27
+},
+{
+"w": "en",
+"t0": 282.31,
+"t1": 282.55,
+"b": 1,
+"s": 27
+},
+{
+"w": "ese",
+"t0": 282.55,
+"t1": 282.79,
+"b": 1,
+"s": 27
+},
+{
+"w": "mismo",
+"t0": 282.79,
+"t1": 283.27,
+"b": 1,
+"s": 27
+},
+{
+"w": "momento",
+"t0": 283.27,
+"t1": 283.91,
+"b": 1,
+"s": 27
+},
+{
+"w": "es",
+"t0": 283.91,
+"t1": 284.15,
+"b": 1,
+"s": 27
+},
+{
+"w": "todavía",
+"t0": 284.15,
+"t1": 284.79,
+"b": 1,
+"s": 27
+},
+{
+"w": "más",
+"t0": 284.79,
+"t1": 285.03,
+"b": 1,
+"s": 27
+},
+{
+"w": "sorprendente.",
+"t0": 285.03,
+"t1": 285.53,
+"b": 1,
+"s": 27
+},
+{
+"w": "Cada",
+"t0": 286.56,
+"t1": 286.88,
+"b": 2,
+"s": 0
+},
+{
+"w": "una",
+"t0": 286.88,
+"t1": 287.12,
+"b": 2,
+"s": 0
+},
+{
+"w": "de",
+"t0": 287.12,
+"t1": 287.28,
+"b": 2,
+"s": 0
+},
+{
+"w": "tus",
+"t0": 287.28,
+"t1": 287.44,
+"b": 2,
+"s": 0
+},
+{
+"w": "células",
+"t0": 287.44,
+"t1": 288.0,
+"b": 2,
+"s": 0
+},
+{
+"w": "guarda",
+"t0": 288.0,
+"t1": 288.48,
+"b": 2,
+"s": 0
+},
+{
+"w": "en",
+"t0": 288.48,
+"t1": 288.64,
+"b": 2,
+"s": 0
+},
+{
+"w": "su",
+"t0": 288.64,
+"t1": 288.8,
+"b": 2,
+"s": 0
+},
+{
+"w": "núcleo",
+"t0": 288.8,
+"t1": 289.36,
+"b": 2,
+"s": 0
+},
+{
+"w": "el",
+"t0": 289.36,
+"t1": 289.6,
+"b": 2,
+"s": 0
+},
+{
+"w": "mismo",
+"t0": 289.6,
+"t1": 289.92,
+"b": 2,
+"s": 0
+},
+{
+"w": "manual",
+"t0": 289.92,
+"t1": 290.32,
+"b": 2,
+"s": 0
+},
+{
+"w": "de",
+"t0": 290.32,
+"t1": 290.56,
+"b": 2,
+"s": 0
+},
+{
+"w": "instrucciones:",
+"t0": 290.56,
+"t1": 291.56,
+"b": 2,
+"s": 0
+},
+{
+"w": "tu",
+"t0": 291.76,
+"t1": 292.0,
+"b": 2,
+"s": 0
+},
+{
+"w": "ADN.",
+"t0": 292.0,
+"t1": 293.0,
+"b": 2,
+"s": 0
+},
+{
+"w": "Mientras",
+"t0": 293.12,
+"t1": 293.6,
+"b": 2,
+"s": 1
+},
+{
+"w": "vives,",
+"t0": 293.6,
+"t1": 294.24,
+"b": 2,
+"s": 1
+},
+{
+"w": "solo",
+"t0": 294.24,
+"t1": 294.48,
+"b": 2,
+"s": 1
+},
+{
+"w": "algunas",
+"t0": 294.48,
+"t1": 294.88,
+"b": 2,
+"s": 1
+},
+{
+"w": "partes",
+"t0": 294.88,
+"t1": 295.12,
+"b": 2,
+"s": 1
+},
+{
+"w": "de",
+"t0": 295.12,
+"t1": 295.28,
+"b": 2,
+"s": 1
+},
+{
+"w": "ese",
+"t0": 295.28,
+"t1": 295.44,
+"b": 2,
+"s": 1
+},
+{
+"w": "manual",
+"t0": 295.44,
+"t1": 295.84,
+"b": 2,
+"s": 1
+},
+{
+"w": "están",
+"t0": 295.84,
+"t1": 296.08,
+"b": 2,
+"s": 1
+},
+{
+"w": "abiertas.",
+"t0": 296.08,
+"t1": 296.72,
+"b": 2,
+"s": 1
+},
+{
+"w": "El",
+"t0": 296.72,
+"t1": 296.88,
+"b": 2,
+"s": 1
+},
+{
+"w": "resto",
+"t0": 296.88,
+"t1": 297.2,
+"b": 2,
+"s": 1
+},
+{
+"w": "está",
+"t0": 297.2,
+"t1": 297.44,
+"b": 2,
+"s": 1
+},
+{
+"w": "cerrado.",
+"t0": 297.44,
+"t1": 298.44,
+"b": 2,
+"s": 1
+},
+{
+"w": "Durante",
+"t0": 298.48,
+"t1": 299.04,
+"b": 2,
+"s": 2
+},
+{
+"w": "mucho",
+"t0": 299.04,
+"t1": 299.28,
+"b": 2,
+"s": 2
+},
+{
+"w": "tiempo",
+"t0": 299.28,
+"t1": 299.6,
+"b": 2,
+"s": 2
+},
+{
+"w": "se",
+"t0": 299.6,
+"t1": 299.76,
+"b": 2,
+"s": 2
+},
+{
+"w": "pensó",
+"t0": 299.76,
+"t1": 300.08,
+"b": 2,
+"s": 2
+},
+{
+"w": "que,",
+"t0": 300.08,
+"t1": 300.4,
+"b": 2,
+"s": 2
+},
+{
+"w": "al",
+"t0": 300.4,
+"t1": 300.64,
+"b": 2,
+"s": 2
+},
+{
+"w": "morir,",
+"t0": 300.64,
+"t1": 301.2,
+"b": 2,
+"s": 2
+},
+{
+"w": "ese",
+"t0": 301.2,
+"t1": 301.44,
+"b": 2,
+"s": 2
+},
+{
+"w": "manual",
+"t0": 301.44,
+"t1": 301.84,
+"b": 2,
+"s": 2
+},
+{
+"w": "se",
+"t0": 301.84,
+"t1": 302.0,
+"b": 2,
+"s": 2
+},
+{
+"w": "cerraba",
+"t0": 302.0,
+"t1": 302.56,
+"b": 2,
+"s": 2
+},
+{
+"w": "para",
+"t0": 302.56,
+"t1": 302.8,
+"b": 2,
+"s": 2
+},
+{
+"w": "siempre.",
+"t0": 302.8,
+"t1": 303.62,
+"b": 2,
+"s": 2
+},
+{
+"w": "Pero",
+"t0": 303.62,
+"t1": 303.86,
+"b": 2,
+"s": 3
+},
+{
+"w": "un",
+"t0": 303.86,
+"t1": 303.94,
+"b": 2,
+"s": 3
+},
+{
+"w": "equipo",
+"t0": 303.94,
+"t1": 304.26,
+"b": 2,
+"s": 3
+},
+{
+"w": "encabezado",
+"t0": 304.26,
+"t1": 304.82,
+"b": 2,
+"s": 3
+},
+{
+"w": "por",
+"t0": 304.82,
+"t1": 304.9,
+"b": 2,
+"s": 3
+},
+{
+"w": "los",
+"t0": 304.9,
+"t1": 305.06,
+"b": 2,
+"s": 3
+},
+{
+"w": "científicos",
+"t0": 305.06,
+"t1": 305.54,
+"b": 2,
+"s": 3
+},
+{
+"w": "Peter",
+"t0": 305.54,
+"t1": 305.86,
+"b": 2,
+"s": 3
+},
+{
+"w": "Noble",
+"t0": 305.86,
+"t1": 306.42,
+"b": 2,
+"s": 3
+},
+{
+"w": "y",
+"t0": 306.42,
+"t1": 306.5,
+"b": 2,
+"s": 3
+},
+{
+"w": "Alex",
+"t0": 306.5,
+"t1": 306.82,
+"b": 2,
+"s": 3
+},
+{
+"w": "Pozhitkov",
+"t0": 306.82,
+"t1": 307.78,
+"b": 2,
+"s": 3
+},
+{
+"w": "decidió",
+"t0": 307.78,
+"t1": 308.26,
+"b": 2,
+"s": 3
+},
+{
+"w": "comprobarlo.",
+"t0": 308.26,
+"t1": 309.26,
+"b": 2,
+"s": 3
+},
+{
+"w": "Estudiaron",
+"t0": 309.3,
+"t1": 310.02,
+"b": 2,
+"s": 4
+},
+{
+"w": "ratones",
+"t0": 310.02,
+"t1": 310.42,
+"b": 2,
+"s": 4
+},
+{
+"w": "y",
+"t0": 310.42,
+"t1": 310.58,
+"b": 2,
+"s": 4
+},
+{
+"w": "peces",
+"t0": 310.58,
+"t1": 310.9,
+"b": 2,
+"s": 4
+},
+{
+"w": "cebra",
+"t0": 310.9,
+"t1": 311.38,
+"b": 2,
+"s": 4
+},
+{
+"w": "después",
+"t0": 311.38,
+"t1": 311.62,
+"b": 2,
+"s": 4
+},
+{
+"w": "de",
+"t0": 311.62,
+"t1": 311.7,
+"b": 2,
+"s": 4
+},
+{
+"w": "morir,",
+"t0": 311.7,
+"t1": 312.02,
+"b": 2,
+"s": 4
+},
+{
+"w": "y",
+"t0": 312.02,
+"t1": 312.18,
+"b": 2,
+"s": 4
+},
+{
+"w": "midieron",
+"t0": 312.18,
+"t1": 312.74,
+"b": 2,
+"s": 4
+},
+{
+"w": "qué",
+"t0": 312.74,
+"t1": 312.9,
+"b": 2,
+"s": 4
+},
+{
+"w": "genes",
+"t0": 312.9,
+"t1": 313.3,
+"b": 2,
+"s": 4
+},
+{
+"w": "seguían",
+"t0": 313.3,
+"t1": 313.78,
+"b": 2,
+"s": 4
+},
+{
+"w": "activos.",
+"t0": 313.78,
+"t1": 314.58,
+"b": 2,
+"s": 4
+},
+{
+"w": "Y",
+"t0": 314.58,
+"t1": 314.82,
+"b": 2,
+"s": 5
+},
+{
+"w": "encontraron",
+"t0": 314.82,
+"t1": 315.54,
+"b": 2,
+"s": 5
+},
+{
+"w": "algo",
+"t0": 315.54,
+"t1": 315.78,
+"b": 2,
+"s": 5
+},
+{
+"w": "que",
+"t0": 315.78,
+"t1": 316.02,
+"b": 2,
+"s": 5
+},
+{
+"w": "nadie",
+"t0": 316.02,
+"t1": 316.42,
+"b": 2,
+"s": 5
+},
+{
+"w": "esperaba.",
+"t0": 316.42,
+"t1": 317.42,
+"b": 2,
+"s": 5
+},
+{
+"w": "Más",
+"t0": 317.7,
+"t1": 318.02,
+"b": 2,
+"s": 6
+},
+{
+"w": "de",
+"t0": 318.02,
+"t1": 318.26,
+"b": 2,
+"s": 6
+},
+{
+"w": "quinientos",
+"t0": 318.26,
+"t1": 318.9,
+"b": 2,
+"s": 6
+},
+{
+"w": "genes",
+"t0": 318.9,
+"t1": 319.3,
+"b": 2,
+"s": 6
+},
+{
+"w": "en",
+"t0": 319.3,
+"t1": 319.46,
+"b": 2,
+"s": 6
+},
+{
+"w": "cada",
+"t0": 319.46,
+"t1": 319.7,
+"b": 2,
+"s": 6
+},
+{
+"w": "animal",
+"t0": 319.7,
+"t1": 320.1,
+"b": 2,
+"s": 6
+},
+{
+"w": "alcanzaron",
+"t0": 320.1,
+"t1": 320.82,
+"b": 2,
+"s": 6
+},
+{
+"w": "su",
+"t0": 320.82,
+"t1": 320.98,
+"b": 2,
+"s": 6
+},
+{
+"w": "máxima",
+"t0": 320.98,
+"t1": 321.38,
+"b": 2,
+"s": 6
+},
+{
+"w": "actividad",
+"t0": 321.38,
+"t1": 321.94,
+"b": 2,
+"s": 6
+},
+{
+"w": "después",
+"t0": 321.94,
+"t1": 322.34,
+"b": 2,
+"s": 6
+},
+{
+"w": "de",
+"t0": 322.34,
+"t1": 322.42,
+"b": 2,
+"s": 6
+},
+{
+"w": "la",
+"t0": 322.42,
+"t1": 322.66,
+"b": 2,
+"s": 6
+},
+{
+"w": "muerte.",
+"t0": 322.66,
+"t1": 323.38,
+"b": 2,
+"s": 6
+},
+{
+"w": "Algunos",
+"t0": 323.38,
+"t1": 324.02,
+"b": 2,
+"s": 7
+},
+{
+"w": "se",
+"t0": 324.02,
+"t1": 324.18,
+"b": 2,
+"s": 7
+},
+{
+"w": "encendieron",
+"t0": 324.18,
+"t1": 324.74,
+"b": 2,
+"s": 7
+},
+{
+"w": "enseguida",
+"t0": 324.74,
+"t1": 325.22,
+"b": 2,
+"s": 7
+},
+{
+"w": "y",
+"t0": 325.22,
+"t1": 325.38,
+"b": 2,
+"s": 7
+},
+{
+"w": "llegaron",
+"t0": 325.38,
+"t1": 325.7,
+"b": 2,
+"s": 7
+},
+{
+"w": "a",
+"t0": 325.7,
+"t1": 325.86,
+"b": 2,
+"s": 7
+},
+{
+"w": "su",
+"t0": 325.86,
+"t1": 325.94,
+"b": 2,
+"s": 7
+},
+{
+"w": "punto",
+"t0": 325.94,
+"t1": 326.18,
+"b": 2,
+"s": 7
+},
+{
+"w": "más",
+"t0": 326.18,
+"t1": 326.34,
+"b": 2,
+"s": 7
+},
+{
+"w": "alto",
+"t0": 326.34,
+"t1": 326.66,
+"b": 2,
+"s": 7
+},
+{
+"w": "cerca",
+"t0": 326.66,
+"t1": 326.9,
+"b": 2,
+"s": 7
+},
+{
+"w": "de",
+"t0": 326.9,
+"t1": 327.06,
+"b": 2,
+"s": 7
+},
+{
+"w": "veinticuatro",
+"t0": 327.06,
+"t1": 327.62,
+"b": 2,
+"s": 7
+},
+{
+"w": "horas",
+"t0": 327.62,
+"t1": 327.94,
+"b": 2,
+"s": 7
+},
+{
+"w": "después.",
+"t0": 327.94,
+"t1": 328.66,
+"b": 2,
+"s": 7
+},
+{
+"w": "Otros",
+"t0": 328.66,
+"t1": 329.06,
+"b": 2,
+"s": 8
+},
+{
+"w": "se",
+"t0": 329.06,
+"t1": 329.22,
+"b": 2,
+"s": 8
+},
+{
+"w": "encendieron",
+"t0": 329.22,
+"t1": 329.86,
+"b": 2,
+"s": 8
+},
+{
+"w": "hasta",
+"t0": 329.86,
+"t1": 330.18,
+"b": 2,
+"s": 8
+},
+{
+"w": "dos",
+"t0": 330.18,
+"t1": 330.42,
+"b": 2,
+"s": 8
+},
+{
+"w": "días",
+"t0": 330.42,
+"t1": 330.74,
+"b": 2,
+"s": 8
+},
+{
+"w": "más",
+"t0": 330.74,
+"t1": 330.98,
+"b": 2,
+"s": 8
+},
+{
+"w": "tarde.",
+"t0": 330.98,
+"t1": 331.78,
+"b": 2,
+"s": 8
+},
+{
+"w": "Y",
+"t0": 331.78,
+"t1": 332.1,
+"b": 2,
+"s": 9
+},
+{
+"w": "entre",
+"t0": 332.1,
+"t1": 332.42,
+"b": 2,
+"s": 9
+},
+{
+"w": "ellos",
+"t0": 332.42,
+"t1": 332.9,
+"b": 2,
+"s": 9
+},
+{
+"w": "había",
+"t0": 332.9,
+"t1": 333.22,
+"b": 2,
+"s": 9
+},
+{
+"w": "genes",
+"t0": 333.22,
+"t1": 333.78,
+"b": 2,
+"s": 9
+},
+{
+"w": "que",
+"t0": 333.78,
+"t1": 333.94,
+"b": 2,
+"s": 9
+},
+{
+"w": "solo",
+"t0": 333.94,
+"t1": 334.18,
+"b": 2,
+"s": 9
+},
+{
+"w": "se",
+"t0": 334.18,
+"t1": 334.34,
+"b": 2,
+"s": 9
+},
+{
+"w": "usan",
+"t0": 334.34,
+"t1": 334.74,
+"b": 2,
+"s": 9
+},
+{
+"w": "antes",
+"t0": 334.74,
+"t1": 334.98,
+"b": 2,
+"s": 9
+},
+{
+"w": "de",
+"t0": 334.98,
+"t1": 335.22,
+"b": 2,
+"s": 9
+},
+{
+"w": "nacer,",
+"t0": 335.22,
+"t1": 335.86,
+"b": 2,
+"s": 9
+},
+{
+"w": "cuando",
+"t0": 335.86,
+"t1": 336.02,
+"b": 2,
+"s": 9
+},
+{
+"w": "el",
+"t0": 336.02,
+"t1": 336.18,
+"b": 2,
+"s": 9
+},
+{
+"w": "cuerpo",
+"t0": 336.18,
+"t1": 336.5,
+"b": 2,
+"s": 9
+},
+{
+"w": "se",
+"t0": 336.5,
+"t1": 336.74,
+"b": 2,
+"s": 9
+},
+{
+"w": "está",
+"t0": 336.74,
+"t1": 336.98,
+"b": 2,
+"s": 9
+},
+{
+"w": "formando.",
+"t0": 336.98,
+"t1": 337.78,
+"b": 2,
+"s": 9
+},
+{
+"w": "Genes",
+"t0": 337.78,
+"t1": 338.18,
+"b": 2,
+"s": 10
+},
+{
+"w": "que",
+"t0": 338.18,
+"t1": 338.26,
+"b": 2,
+"s": 10
+},
+{
+"w": "llevaban",
+"t0": 338.26,
+"t1": 338.74,
+"b": 2,
+"s": 10
+},
+{
+"w": "apagados",
+"t0": 338.74,
+"t1": 339.3,
+"b": 2,
+"s": 10
+},
+{
+"w": "desde",
+"t0": 339.3,
+"t1": 339.46,
+"b": 2,
+"s": 10
+},
+{
+"w": "la",
+"t0": 339.46,
+"t1": 339.54,
+"b": 2,
+"s": 10
+},
+{
+"w": "etapa",
+"t0": 339.54,
+"t1": 339.86,
+"b": 2,
+"s": 10
+},
+{
+"w": "de",
+"t0": 339.86,
+"t1": 340.02,
+"b": 2,
+"s": 10
+},
+{
+"w": "embrión,",
+"t0": 340.02,
+"t1": 340.79,
+"b": 2,
+"s": 10
+},
+{
+"w": "y",
+"t0": 340.79,
+"t1": 341.11,
+"b": 2,
+"s": 10
+},
+{
+"w": "que",
+"t0": 341.11,
+"t1": 341.27,
+"b": 2,
+"s": 10
+},
+{
+"w": "la",
+"t0": 341.27,
+"t1": 341.35,
+"b": 2,
+"s": 10
+},
+{
+"w": "muerte",
+"t0": 341.35,
+"t1": 341.75,
+"b": 2,
+"s": 10
+},
+{
+"w": "volvió",
+"t0": 341.75,
+"t1": 342.07,
+"b": 2,
+"s": 10
+},
+{
+"w": "a",
+"t0": 342.07,
+"t1": 342.23,
+"b": 2,
+"s": 10
+},
+{
+"w": "encender.",
+"t0": 342.23,
+"t1": 343.11,
+"b": 2,
+"s": 10
+},
+{
+"w": "También",
+"t0": 343.11,
+"t1": 343.59,
+"b": 2,
+"s": 11
+},
+{
+"w": "se",
+"t0": 343.59,
+"t1": 343.75,
+"b": 2,
+"s": 11
+},
+{
+"w": "encendieron",
+"t0": 343.75,
+"t1": 344.39,
+"b": 2,
+"s": 11
+},
+{
+"w": "genes",
+"t0": 344.39,
+"t1": 344.87,
+"b": 2,
+"s": 11
+},
+{
+"w": "relacionados",
+"t0": 344.87,
+"t1": 345.43,
+"b": 2,
+"s": 11
+},
+{
+"w": "con",
+"t0": 345.43,
+"t1": 345.51,
+"b": 2,
+"s": 11
+},
+{
+"w": "el",
+"t0": 345.51,
+"t1": 345.67,
+"b": 2,
+"s": 11
+},
+{
+"w": "cáncer.",
+"t0": 345.67,
+"t1": 346.31,
+"b": 2,
+"s": 11
+},
+{
+"w": "Los",
+"t0": 346.31,
+"t1": 346.55,
+"b": 2,
+"s": 12
+},
+{
+"w": "científicos",
+"t0": 346.55,
+"t1": 347.19,
+"b": 2,
+"s": 12
+},
+{
+"w": "le",
+"t0": 347.19,
+"t1": 347.35,
+"b": 2,
+"s": 12
+},
+{
+"w": "dieron",
+"t0": 347.35,
+"t1": 347.67,
+"b": 2,
+"s": 12
+},
+{
+"w": "un",
+"t0": 347.67,
+"t1": 347.75,
+"b": 2,
+"s": 12
+},
+{
+"w": "nombre",
+"t0": 347.75,
+"t1": 347.99,
+"b": 2,
+"s": 12
+},
+{
+"w": "a",
+"t0": 347.99,
+"t1": 348.23,
+"b": 2,
+"s": 12
+},
+{
+"w": "esta",
+"t0": 348.23,
+"t1": 348.39,
+"b": 2,
+"s": 12
+},
+{
+"w": "actividad:",
+"t0": 348.39,
+"t1": 349.19,
+"b": 2,
+"s": 12
+},
+{
+"w": "el",
+"t0": 349.19,
+"t1": 349.43,
+"b": 2,
+"s": 12
+},
+{
+"w": "transcriptoma",
+"t0": 349.43,
+"t1": 350.39,
+"b": 2,
+"s": 12
+},
+{
+"w": "de",
+"t0": 350.39,
+"t1": 350.47,
+"b": 2,
+"s": 12
+},
+{
+"w": "la",
+"t0": 350.47,
+"t1": 350.63,
+"b": 2,
+"s": 12
+},
+{
+"w": "muerte.",
+"t0": 350.63,
+"t1": 351.43,
+"b": 2,
+"s": 12
+},
+{
+"w": "Y",
+"t0": 351.43,
+"t1": 351.67,
+"b": 2,
+"s": 13
+},
+{
+"w": "no",
+"t0": 351.67,
+"t1": 351.83,
+"b": 2,
+"s": 13
+},
+{
+"w": "solo",
+"t0": 351.83,
+"t1": 352.07,
+"b": 2,
+"s": 13
+},
+{
+"w": "en",
+"t0": 352.07,
+"t1": 352.31,
+"b": 2,
+"s": 13
+},
+{
+"w": "animales.",
+"t0": 352.31,
+"t1": 353.11,
+"b": 2,
+"s": 13
+},
+{
+"w": "En",
+"t0": 353.11,
+"t1": 353.35,
+"b": 2,
+"s": 13
+},
+{
+"w": "personas",
+"t0": 353.35,
+"t1": 353.59,
+"b": 2,
+"s": 13
+},
+{
+"w": "que",
+"t0": 353.59,
+"t1": 353.75,
+"b": 2,
+"s": 13
+},
+{
+"w": "murieron",
+"t0": 353.75,
+"t1": 354.23,
+"b": 2,
+"s": 13
+},
+{
+"w": "por",
+"t0": 354.23,
+"t1": 354.39,
+"b": 2,
+"s": 13
+},
+{
+"w": "un",
+"t0": 354.39,
+"t1": 354.55,
+"b": 2,
+"s": 13
+},
+{
+"w": "infarto",
+"t0": 354.55,
+"t1": 355.03,
+"b": 2,
+"s": 13
+},
+{
+"w": "o",
+"t0": 355.03,
+"t1": 355.27,
+"b": 2,
+"s": 13
+},
+{
+"w": "un",
+"t0": 355.27,
+"t1": 355.43,
+"b": 2,
+"s": 13
+},
+{
+"w": "accidente,",
+"t0": 355.43,
+"t1": 355.99,
+"b": 2,
+"s": 13
+},
+{
+"w": "se",
+"t0": 355.99,
+"t1": 356.15,
+"b": 2,
+"s": 14
+},
+{
+"w": "encontraron",
+"t0": 356.15,
+"t1": 356.71,
+"b": 2,
+"s": 14
+},
+{
+"w": "genes",
+"t0": 356.71,
+"t1": 357.03,
+"b": 2,
+"s": 14
+},
+{
+"w": "del",
+"t0": 357.03,
+"t1": 357.19,
+"b": 2,
+"s": 14
+},
+{
+"w": "músculo",
+"t0": 357.19,
+"t1": 357.59,
+"b": 2,
+"s": 14
+},
+{
+"w": "del",
+"t0": 357.59,
+"t1": 357.75,
+"b": 2,
+"s": 14
+},
+{
+"w": "corazón",
+"t0": 357.75,
+"t1": 358.15,
+"b": 2,
+"s": 14
+},
+{
+"w": "y",
+"t0": 358.15,
+"t1": 358.23,
+"b": 2,
+"s": 14
+},
+{
+"w": "de",
+"t0": 358.23,
+"t1": 358.31,
+"b": 2,
+"s": 14
+},
+{
+"w": "la",
+"t0": 358.31,
+"t1": 358.47,
+"b": 2,
+"s": 14
+},
+{
+"w": "cicatrización",
+"t0": 358.47,
+"t1": 359.47,
+"b": 2,
+"s": 14
+},
+{
+"w": "todavía",
+"t0": 359.59,
+"t1": 360.07,
+"b": 2,
+"s": 14
+},
+{
+"w": "activos",
+"t0": 360.07,
+"t1": 360.63,
+"b": 2,
+"s": 14
+},
+{
+"w": "más",
+"t0": 360.63,
+"t1": 360.79,
+"b": 2,
+"s": 14
+},
+{
+"w": "de",
+"t0": 360.79,
+"t1": 360.95,
+"b": 2,
+"s": 14
+},
+{
+"w": "doce",
+"t0": 360.95,
+"t1": 361.43,
+"b": 2,
+"s": 14
+},
+{
+"w": "horas",
+"t0": 361.43,
+"t1": 361.75,
+"b": 2,
+"s": 14
+},
+{
+"w": "después.",
+"t0": 361.75,
+"t1": 362.46,
+"b": 2,
+"s": 14
+},
+{
+"w": "Ojo:",
+"t0": 362.46,
+"t1": 363.26,
+"b": 2,
+"s": 15
+},
+{
+"w": "todavía",
+"t0": 363.26,
+"t1": 363.66,
+"b": 2,
+"s": 15
+},
+{
+"w": "no",
+"t0": 363.66,
+"t1": 363.82,
+"b": 2,
+"s": 15
+},
+{
+"w": "se",
+"t0": 363.82,
+"t1": 363.98,
+"b": 2,
+"s": 15
+},
+{
+"w": "sabe",
+"t0": 363.98,
+"t1": 364.22,
+"b": 2,
+"s": 15
+},
+{
+"w": "del",
+"t0": 364.22,
+"t1": 364.46,
+"b": 2,
+"s": 15
+},
+{
+"w": "todo",
+"t0": 364.46,
+"t1": 364.7,
+"b": 2,
+"s": 15
+},
+{
+"w": "por",
+"t0": 364.7,
+"t1": 364.86,
+"b": 2,
+"s": 15
+},
+{
+"w": "qué",
+"t0": 364.86,
+"t1": 365.1,
+"b": 2,
+"s": 15
+},
+{
+"w": "pasa.",
+"t0": 365.1,
+"t1": 365.58,
+"b": 2,
+"s": 15
+},
+{
+"w": "Pero",
+"t0": 365.58,
+"t1": 365.82,
+"b": 2,
+"s": 16
+},
+{
+"w": "nos",
+"t0": 365.82,
+"t1": 365.98,
+"b": 2,
+"s": 16
+},
+{
+"w": "dice",
+"t0": 365.98,
+"t1": 366.38,
+"b": 2,
+"s": 16
+},
+{
+"w": "algo",
+"t0": 366.38,
+"t1": 366.7,
+"b": 2,
+"s": 16
+},
+{
+"w": "importante:",
+"t0": 366.7,
+"t1": 367.5,
+"b": 2,
+"s": 16
+},
+{
+"w": "la",
+"t0": 367.5,
+"t1": 367.74,
+"b": 2,
+"s": 16
+},
+{
+"w": "muerte",
+"t0": 367.74,
+"t1": 368.14,
+"b": 2,
+"s": 16
+},
+{
+"w": "no",
+"t0": 368.14,
+"t1": 368.38,
+"b": 2,
+"s": 16
+},
+{
+"w": "apaga",
+"t0": 368.38,
+"t1": 368.86,
+"b": 2,
+"s": 16
+},
+{
+"w": "la",
+"t0": 368.86,
+"t1": 369.02,
+"b": 2,
+"s": 16
+},
+{
+"w": "vida",
+"t0": 369.02,
+"t1": 369.18,
+"b": 2,
+"s": 16
+},
+{
+"w": "de",
+"t0": 369.18,
+"t1": 369.42,
+"b": 2,
+"s": 16
+},
+{
+"w": "golpe.",
+"t0": 369.42,
+"t1": 370.06,
+"b": 2,
+"s": 16
+},
+{
+"w": "La",
+"t0": 370.06,
+"t1": 370.22,
+"b": 2,
+"s": 16
+},
+{
+"w": "apaga",
+"t0": 370.22,
+"t1": 370.7,
+"b": 2,
+"s": 16
+},
+{
+"w": "célula",
+"t0": 370.7,
+"t1": 371.18,
+"b": 2,
+"s": 16
+},
+{
+"w": "por",
+"t0": 371.18,
+"t1": 371.34,
+"b": 2,
+"s": 16
+},
+{
+"w": "célula.",
+"t0": 371.34,
+"t1": 372.14,
+"b": 2,
+"s": 16
+},
+{
+"w": "¿Y",
+"t0": 372.14,
+"t1": 372.46,
+"b": 2,
+"s": 17
+},
+{
+"w": "para",
+"t0": 372.46,
+"t1": 372.62,
+"b": 2,
+"s": 17
+},
+{
+"w": "qué",
+"t0": 372.62,
+"t1": 372.86,
+"b": 2,
+"s": 17
+},
+{
+"w": "sirve",
+"t0": 372.86,
+"t1": 373.34,
+"b": 2,
+"s": 17
+},
+{
+"w": "saber",
+"t0": 373.34,
+"t1": 373.74,
+"b": 2,
+"s": 17
+},
+{
+"w": "esto?",
+"t0": 373.74,
+"t1": 374.3,
+"b": 2,
+"s": 17
+},
+{
+"w": "Algún",
+"t0": 374.3,
+"t1": 374.7,
+"b": 2,
+"s": 17
+},
+{
+"w": "día",
+"t0": 374.7,
+"t1": 374.94,
+"b": 2,
+"s": 17
+},
+{
+"w": "podría",
+"t0": 374.94,
+"t1": 375.34,
+"b": 2,
+"s": 17
+},
+{
+"w": "ayudar",
+"t0": 375.34,
+"t1": 375.66,
+"b": 2,
+"s": 17
+},
+{
+"w": "a",
+"t0": 375.66,
+"t1": 375.74,
+"b": 2,
+"s": 17
+},
+{
+"w": "calcular",
+"t0": 375.74,
+"t1": 376.14,
+"b": 2,
+"s": 17
+},
+{
+"w": "la",
+"t0": 376.14,
+"t1": 376.22,
+"b": 2,
+"s": 17
+},
+{
+"w": "hora",
+"t0": 376.22,
+"t1": 376.54,
+"b": 2,
+"s": 17
+},
+{
+"w": "exacta",
+"t0": 376.54,
+"t1": 376.86,
+"b": 2,
+"s": 17
+},
+{
+"w": "de",
+"t0": 376.86,
+"t1": 377.1,
+"b": 2,
+"s": 17
+},
+{
+"w": "una",
+"t0": 377.1,
+"t1": 377.26,
+"b": 2,
+"s": 17
+},
+{
+"w": "muerte.",
+"t0": 377.26,
+"t1": 377.9,
+"b": 2,
+"s": 17
+},
+{
+"w": "Y",
+"t0": 377.9,
+"t1": 378.22,
+"b": 2,
+"s": 18
+},
+{
+"w": "también",
+"t0": 378.22,
+"t1": 378.46,
+"b": 2,
+"s": 18
+},
+{
+"w": "a",
+"t0": 378.46,
+"t1": 378.62,
+"b": 2,
+"s": 18
+},
+{
+"w": "entender",
+"t0": 378.62,
+"t1": 379.1,
+"b": 2,
+"s": 18
+},
+{
+"w": "mejor",
+"t0": 379.1,
+"t1": 379.42,
+"b": 2,
+"s": 18
+},
+{
+"w": "cuándo",
+"t0": 379.42,
+"t1": 379.74,
+"b": 2,
+"s": 18
+},
+{
+"w": "un",
+"t0": 379.74,
+"t1": 379.9,
+"b": 2,
+"s": 18
+},
+{
+"w": "órgano",
+"t0": 379.9,
+"t1": 380.22,
+"b": 2,
+"s": 18
+},
+{
+"w": "donado",
+"t0": 380.22,
+"t1": 380.62,
+"b": 2,
+"s": 18
+},
+{
+"w": "es",
+"t0": 380.62,
+"t1": 380.78,
+"b": 2,
+"s": 18
+},
+{
+"w": "más",
+"t0": 380.78,
+"t1": 380.94,
+"b": 2,
+"s": 18
+},
+{
+"w": "seguro",
+"t0": 380.94,
+"t1": 381.26,
+"b": 2,
+"s": 18
+},
+{
+"w": "para",
+"t0": 381.26,
+"t1": 381.5,
+"b": 2,
+"s": 18
+},
+{
+"w": "trasplantar.",
+"t0": 381.5,
+"t1": 382.5,
+"b": 2,
+"s": 18
+},
+{
+"w": "Y",
+"t0": 382.72,
+"t1": 383.04,
+"b": 2,
+"s": 19
+},
+{
+"w": "aquí",
+"t0": 383.04,
+"t1": 383.36,
+"b": 2,
+"s": 19
+},
+{
+"w": "aparece",
+"t0": 383.36,
+"t1": 383.76,
+"b": 2,
+"s": 19
+},
+{
+"w": "uno",
+"t0": 383.76,
+"t1": 384.0,
+"b": 2,
+"s": 19
+},
+{
+"w": "de",
+"t0": 384.0,
+"t1": 384.08,
+"b": 2,
+"s": 19
+},
+{
+"w": "los",
+"t0": 384.08,
+"t1": 384.16,
+"b": 2,
+"s": 19
+},
+{
+"w": "mitos",
+"t0": 384.16,
+"t1": 384.56,
+"b": 2,
+"s": 19
+},
+{
+"w": "más",
+"t0": 384.56,
+"t1": 384.72,
+"b": 2,
+"s": 19
+},
+{
+"w": "famosos",
+"t0": 384.72,
+"t1": 385.2,
+"b": 2,
+"s": 19
+},
+{
+"w": "sobre",
+"t0": 385.2,
+"t1": 385.44,
+"b": 2,
+"s": 19
+},
+{
+"w": "la",
+"t0": 385.44,
+"t1": 385.6,
+"b": 2,
+"s": 19
+},
+{
+"w": "muerte.",
+"t0": 385.6,
+"t1": 386.08,
+"b": 2,
+"s": 19
+},
+{
+"w": "¿Has",
+"t0": 386.08,
+"t1": 386.56,
+"b": 2,
+"s": 20
+},
+{
+"w": "oído",
+"t0": 386.56,
+"t1": 386.96,
+"b": 2,
+"s": 20
+},
+{
+"w": "que",
+"t0": 386.96,
+"t1": 387.04,
+"b": 2,
+"s": 20
+},
+{
+"w": "el",
+"t0": 387.04,
+"t1": 387.12,
+"b": 2,
+"s": 20
+},
+{
+"w": "pelo",
+"t0": 387.12,
+"t1": 387.36,
+"b": 2,
+"s": 20
+},
+{
+"w": "y",
+"t0": 387.36,
+"t1": 387.52,
+"b": 2,
+"s": 20
+},
+{
+"w": "las",
+"t0": 387.52,
+"t1": 387.6,
+"b": 2,
+"s": 20
+},
+{
+"w": "uñas",
+"t0": 387.6,
+"t1": 388.0,
+"b": 2,
+"s": 20
+},
+{
+"w": "siguen",
+"t0": 388.0,
+"t1": 388.32,
+"b": 2,
+"s": 20
+},
+{
+"w": "creciendo",
+"t0": 388.32,
+"t1": 388.72,
+"b": 2,
+"s": 20
+},
+{
+"w": "después",
+"t0": 388.72,
+"t1": 388.96,
+"b": 2,
+"s": 20
+},
+{
+"w": "de",
+"t0": 388.96,
+"t1": 389.12,
+"b": 2,
+"s": 20
+},
+{
+"w": "morir?",
+"t0": 389.12,
+"t1": 389.76,
+"b": 2,
+"s": 20
+},
+{
+"w": "Parece",
+"t0": 389.76,
+"t1": 390.24,
+"b": 2,
+"s": 21
+},
+{
+"w": "cierto,",
+"t0": 390.24,
+"t1": 390.64,
+"b": 2,
+"s": 21
+},
+{
+"w": "porque",
+"t0": 390.64,
+"t1": 390.88,
+"b": 2,
+"s": 21
+},
+{
+"w": "se",
+"t0": 390.88,
+"t1": 391.04,
+"b": 2,
+"s": 21
+},
+{
+"w": "ven",
+"t0": 391.04,
+"t1": 391.28,
+"b": 2,
+"s": 21
+},
+{
+"w": "más",
+"t0": 391.28,
+"t1": 391.44,
+"b": 2,
+"s": 21
+},
+{
+"w": "largos.",
+"t0": 391.44,
+"t1": 392.24,
+"b": 2,
+"s": 21
+},
+{
+"w": "Pero",
+"t0": 392.24,
+"t1": 392.56,
+"b": 2,
+"s": 21
+},
+{
+"w": "es",
+"t0": 392.56,
+"t1": 392.72,
+"b": 2,
+"s": 21
+},
+{
+"w": "un",
+"t0": 392.72,
+"t1": 392.96,
+"b": 2,
+"s": 21
+},
+{
+"w": "mito.",
+"t0": 392.96,
+"t1": 393.76,
+"b": 2,
+"s": 21
+},
+{
+"w": "Para",
+"t0": 393.76,
+"t1": 394.0,
+"b": 2,
+"s": 22
+},
+{
+"w": "crecer,",
+"t0": 394.0,
+"t1": 394.56,
+"b": 2,
+"s": 22
+},
+{
+"w": "el",
+"t0": 394.56,
+"t1": 394.72,
+"b": 2,
+"s": 22
+},
+{
+"w": "pelo",
+"t0": 394.72,
+"t1": 394.96,
+"b": 2,
+"s": 22
+},
+{
+"w": "y",
+"t0": 394.96,
+"t1": 395.04,
+"b": 2,
+"s": 22
+},
+{
+"w": "las",
+"t0": 395.04,
+"t1": 395.2,
+"b": 2,
+"s": 22
+},
+{
+"w": "uñas",
+"t0": 395.2,
+"t1": 395.6,
+"b": 2,
+"s": 22
+},
+{
+"w": "necesitan",
+"t0": 395.6,
+"t1": 396.0,
+"b": 2,
+"s": 22
+},
+{
+"w": "células",
+"t0": 396.0,
+"t1": 396.48,
+"b": 2,
+"s": 22
+},
+{
+"w": "que",
+"t0": 396.48,
+"t1": 396.56,
+"b": 2,
+"s": 22
+},
+{
+"w": "se",
+"t0": 396.56,
+"t1": 396.72,
+"b": 2,
+"s": 22
+},
+{
+"w": "dividan,",
+"t0": 396.72,
+"t1": 397.44,
+"b": 2,
+"s": 22
+},
+{
+"w": "y",
+"t0": 397.44,
+"t1": 397.68,
+"b": 2,
+"s": 22
+},
+{
+"w": "eso",
+"t0": 397.68,
+"t1": 397.84,
+"b": 2,
+"s": 22
+},
+{
+"w": "necesita",
+"t0": 397.84,
+"t1": 398.4,
+"b": 2,
+"s": 22
+},
+{
+"w": "energía",
+"t0": 398.4,
+"t1": 398.88,
+"b": 2,
+"s": 22
+},
+{
+"w": "que",
+"t0": 398.88,
+"t1": 399.12,
+"b": 2,
+"s": 22
+},
+{
+"w": "ya",
+"t0": 399.12,
+"t1": 399.28,
+"b": 2,
+"s": 22
+},
+{
+"w": "no",
+"t0": 399.28,
+"t1": 399.6,
+"b": 2,
+"s": 22
+},
+{
+"w": "hay.",
+"t0": 399.6,
+"t1": 400.06,
+"b": 2,
+"s": 22
+},
+{
+"w": "Lo",
+"t0": 400.06,
+"t1": 400.38,
+"b": 2,
+"s": 23
+},
+{
+"w": "que",
+"t0": 400.38,
+"t1": 400.54,
+"b": 2,
+"s": 23
+},
+{
+"w": "pasa",
+"t0": 400.54,
+"t1": 400.78,
+"b": 2,
+"s": 23
+},
+{
+"w": "es",
+"t0": 400.78,
+"t1": 400.94,
+"b": 2,
+"s": 23
+},
+{
+"w": "que",
+"t0": 400.94,
+"t1": 401.1,
+"b": 2,
+"s": 23
+},
+{
+"w": "la",
+"t0": 401.1,
+"t1": 401.18,
+"b": 2,
+"s": 23
+},
+{
+"w": "piel",
+"t0": 401.18,
+"t1": 401.42,
+"b": 2,
+"s": 23
+},
+{
+"w": "pierde",
+"t0": 401.42,
+"t1": 401.82,
+"b": 2,
+"s": 23
+},
+{
+"w": "agua",
+"t0": 401.82,
+"t1": 402.14,
+"b": 2,
+"s": 23
+},
+{
+"w": "y",
+"t0": 402.14,
+"t1": 402.3,
+"b": 2,
+"s": 23
+},
+{
+"w": "se",
+"t0": 402.3,
+"t1": 402.38,
+"b": 2,
+"s": 23
+},
+{
+"w": "retrae",
+"t0": 402.38,
+"t1": 403.02,
+"b": 2,
+"s": 23
+},
+{
+"w": "un",
+"t0": 403.02,
+"t1": 403.18,
+"b": 2,
+"s": 23
+},
+{
+"w": "poco.",
+"t0": 403.18,
+"t1": 403.66,
+"b": 2,
+"s": 23
+},
+{
+"w": "Y",
+"t0": 403.66,
+"t1": 403.98,
+"b": 2,
+"s": 24
+},
+{
+"w": "al",
+"t0": 403.98,
+"t1": 404.14,
+"b": 2,
+"s": 24
+},
+{
+"w": "retirarse,",
+"t0": 404.14,
+"t1": 405.14,
+"b": 2,
+"s": 24
+},
+{
+"w": "deja",
+"t0": 405.18,
+"t1": 405.66,
+"b": 2,
+"s": 24
+},
+{
+"w": "ver",
+"t0": 405.66,
+"t1": 405.9,
+"b": 2,
+"s": 24
+},
+{
+"w": "una",
+"t0": 405.9,
+"t1": 406.14,
+"b": 2,
+"s": 24
+},
+{
+"w": "parte",
+"t0": 406.14,
+"t1": 406.38,
+"b": 2,
+"s": 24
+},
+{
+"w": "del",
+"t0": 406.38,
+"t1": 406.7,
+"b": 2,
+"s": 24
+},
+{
+"w": "pelo",
+"t0": 406.7,
+"t1": 407.02,
+"b": 2,
+"s": 24
+},
+{
+"w": "y",
+"t0": 407.02,
+"t1": 407.18,
+"b": 2,
+"s": 24
+},
+{
+"w": "de",
+"t0": 407.18,
+"t1": 407.34,
+"b": 2,
+"s": 24
+},
+{
+"w": "la",
+"t0": 407.34,
+"t1": 407.58,
+"b": 2,
+"s": 24
+},
+{
+"w": "uña",
+"t0": 407.58,
+"t1": 408.22,
+"b": 2,
+"s": 24
+},
+{
+"w": "que",
+"t0": 408.22,
+"t1": 408.46,
+"b": 2,
+"s": 24
+},
+{
+"w": "antes",
+"t0": 408.46,
+"t1": 408.78,
+"b": 2,
+"s": 24
+},
+{
+"w": "estaba",
+"t0": 408.78,
+"t1": 409.26,
+"b": 2,
+"s": 24
+},
+{
+"w": "escondida.",
+"t0": 409.26,
+"t1": 410.26,
+"b": 2,
+"s": 24
+},
+{
+"w": "No",
+"t0": 410.62,
+"t1": 410.94,
+"b": 2,
+"s": 25
+},
+{
+"w": "crecen.",
+"t0": 410.94,
+"t1": 411.94,
+"b": 2,
+"s": 25
+},
+{
+"w": "Es",
+"t0": 412.22,
+"t1": 412.46,
+"b": 2,
+"s": 25
+},
+{
+"w": "la",
+"t0": 412.46,
+"t1": 412.7,
+"b": 2,
+"s": 25
+},
+{
+"w": "piel",
+"t0": 412.7,
+"t1": 413.1,
+"b": 2,
+"s": 25
+},
+{
+"w": "la",
+"t0": 413.1,
+"t1": 413.26,
+"b": 2,
+"s": 25
+},
+{
+"w": "que",
+"t0": 413.26,
+"t1": 413.34,
+"b": 2,
+"s": 25
+},
+{
+"w": "se",
+"t0": 413.34,
+"t1": 413.58,
+"b": 2,
+"s": 25
+},
+{
+"w": "va",
+"t0": 413.58,
+"t1": 413.82,
+"b": 2,
+"s": 25
+},
+{
+"w": "hacia",
+"t0": 413.82,
+"t1": 414.14,
+"b": 2,
+"s": 25
+},
+{
+"w": "atrás.",
+"t0": 414.14,
+"t1": 415.14,
+"b": 2,
+"s": 25
+},
+{
+"w": "Repasemos:",
+"t0": 415.5,
+"t1": 416.5,
+"b": 2,
+"s": 26
+},
+{
+"w": "el",
+"t0": 416.98,
+"t1": 417.3,
+"b": 2,
+"s": 26
+},
+{
+"w": "cerebro",
+"t0": 417.3,
+"t1": 417.86,
+"b": 2,
+"s": 26
+},
+{
+"w": "se",
+"t0": 417.86,
+"t1": 418.02,
+"b": 2,
+"s": 26
+},
+{
+"w": "apaga",
+"t0": 418.02,
+"t1": 418.5,
+"b": 2,
+"s": 26
+},
+{
+"w": "en",
+"t0": 418.5,
+"t1": 418.74,
+"b": 2,
+"s": 26
+},
+{
+"w": "minutos,",
+"t0": 418.74,
+"t1": 419.54,
+"b": 2,
+"s": 26
+},
+{
+"w": "la",
+"t0": 419.54,
+"t1": 419.78,
+"b": 2,
+"s": 26
+},
+{
+"w": "rigidez",
+"t0": 419.78,
+"t1": 420.42,
+"b": 2,
+"s": 26
+},
+{
+"w": "llega",
+"t0": 420.42,
+"t1": 420.82,
+"b": 2,
+"s": 26
+},
+{
+"w": "en",
+"t0": 420.82,
+"t1": 421.06,
+"b": 2,
+"s": 26
+},
+{
+"w": "horas",
+"t0": 421.06,
+"t1": 421.62,
+"b": 2,
+"s": 26
+},
+{
+"w": "y",
+"t0": 421.62,
+"t1": 421.78,
+"b": 2,
+"s": 26
+},
+{
+"w": "los",
+"t0": 421.78,
+"t1": 422.02,
+"b": 2,
+"s": 26
+},
+{
+"w": "genes",
+"t0": 422.02,
+"t1": 422.5,
+"b": 2,
+"s": 26
+},
+{
+"w": "despiertan",
+"t0": 422.5,
+"t1": 423.3,
+"b": 2,
+"s": 26
+},
+{
+"w": "hasta",
+"t0": 423.3,
+"t1": 423.62,
+"b": 2,
+"s": 26
+},
+{
+"w": "el",
+"t0": 423.62,
+"t1": 423.86,
+"b": 2,
+"s": 26
+},
+{
+"w": "segundo",
+"t0": 423.86,
+"t1": 424.42,
+"b": 2,
+"s": 26
+},
+{
+"w": "día.",
+"t0": 424.42,
+"t1": 425.42,
+"b": 2,
+"s": 26
+},
+{
+"w": "Y",
+"t0": 425.78,
+"t1": 426.02,
+"b": 2,
+"s": 27
+},
+{
+"w": "lo",
+"t0": 426.02,
+"t1": 426.18,
+"b": 2,
+"s": 27
+},
+{
+"w": "que",
+"t0": 426.18,
+"t1": 426.42,
+"b": 2,
+"s": 27
+},
+{
+"w": "viene",
+"t0": 426.42,
+"t1": 426.98,
+"b": 2,
+"s": 27
+},
+{
+"w": "ahora",
+"t0": 426.98,
+"t1": 427.46,
+"b": 2,
+"s": 27
+},
+{
+"w": "cambia",
+"t0": 427.46,
+"t1": 428.02,
+"b": 2,
+"s": 27
+},
+{
+"w": "lo",
+"t0": 428.02,
+"t1": 428.18,
+"b": 2,
+"s": 27
+},
+{
+"w": "que",
+"t0": 428.18,
+"t1": 428.34,
+"b": 2,
+"s": 27
+},
+{
+"w": "entendemos",
+"t0": 428.34,
+"t1": 429.14,
+"b": 2,
+"s": 27
+},
+{
+"w": "por",
+"t0": 429.14,
+"t1": 429.46,
+"b": 2,
+"s": 27
+},
+{
+"w": "estar",
+"t0": 429.46,
+"t1": 429.78,
+"b": 2,
+"s": 27
+},
+{
+"w": "vivo.",
+"t0": 429.78,
+"t1": 430.28,
+"b": 2,
+"s": 27
+},
+{
+"w": "Ahora",
+"t0": 430.76,
+"t1": 431.16,
+"b": 3,
+"s": 0
+},
+{
+"w": "sí,",
+"t0": 431.16,
+"t1": 431.64,
+"b": 3,
+"s": 0
+},
+{
+"w": "lo",
+"t0": 431.64,
+"t1": 431.88,
+"b": 3,
+"s": 0
+},
+{
+"w": "más",
+"t0": 431.88,
+"t1": 432.04,
+"b": 3,
+"s": 0
+},
+{
+"w": "extraño",
+"t0": 432.04,
+"t1": 432.6,
+"b": 3,
+"s": 0
+},
+{
+"w": "de",
+"t0": 432.6,
+"t1": 432.76,
+"b": 3,
+"s": 0
+},
+{
+"w": "todo.",
+"t0": 432.76,
+"t1": 433.08,
+"b": 3,
+"s": 0
+},
+{
+"w": "Lo",
+"t0": 433.08,
+"t1": 433.24,
+"b": 3,
+"s": 0
+},
+{
+"w": "que",
+"t0": 433.24,
+"t1": 433.4,
+"b": 3,
+"s": 0
+},
+{
+"w": "te",
+"t0": 433.4,
+"t1": 433.56,
+"b": 3,
+"s": 0
+},
+{
+"w": "prometí",
+"t0": 433.56,
+"t1": 434.04,
+"b": 3,
+"s": 0
+},
+{
+"w": "al",
+"t0": 434.04,
+"t1": 434.2,
+"b": 3,
+"s": 0
+},
+{
+"w": "principio.",
+"t0": 434.2,
+"t1": 435.16,
+"b": 3,
+"s": 0
+},
+{
+"w": "En",
+"t0": 435.16,
+"t1": 435.4,
+"b": 3,
+"s": 1
+},
+{
+"w": "dos",
+"t0": 435.4,
+"t1": 435.624,
+"b": 3,
+"s": 1
+},
+{
+"w": "mil",
+"t0": 435.624,
+"t1": 435.848,
+"b": 3,
+"s": 1
+},
+{
+"w": "veintiuno,",
+"t0": 435.848,
+"t1": 436.52,
+"b": 3,
+"s": 1
+},
+{
+"w": "unos",
+"t0": 436.52,
+"t1": 436.76,
+"b": 3,
+"s": 1
+},
+{
+"w": "investigadores",
+"t0": 436.76,
+"t1": 437.48,
+"b": 3,
+"s": 1
+},
+{
+"w": "tomaron",
+"t0": 437.48,
+"t1": 437.88,
+"b": 3,
+"s": 1
+},
+{
+"w": "células",
+"t0": 437.88,
+"t1": 438.2,
+"b": 3,
+"s": 1
+},
+{
+"w": "de",
+"t0": 438.2,
+"t1": 438.28,
+"b": 3,
+"s": 1
+},
+{
+"w": "piel",
+"t0": 438.28,
+"t1": 438.6,
+"b": 3,
+"s": 1
+},
+{
+"w": "de",
+"t0": 438.6,
+"t1": 438.84,
+"b": 3,
+"s": 1
+},
+{
+"w": "rana",
+"t0": 438.84,
+"t1": 439.16,
+"b": 3,
+"s": 1
+},
+{
+"w": "y",
+"t0": 439.16,
+"t1": 439.32,
+"b": 3,
+"s": 1
+},
+{
+"w": "las",
+"t0": 439.32,
+"t1": 439.48,
+"b": 3,
+"s": 1
+},
+{
+"w": "mantuvieron",
+"t0": 439.48,
+"t1": 440.04,
+"b": 3,
+"s": 1
+},
+{
+"w": "vivas",
+"t0": 440.04,
+"t1": 440.36,
+"b": 3,
+"s": 1
+},
+{
+"w": "en",
+"t0": 440.36,
+"t1": 440.52,
+"b": 3,
+"s": 1
+},
+{
+"w": "el",
+"t0": 440.52,
+"t1": 440.6,
+"b": 3,
+"s": 1
+},
+{
+"w": "laboratorio.",
+"t0": 440.6,
+"t1": 441.56,
+"b": 3,
+"s": 1
+},
+{
+"w": "Y",
+"t0": 441.56,
+"t1": 441.8,
+"b": 3,
+"s": 2
+},
+{
+"w": "esas",
+"t0": 441.8,
+"t1": 442.04,
+"b": 3,
+"s": 2
+},
+{
+"w": "células,",
+"t0": 442.04,
+"t1": 442.68,
+"b": 3,
+"s": 2
+},
+{
+"w": "en",
+"t0": 442.68,
+"t1": 442.84,
+"b": 3,
+"s": 2
+},
+{
+"w": "lugar",
+"t0": 442.84,
+"t1": 443.08,
+"b": 3,
+"s": 2
+},
+{
+"w": "de",
+"t0": 443.08,
+"t1": 443.24,
+"b": 3,
+"s": 2
+},
+{
+"w": "morir,",
+"t0": 443.24,
+"t1": 443.72,
+"b": 3,
+"s": 2
+},
+{
+"w": "se",
+"t0": 443.72,
+"t1": 443.88,
+"b": 3,
+"s": 2
+},
+{
+"w": "reorganizaron",
+"t0": 443.88,
+"t1": 444.68,
+"b": 3,
+"s": 2
+},
+{
+"w": "solas",
+"t0": 444.68,
+"t1": 445.08,
+"b": 3,
+"s": 2
+},
+{
+"w": "en",
+"t0": 445.08,
+"t1": 445.24,
+"b": 3,
+"s": 2
+},
+{
+"w": "un",
+"t0": 445.24,
+"t1": 445.4,
+"b": 3,
+"s": 2
+},
+{
+"w": "pequeño",
+"t0": 445.4,
+"t1": 445.8,
+"b": 3,
+"s": 2
+},
+{
+"w": "ser",
+"t0": 445.8,
+"t1": 446.04,
+"b": 3,
+"s": 2
+},
+{
+"w": "nuevo.",
+"t0": 446.04,
+"t1": 446.76,
+"b": 3,
+"s": 2
+},
+{
+"w": "Estaban",
+"t0": 446.76,
+"t1": 447.16,
+"b": 3,
+"s": 3
+},
+{
+"w": "separadas",
+"t0": 447.16,
+"t1": 447.72,
+"b": 3,
+"s": 3
+},
+{
+"w": "del",
+"t0": 447.72,
+"t1": 447.88,
+"b": 3,
+"s": 3
+},
+{
+"w": "cuerpo",
+"t0": 447.88,
+"t1": 448.2,
+"b": 3,
+"s": 3
+},
+{
+"w": "que",
+"t0": 448.2,
+"t1": 448.28,
+"b": 3,
+"s": 3
+},
+{
+"w": "las",
+"t0": 448.28,
+"t1": 448.52,
+"b": 3,
+"s": 3
+},
+{
+"w": "formó.",
+"t0": 448.52,
+"t1": 448.92,
+"b": 3,
+"s": 3
+},
+{
+"w": "Y",
+"t0": 448.92,
+"t1": 449.08,
+"b": 3,
+"s": 3
+},
+{
+"w": "aun",
+"t0": 449.08,
+"t1": 449.32,
+"b": 3,
+"s": 3
+},
+{
+"w": "así,",
+"t0": 449.32,
+"t1": 449.95,
+"b": 3,
+"s": 3
+},
+{
+"w": "encontraron",
+"t0": 449.95,
+"t1": 450.75,
+"b": 3,
+"s": 3
+},
+{
+"w": "otra",
+"t0": 450.75,
+"t1": 451.07,
+"b": 3,
+"s": 3
+},
+{
+"w": "forma",
+"t0": 451.07,
+"t1": 451.23,
+"b": 3,
+"s": 3
+},
+{
+"w": "de",
+"t0": 451.23,
+"t1": 451.39,
+"b": 3,
+"s": 3
+},
+{
+"w": "seguir",
+"t0": 451.39,
+"t1": 451.79,
+"b": 3,
+"s": 3
+},
+{
+"w": "vivas.",
+"t0": 451.79,
+"t1": 452.51,
+"b": 3,
+"s": 3
+},
+{
+"w": "Lo",
+"t0": 452.51,
+"t1": 452.67,
+"b": 3,
+"s": 4
+},
+{
+"w": "llamaron",
+"t0": 452.67,
+"t1": 453.31,
+"b": 3,
+"s": 4
+},
+{
+"w": "xenobot.",
+"t0": 453.31,
+"t1": 454.27,
+"b": 3,
+"s": 4
+},
+{
+"w": "Y",
+"t0": 454.27,
+"t1": 454.43,
+"b": 3,
+"s": 4
+},
+{
+"w": "usaba",
+"t0": 454.43,
+"t1": 454.83,
+"b": 3,
+"s": 4
+},
+{
+"w": "sus",
+"t0": 454.83,
+"t1": 454.99,
+"b": 3,
+"s": 4
+},
+{
+"w": "pelitos",
+"t0": 454.99,
+"t1": 455.47,
+"b": 3,
+"s": 4
+},
+{
+"w": "microscópicos,",
+"t0": 455.47,
+"t1": 456.27,
+"b": 3,
+"s": 4
+},
+{
+"w": "los",
+"t0": 456.27,
+"t1": 456.43,
+"b": 3,
+"s": 4
+},
+{
+"w": "cilios,",
+"t0": 456.43,
+"t1": 457.07,
+"b": 3,
+"s": 4
+},
+{
+"w": "para",
+"t0": 457.07,
+"t1": 457.23,
+"b": 3,
+"s": 4
+},
+{
+"w": "moverse.",
+"t0": 457.23,
+"t1": 457.95,
+"b": 3,
+"s": 4
+},
+{
+"w": "Esos",
+"t0": 457.95,
+"t1": 458.27,
+"b": 3,
+"s": 5
+},
+{
+"w": "cilios",
+"t0": 458.27,
+"t1": 458.75,
+"b": 3,
+"s": 5
+},
+{
+"w": "normalmente",
+"t0": 458.75,
+"t1": 459.23,
+"b": 3,
+"s": 5
+},
+{
+"w": "sirven",
+"t0": 459.23,
+"t1": 459.55,
+"b": 3,
+"s": 5
+},
+{
+"w": "para",
+"t0": 459.55,
+"t1": 459.71,
+"b": 3,
+"s": 5
+},
+{
+"w": "mover",
+"t0": 459.71,
+"t1": 460.19,
+"b": 3,
+"s": 5
+},
+{
+"w": "moco.",
+"t0": 460.19,
+"t1": 460.75,
+"b": 3,
+"s": 5
+},
+{
+"w": "Ahora",
+"t0": 460.75,
+"t1": 461.31,
+"b": 3,
+"s": 5
+},
+{
+"w": "servían",
+"t0": 461.31,
+"t1": 461.79,
+"b": 3,
+"s": 5
+},
+{
+"w": "para",
+"t0": 461.79,
+"t1": 462.03,
+"b": 3,
+"s": 5
+},
+{
+"w": "nadar.",
+"t0": 462.03,
+"t1": 462.67,
+"b": 3,
+"s": 5
+},
+{
+"w": "Además,",
+"t0": 462.67,
+"t1": 463.15,
+"b": 3,
+"s": 6
+},
+{
+"w": "podían",
+"t0": 463.15,
+"t1": 463.55,
+"b": 3,
+"s": 6
+},
+{
+"w": "recoger",
+"t0": 463.55,
+"t1": 464.03,
+"b": 3,
+"s": 6
+},
+{
+"w": "pequeñas",
+"t0": 464.03,
+"t1": 464.43,
+"b": 3,
+"s": 6
+},
+{
+"w": "partículas",
+"t0": 464.43,
+"t1": 464.99,
+"b": 3,
+"s": 6
+},
+{
+"w": "a",
+"t0": 464.99,
+"t1": 465.07,
+"b": 3,
+"s": 6
+},
+{
+"w": "su",
+"t0": 465.07,
+"t1": 465.23,
+"b": 3,
+"s": 6
+},
+{
+"w": "alrededor",
+"t0": 465.23,
+"t1": 465.79,
+"b": 3,
+"s": 6
+},
+{
+"w": "y",
+"t0": 465.79,
+"t1": 465.95,
+"b": 3,
+"s": 6
+},
+{
+"w": "curarse",
+"t0": 465.95,
+"t1": 466.51,
+"b": 3,
+"s": 6
+},
+{
+"w": "solos",
+"t0": 466.51,
+"t1": 466.75,
+"b": 3,
+"s": 6
+},
+{
+"w": "si",
+"t0": 466.75,
+"t1": 466.91,
+"b": 3,
+"s": 6
+},
+{
+"w": "se",
+"t0": 466.91,
+"t1": 466.99,
+"b": 3,
+"s": 6
+},
+{
+"w": "dañaban.",
+"t0": 466.99,
+"t1": 467.87,
+"b": 3,
+"s": 6
+},
+{
+"w": "También",
+"t0": 467.87,
+"t1": 468.19,
+"b": 3,
+"s": 7
+},
+{
+"w": "podían",
+"t0": 468.19,
+"t1": 468.51,
+"b": 3,
+"s": 7
+},
+{
+"w": "guardar",
+"t0": 468.51,
+"t1": 468.99,
+"b": 3,
+"s": 7
+},
+{
+"w": "información",
+"t0": 468.99,
+"t1": 469.39,
+"b": 3,
+"s": 7
+},
+{
+"w": "y",
+"t0": 469.39,
+"t1": 469.55,
+"b": 3,
+"s": 7
+},
+{
+"w": "controlar",
+"t0": 469.55,
+"t1": 470.42,
+"b": 3,
+"s": 7
+},
+{
+"w": "cuántas",
+"t0": 470.42,
+"t1": 470.74,
+"b": 3,
+"s": 7
+},
+{
+"w": "copias",
+"t0": 470.74,
+"t1": 471.14,
+"b": 3,
+"s": 7
+},
+{
+"w": "hacían",
+"t0": 471.14,
+"t1": 471.46,
+"b": 3,
+"s": 7
+},
+{
+"w": "de",
+"t0": 471.46,
+"t1": 471.54,
+"b": 3,
+"s": 7
+},
+{
+"w": "sí",
+"t0": 471.54,
+"t1": 471.7,
+"b": 3,
+"s": 7
+},
+{
+"w": "mismos.",
+"t0": 471.7,
+"t1": 472.34,
+"b": 3,
+"s": 7
+},
+{
+"w": "Después",
+"t0": 472.34,
+"t1": 472.82,
+"b": 3,
+"s": 8
+},
+{
+"w": "se",
+"t0": 472.82,
+"t1": 473.06,
+"b": 3,
+"s": 8
+},
+{
+"w": "hizo",
+"t0": 473.06,
+"t1": 473.38,
+"b": 3,
+"s": 8
+},
+{
+"w": "algo",
+"t0": 473.38,
+"t1": 473.54,
+"b": 3,
+"s": 8
+},
+{
+"w": "parecido",
+"t0": 473.54,
+"t1": 473.94,
+"b": 3,
+"s": 8
+},
+{
+"w": "con",
+"t0": 473.94,
+"t1": 474.1,
+"b": 3,
+"s": 8
+},
+{
+"w": "células",
+"t0": 474.1,
+"t1": 474.5,
+"b": 3,
+"s": 8
+},
+{
+"w": "del",
+"t0": 474.5,
+"t1": 474.66,
+"b": 3,
+"s": 8
+},
+{
+"w": "pulmón",
+"t0": 474.66,
+"t1": 475.06,
+"b": 3,
+"s": 8
+},
+{
+"w": "humano.",
+"t0": 475.06,
+"t1": 475.54,
+"b": 3,
+"s": 8
+},
+{
+"w": "Las",
+"t0": 475.54,
+"t1": 475.7,
+"b": 3,
+"s": 8
+},
+{
+"w": "llamaron",
+"t0": 475.7,
+"t1": 476.18,
+"b": 3,
+"s": 8
+},
+{
+"w": "antrobots.",
+"t0": 476.18,
+"t1": 477.18,
+"b": 3,
+"s": 8
+},
+{
+"w": "Pueden",
+"t0": 477.38,
+"t1": 477.78,
+"b": 3,
+"s": 9
+},
+{
+"w": "moverse,",
+"t0": 477.78,
+"t1": 478.42,
+"b": 3,
+"s": 9
+},
+{
+"w": "repararse",
+"t0": 478.42,
+"t1": 479.06,
+"b": 3,
+"s": 9
+},
+{
+"w": "a",
+"t0": 479.06,
+"t1": 479.22,
+"b": 3,
+"s": 9
+},
+{
+"w": "sí",
+"t0": 479.22,
+"t1": 479.38,
+"b": 3,
+"s": 9
+},
+{
+"w": "mismos,",
+"t0": 479.38,
+"t1": 479.86,
+"b": 3,
+"s": 9
+},
+{
+"w": "y",
+"t0": 479.86,
+"t1": 480.02,
+"b": 3,
+"s": 9
+},
+{
+"w": "hasta",
+"t0": 480.02,
+"t1": 480.26,
+"b": 3,
+"s": 9
+},
+{
+"w": "ayudar",
+"t0": 480.26,
+"t1": 480.66,
+"b": 3,
+"s": 9
+},
+{
+"w": "a",
+"t0": 480.66,
+"t1": 480.82,
+"b": 3,
+"s": 9
+},
+{
+"w": "reparar",
+"t0": 480.82,
+"t1": 481.22,
+"b": 3,
+"s": 9
+},
+{
+"w": "neuronas",
+"t0": 481.22,
+"t1": 481.7,
+"b": 3,
+"s": 9
+},
+{
+"w": "que",
+"t0": 481.7,
+"t1": 481.86,
+"b": 3,
+"s": 9
+},
+{
+"w": "tienen",
+"t0": 481.86,
+"t1": 482.18,
+"b": 3,
+"s": 9
+},
+{
+"w": "cerca.",
+"t0": 482.18,
+"t1": 482.9,
+"b": 3,
+"s": 9
+},
+{
+"w": "Peter",
+"t0": 482.9,
+"t1": 483.38,
+"b": 3,
+"s": 10
+},
+{
+"w": "Noble",
+"t0": 483.38,
+"t1": 483.86,
+"b": 3,
+"s": 10
+},
+{
+"w": "y",
+"t0": 483.86,
+"t1": 483.94,
+"b": 3,
+"s": 10
+},
+{
+"w": "Alex",
+"t0": 483.94,
+"t1": 484.26,
+"b": 3,
+"s": 10
+},
+{
+"w": "Pozhitkov,",
+"t0": 484.26,
+"t1": 485.06,
+"b": 3,
+"s": 10
+},
+{
+"w": "los",
+"t0": 485.06,
+"t1": 485.14,
+"b": 3,
+"s": 10
+},
+{
+"w": "mismos",
+"t0": 485.14,
+"t1": 485.38,
+"b": 3,
+"s": 10
+},
+{
+"w": "científicos",
+"t0": 485.38,
+"t1": 485.86,
+"b": 3,
+"s": 10
+},
+{
+"w": "de",
+"t0": 485.86,
+"t1": 485.94,
+"b": 3,
+"s": 10
+},
+{
+"w": "los",
+"t0": 485.94,
+"t1": 486.1,
+"b": 3,
+"s": 10
+},
+{
+"w": "genes,",
+"t0": 486.1,
+"t1": 486.74,
+"b": 3,
+"s": 10
+},
+{
+"w": "lo",
+"t0": 486.74,
+"t1": 486.82,
+"b": 3,
+"s": 10
+},
+{
+"w": "llamaron",
+"t0": 486.82,
+"t1": 487.38,
+"b": 3,
+"s": 10
+},
+{
+"w": "un",
+"t0": 487.38,
+"t1": 487.7,
+"b": 3,
+"s": 10
+},
+{
+"w": "tercer",
+"t0": 487.7,
+"t1": 488.26,
+"b": 3,
+"s": 10
+},
+{
+"w": "estado.",
+"t0": 488.26,
+"t1": 488.9,
+"b": 3,
+"s": 10
+},
+{
+"w": "Ni",
+"t0": 488.9,
+"t1": 489.14,
+"b": 3,
+"s": 11
+},
+{
+"w": "vida,",
+"t0": 489.14,
+"t1": 489.91,
+"b": 3,
+"s": 11
+},
+{
+"w": "ni",
+"t0": 489.91,
+"t1": 490.23,
+"b": 3,
+"s": 11
+},
+{
+"w": "muerte.",
+"t0": 490.23,
+"t1": 490.87,
+"b": 3,
+"s": 11
+},
+{
+"w": "Algo",
+"t0": 490.87,
+"t1": 491.19,
+"b": 3,
+"s": 11
+},
+{
+"w": "en",
+"t0": 491.19,
+"t1": 491.35,
+"b": 3,
+"s": 11
+},
+{
+"w": "medio",
+"t0": 491.35,
+"t1": 491.83,
+"b": 3,
+"s": 11
+},
+{
+"w": "que",
+"t0": 491.83,
+"t1": 491.99,
+"b": 3,
+"s": 11
+},
+{
+"w": "todavía",
+"t0": 491.99,
+"t1": 492.39,
+"b": 3,
+"s": 11
+},
+{
+"w": "no",
+"t0": 492.39,
+"t1": 492.55,
+"b": 3,
+"s": 11
+},
+{
+"w": "entendemos.",
+"t0": 492.55,
+"t1": 493.51,
+"b": 3,
+"s": 11
+},
+{
+"w": "Eso",
+"t0": 493.51,
+"t1": 493.91,
+"b": 3,
+"s": 12
+},
+{
+"w": "sí:",
+"t0": 493.91,
+"t1": 494.23,
+"b": 3,
+"s": 12
+},
+{
+"w": "solo",
+"t0": 494.23,
+"t1": 494.55,
+"b": 3,
+"s": 12
+},
+{
+"w": "pasa",
+"t0": 494.55,
+"t1": 494.79,
+"b": 3,
+"s": 12
+},
+{
+"w": "en",
+"t0": 494.79,
+"t1": 494.87,
+"b": 3,
+"s": 12
+},
+{
+"w": "el",
+"t0": 494.87,
+"t1": 494.95,
+"b": 3,
+"s": 12
+},
+{
+"w": "laboratorio,",
+"t0": 494.95,
+"t1": 495.59,
+"b": 3,
+"s": 12
+},
+{
+"w": "cuando",
+"t0": 495.59,
+"t1": 495.83,
+"b": 3,
+"s": 12
+},
+{
+"w": "las",
+"t0": 495.83,
+"t1": 495.91,
+"b": 3,
+"s": 12
+},
+{
+"w": "células",
+"t0": 495.91,
+"t1": 496.31,
+"b": 3,
+"s": 12
+},
+{
+"w": "reciben",
+"t0": 496.31,
+"t1": 496.71,
+"b": 3,
+"s": 12
+},
+{
+"w": "nutrientes,",
+"t0": 496.71,
+"t1": 497.43,
+"b": 3,
+"s": 12
+},
+{
+"w": "oxígeno",
+"t0": 497.43,
+"t1": 498.07,
+"b": 3,
+"s": 12
+},
+{
+"w": "y",
+"t0": 498.07,
+"t1": 498.15,
+"b": 3,
+"s": 12
+},
+{
+"w": "las",
+"t0": 498.15,
+"t1": 498.31,
+"b": 3,
+"s": 12
+},
+{
+"w": "señales",
+"t0": 498.31,
+"t1": 498.79,
+"b": 3,
+"s": 12
+},
+{
+"w": "correctas.",
+"t0": 498.79,
+"t1": 499.67,
+"b": 3,
+"s": 12
+},
+{
+"w": "Algunos",
+"t0": 499.67,
+"t1": 500.07,
+"b": 3,
+"s": 13
+},
+{
+"w": "científicos",
+"t0": 500.07,
+"t1": 500.63,
+"b": 3,
+"s": 13
+},
+{
+"w": "creen",
+"t0": 500.63,
+"t1": 500.87,
+"b": 3,
+"s": 13
+},
+{
+"w": "que",
+"t0": 500.87,
+"t1": 501.11,
+"b": 3,
+"s": 13
+},
+{
+"w": "algún",
+"t0": 501.11,
+"t1": 501.35,
+"b": 3,
+"s": 13
+},
+{
+"w": "día",
+"t0": 501.35,
+"t1": 501.59,
+"b": 3,
+"s": 13
+},
+{
+"w": "estas",
+"t0": 501.59,
+"t1": 501.83,
+"b": 3,
+"s": 13
+},
+{
+"w": "células",
+"t0": 501.83,
+"t1": 502.23,
+"b": 3,
+"s": 13
+},
+{
+"w": "podrían",
+"t0": 502.23,
+"t1": 502.63,
+"b": 3,
+"s": 13
+},
+{
+"w": "llevar",
+"t0": 502.63,
+"t1": 502.95,
+"b": 3,
+"s": 13
+},
+{
+"w": "medicamentos",
+"t0": 502.95,
+"t1": 503.59,
+"b": 3,
+"s": 13
+},
+{
+"w": "justo",
+"t0": 503.59,
+"t1": 503.91,
+"b": 3,
+"s": 13
+},
+{
+"w": "a",
+"t0": 503.91,
+"t1": 503.99,
+"b": 3,
+"s": 13
+},
+{
+"w": "donde",
+"t0": 503.99,
+"t1": 504.31,
+"b": 3,
+"s": 13
+},
+{
+"w": "hacen",
+"t0": 504.31,
+"t1": 504.63,
+"b": 3,
+"s": 13
+},
+{
+"w": "falta.",
+"t0": 504.63,
+"t1": 505.26,
+"b": 3,
+"s": 13
+},
+{
+"w": "Así",
+"t0": 505.26,
+"t1": 505.66,
+"b": 3,
+"s": 14
+},
+{
+"w": "que",
+"t0": 505.66,
+"t1": 505.98,
+"b": 3,
+"s": 14
+},
+{
+"w": "la",
+"t0": 505.98,
+"t1": 506.14,
+"b": 3,
+"s": 14
+},
+{
+"w": "muerte",
+"t0": 506.14,
+"t1": 506.46,
+"b": 3,
+"s": 14
+},
+{
+"w": "no",
+"t0": 506.46,
+"t1": 506.62,
+"b": 3,
+"s": 14
+},
+{
+"w": "es",
+"t0": 506.62,
+"t1": 506.78,
+"b": 3,
+"s": 14
+},
+{
+"w": "un",
+"t0": 506.78,
+"t1": 506.94,
+"b": 3,
+"s": 14
+},
+{
+"w": "interruptor.",
+"t0": 506.94,
+"t1": 507.82,
+"b": 3,
+"s": 14
+},
+{
+"w": "Es",
+"t0": 507.82,
+"t1": 507.98,
+"b": 3,
+"s": 14
+},
+{
+"w": "un",
+"t0": 507.98,
+"t1": 508.14,
+"b": 3,
+"s": 14
+},
+{
+"w": "apagado",
+"t0": 508.14,
+"t1": 508.78,
+"b": 3,
+"s": 14
+},
+{
+"w": "lento,",
+"t0": 508.78,
+"t1": 509.42,
+"b": 3,
+"s": 14
+},
+{
+"w": "en",
+"t0": 509.42,
+"t1": 509.58,
+"b": 3,
+"s": 14
+},
+{
+"w": "orden,",
+"t0": 509.58,
+"t1": 510.22,
+"b": 3,
+"s": 14
+},
+{
+"w": "órgano",
+"t0": 510.22,
+"t1": 510.78,
+"b": 3,
+"s": 14
+},
+{
+"w": "por",
+"t0": 510.78,
+"t1": 510.94,
+"b": 3,
+"s": 14
+},
+{
+"w": "órgano.",
+"t0": 510.94,
+"t1": 511.94,
+"b": 3,
+"s": 14
+},
+{
+"w": "La",
+"t0": 512.54,
+"t1": 512.78,
+"b": 3,
+"s": 15
+},
+{
+"w": "próxima",
+"t0": 512.78,
+"t1": 513.18,
+"b": 3,
+"s": 15
+},
+{
+"w": "vez",
+"t0": 513.18,
+"t1": 513.26,
+"b": 3,
+"s": 15
+},
+{
+"w": "que",
+"t0": 513.26,
+"t1": 513.42,
+"b": 3,
+"s": 15
+},
+{
+"w": "pienses",
+"t0": 513.42,
+"t1": 513.82,
+"b": 3,
+"s": 15
+},
+{
+"w": "en",
+"t0": 513.82,
+"t1": 513.9,
+"b": 3,
+"s": 15
+},
+{
+"w": "la",
+"t0": 513.9,
+"t1": 514.06,
+"b": 3,
+"s": 15
+},
+{
+"w": "muerte,",
+"t0": 514.06,
+"t1": 514.46,
+"b": 3,
+"s": 15
+},
+{
+"w": "recuerda",
+"t0": 514.46,
+"t1": 515.02,
+"b": 3,
+"s": 15
+},
+{
+"w": "esto:",
+"t0": 515.02,
+"t1": 515.5,
+"b": 3,
+"s": 15
+},
+{
+"w": "tu",
+"t0": 515.5,
+"t1": 515.66,
+"b": 3,
+"s": 15
+},
+{
+"w": "cuerpo",
+"t0": 515.66,
+"t1": 515.98,
+"b": 3,
+"s": 15
+},
+{
+"w": "no",
+"t0": 515.98,
+"t1": 516.22,
+"b": 3,
+"s": 15
+},
+{
+"w": "se",
+"t0": 516.22,
+"t1": 516.46,
+"b": 3,
+"s": 15
+},
+{
+"w": "rinde",
+"t0": 516.46,
+"t1": 516.86,
+"b": 3,
+"s": 15
+},
+{
+"w": "de",
+"t0": 516.86,
+"t1": 517.02,
+"b": 3,
+"s": 15
+},
+{
+"w": "golpe.",
+"t0": 517.02,
+"t1": 517.66,
+"b": 3,
+"s": 15
+},
+{
+"w": "Primero",
+"t0": 517.66,
+"t1": 518.06,
+"b": 3,
+"s": 16
+},
+{
+"w": "el",
+"t0": 518.06,
+"t1": 518.22,
+"b": 3,
+"s": 16
+},
+{
+"w": "cerebro,",
+"t0": 518.22,
+"t1": 518.78,
+"b": 3,
+"s": 16
+},
+{
+"w": "en",
+"t0": 518.78,
+"t1": 518.94,
+"b": 3,
+"s": 16
+},
+{
+"w": "minutos.",
+"t0": 518.94,
+"t1": 519.58,
+"b": 3,
+"s": 16
+},
+{
+"w": "Luego",
+"t0": 519.58,
+"t1": 519.98,
+"b": 3,
+"s": 16
+},
+{
+"w": "el",
+"t0": 519.98,
+"t1": 520.06,
+"b": 3,
+"s": 16
+},
+{
+"w": "corazón",
+"t0": 520.06,
+"t1": 520.54,
+"b": 3,
+"s": 16
+},
+{
+"w": "y",
+"t0": 520.54,
+"t1": 520.7,
+"b": 3,
+"s": 16
+},
+{
+"w": "los",
+"t0": 520.7,
+"t1": 520.78,
+"b": 3,
+"s": 16
+},
+{
+"w": "pulmones.",
+"t0": 520.78,
+"t1": 521.58,
+"b": 3,
+"s": 16
+},
+{
+"w": "Al",
+"t0": 521.58,
+"t1": 521.82,
+"b": 3,
+"s": 16
+},
+{
+"w": "final,",
+"t0": 521.82,
+"t1": 522.22,
+"b": 3,
+"s": 16
+},
+{
+"w": "los",
+"t0": 522.22,
+"t1": 522.38,
+"b": 3,
+"s": 16
+},
+{
+"w": "riñones,",
+"t0": 522.38,
+"t1": 523.1,
+"b": 3,
+"s": 16
+},
+{
+"w": "la",
+"t0": 523.1,
+"t1": 523.26,
+"b": 3,
+"s": 16
+},
+{
+"w": "córnea",
+"t0": 523.26,
+"t1": 523.82,
+"b": 3,
+"s": 16
+},
+{
+"w": "y",
+"t0": 523.82,
+"t1": 523.98,
+"b": 3,
+"s": 16
+},
+{
+"w": "la",
+"t0": 523.98,
+"t1": 524.14,
+"b": 3,
+"s": 16
+},
+{
+"w": "piel.",
+"t0": 524.14,
+"t1": 524.7,
+"b": 3,
+"s": 16
+},
+{
+"w": "Y",
+"t0": 524.7,
+"t1": 524.86,
+"b": 3,
+"s": 17
+},
+{
+"w": "en",
+"t0": 524.86,
+"t1": 525.1,
+"b": 3,
+"s": 17
+},
+{
+"w": "ese",
+"t0": 525.1,
+"t1": 525.34,
+"b": 3,
+"s": 17
+},
+{
+"w": "tiempo,",
+"t0": 525.34,
+"t1": 525.66,
+"b": 3,
+"s": 17
+},
+{
+"w": "tu",
+"t0": 525.66,
+"t1": 525.82,
+"b": 3,
+"s": 17
+},
+{
+"w": "cuerpo",
+"t0": 525.82,
+"t1": 526.14,
+"b": 3,
+"s": 17
+},
+{
+"w": "todavía",
+"t0": 526.14,
+"t1": 526.62,
+"b": 3,
+"s": 17
+},
+{
+"w": "puede",
+"t0": 526.62,
+"t1": 526.94,
+"b": 3,
+"s": 17
+},
+{
+"w": "hacer",
+"t0": 526.94,
+"t1": 527.26,
+"b": 3,
+"s": 17
+},
+{
+"w": "algo",
+"t0": 527.26,
+"t1": 527.5,
+"b": 3,
+"s": 17
+},
+{
+"w": "enorme:",
+"t0": 527.5,
+"t1": 528.3,
+"b": 3,
+"s": 17
+},
+{
+"w": "ayudar",
+"t0": 528.3,
+"t1": 528.86,
+"b": 3,
+"s": 17
+},
+{
+"w": "a",
+"t0": 528.86,
+"t1": 529.02,
+"b": 3,
+"s": 17
+},
+{
+"w": "otras",
+"t0": 529.02,
+"t1": 529.42,
+"b": 3,
+"s": 17
+},
+{
+"w": "personas.",
+"t0": 529.42,
+"t1": 530.21,
+"b": 3,
+"s": 17
+},
+{
+"w": "Por",
+"t0": 530.21,
+"t1": 530.53,
+"b": 3,
+"s": 18
+},
+{
+"w": "eso",
+"t0": 530.53,
+"t1": 530.69,
+"b": 3,
+"s": 18
+},
+{
+"w": "existe",
+"t0": 530.69,
+"t1": 531.09,
+"b": 3,
+"s": 18
+},
+{
+"w": "la",
+"t0": 531.09,
+"t1": 531.25,
+"b": 3,
+"s": 18
+},
+{
+"w": "donación",
+"t0": 531.25,
+"t1": 531.65,
+"b": 3,
+"s": 18
+},
+{
+"w": "de",
+"t0": 531.65,
+"t1": 531.73,
+"b": 3,
+"s": 18
+},
+{
+"w": "órganos.",
+"t0": 531.73,
+"t1": 532.45,
+"b": 3,
+"s": 18
+},
+{
+"w": "Porque",
+"t0": 532.45,
+"t1": 532.69,
+"b": 3,
+"s": 18
+},
+{
+"w": "partes",
+"t0": 532.69,
+"t1": 532.93,
+"b": 3,
+"s": 18
+},
+{
+"w": "de",
+"t0": 532.93,
+"t1": 533.17,
+"b": 3,
+"s": 18
+},
+{
+"w": "ti",
+"t0": 533.17,
+"t1": 533.33,
+"b": 3,
+"s": 18
+},
+{
+"w": "siguen",
+"t0": 533.33,
+"t1": 533.81,
+"b": 3,
+"s": 18
+},
+{
+"w": "vivas",
+"t0": 533.81,
+"t1": 534.29,
+"b": 3,
+"s": 18
+},
+{
+"w": "cuando",
+"t0": 534.29,
+"t1": 534.61,
+"b": 3,
+"s": 18
+},
+{
+"w": "tú",
+"t0": 534.61,
+"t1": 534.77,
+"b": 3,
+"s": 18
+},
+{
+"w": "ya",
+"t0": 534.77,
+"t1": 534.93,
+"b": 3,
+"s": 18
+},
+{
+"w": "no",
+"t0": 534.93,
+"t1": 535.17,
+"b": 3,
+"s": 18
+},
+{
+"w": "estás.",
+"t0": 535.17,
+"t1": 535.97,
+"b": 3,
+"s": 18
+},
+{
+"w": "Según",
+"t0": 535.97,
+"t1": 536.29,
+"b": 3,
+"s": 19
+},
+{
+"w": "la",
+"t0": 536.29,
+"t1": 536.45,
+"b": 3,
+"s": 19
+},
+{
+"w": "red",
+"t0": 536.45,
+"t1": 536.69,
+"b": 3,
+"s": 19
+},
+{
+"w": "de",
+"t0": 536.69,
+"t1": 536.85,
+"b": 3,
+"s": 19
+},
+{
+"w": "donación",
+"t0": 536.85,
+"t1": 537.25,
+"b": 3,
+"s": 19
+},
+{
+"w": "de",
+"t0": 537.25,
+"t1": 537.41,
+"b": 3,
+"s": 19
+},
+{
+"w": "Estados",
+"t0": 537.41,
+"t1": 537.73,
+"b": 3,
+"s": 19
+},
+{
+"w": "Unidos,",
+"t0": 537.73,
+"t1": 538.21,
+"b": 3,
+"s": 19
+},
+{
+"w": "un",
+"t0": 538.21,
+"t1": 538.37,
+"b": 3,
+"s": 19
+},
+{
+"w": "solo",
+"t0": 538.37,
+"t1": 538.61,
+"b": 3,
+"s": 19
+},
+{
+"w": "donante",
+"t0": 538.61,
+"t1": 539.09,
+"b": 3,
+"s": 19
+},
+{
+"w": "puede",
+"t0": 539.09,
+"t1": 539.33,
+"b": 3,
+"s": 19
+},
+{
+"w": "salvar",
+"t0": 539.33,
+"t1": 539.65,
+"b": 3,
+"s": 19
+},
+{
+"w": "hasta",
+"t0": 539.65,
+"t1": 539.89,
+"b": 3,
+"s": 19
+},
+{
+"w": "ocho",
+"t0": 539.89,
+"t1": 540.29,
+"b": 3,
+"s": 19
+},
+{
+"w": "vidas",
+"t0": 540.29,
+"t1": 540.61,
+"b": 3,
+"s": 19
+},
+{
+"w": "y",
+"t0": 540.61,
+"t1": 540.77,
+"b": 3,
+"s": 20
+},
+{
+"w": "mejorar",
+"t0": 540.77,
+"t1": 541.17,
+"b": 3,
+"s": 20
+},
+{
+"w": "la",
+"t0": 541.17,
+"t1": 541.33,
+"b": 3,
+"s": 20
+},
+{
+"w": "de",
+"t0": 541.33,
+"t1": 541.49,
+"b": 3,
+"s": 20
+},
+{
+"w": "más",
+"t0": 541.49,
+"t1": 541.65,
+"b": 3,
+"s": 20
+},
+{
+"w": "de",
+"t0": 541.65,
+"t1": 541.81,
+"b": 3,
+"s": 20
+},
+{
+"w": "setenta",
+"t0": 541.81,
+"t1": 542.241,
+"b": 3,
+"s": 20
+},
+{
+"w": "y",
+"t0": 542.241,
+"t1": 542.302,
+"b": 3,
+"s": 20
+},
+{
+"w": "cinco",
+"t0": 542.302,
+"t1": 542.61,
+"b": 3,
+"s": 20
+},
+{
+"w": "personas.",
+"t0": 542.61,
+"t1": 543.49,
+"b": 3,
+"s": 20
+},
+{
+"w": "Tu",
+"t0": 543.49,
+"t1": 543.81,
+"b": 3,
+"s": 21
+},
+{
+"w": "cuerpo",
+"t0": 543.81,
+"t1": 544.21,
+"b": 3,
+"s": 21
+},
+{
+"w": "trabaja",
+"t0": 544.21,
+"t1": 544.69,
+"b": 3,
+"s": 21
+},
+{
+"w": "para",
+"t0": 544.69,
+"t1": 544.93,
+"b": 3,
+"s": 21
+},
+{
+"w": "ti",
+"t0": 544.93,
+"t1": 545.17,
+"b": 3,
+"s": 21
+},
+{
+"w": "toda",
+"t0": 545.17,
+"t1": 545.33,
+"b": 3,
+"s": 21
+},
+{
+"w": "la",
+"t0": 545.33,
+"t1": 545.57,
+"b": 3,
+"s": 21
+},
+{
+"w": "vida.",
+"t0": 545.57,
+"t1": 545.89,
+"b": 3,
+"s": 21
+},
+{
+"w": "Y,",
+"t0": 545.89,
+"t1": 546.13,
+"b": 3,
+"s": 21
+},
+{
+"w": "si",
+"t0": 546.13,
+"t1": 546.29,
+"b": 3,
+"s": 21
+},
+{
+"w": "tú",
+"t0": 546.29,
+"t1": 546.45,
+"b": 3,
+"s": 21
+},
+{
+"w": "quieres,",
+"t0": 546.45,
+"t1": 547.3,
+"b": 3,
+"s": 21
+},
+{
+"w": "puede",
+"t0": 547.3,
+"t1": 547.62,
+"b": 3,
+"s": 21
+},
+{
+"w": "seguir",
+"t0": 547.62,
+"t1": 547.86,
+"b": 3,
+"s": 21
+},
+{
+"w": "haciéndolo",
+"t0": 547.86,
+"t1": 548.34,
+"b": 3,
+"s": 21
+},
+{
+"w": "por",
+"t0": 548.34,
+"t1": 548.58,
+"b": 3,
+"s": 21
+},
+{
+"w": "otros.",
+"t0": 548.58,
+"t1": 549.14,
+"b": 3,
+"s": 21
+},
+{
+"w": "¿Qué",
+"t0": 549.14,
+"t1": 549.78,
+"b": 3,
+"s": 22
+},
+{
+"w": "parte",
+"t0": 549.78,
+"t1": 550.1,
+"b": 3,
+"s": 22
+},
+{
+"w": "de",
+"t0": 550.1,
+"t1": 550.34,
+"b": 3,
+"s": 22
+},
+{
+"w": "tu",
+"t0": 550.34,
+"t1": 550.5,
+"b": 3,
+"s": 22
+},
+{
+"w": "cuerpo",
+"t0": 550.5,
+"t1": 550.98,
+"b": 3,
+"s": 22
+},
+{
+"w": "quieres",
+"t0": 550.98,
+"t1": 551.38,
+"b": 3,
+"s": 22
+},
+{
+"w": "que",
+"t0": 551.38,
+"t1": 551.62,
+"b": 3,
+"s": 22
+},
+{
+"w": "sigamos",
+"t0": 551.62,
+"t1": 552.26,
+"b": 3,
+"s": 22
+},
+{
+"w": "por",
+"t0": 552.26,
+"t1": 552.42,
+"b": 3,
+"s": 22
+},
+{
+"w": "dentro",
+"t0": 552.42,
+"t1": 552.82,
+"b": 3,
+"s": 22
+},
+{
+"w": "en",
+"t0": 552.82,
+"t1": 553.06,
+"b": 3,
+"s": 22
+},
+{
+"w": "el",
+"t0": 553.06,
+"t1": 553.22,
+"b": 3,
+"s": 22
+},
+{
+"w": "próximo",
+"t0": 553.22,
+"t1": 553.86,
+"b": 3,
+"s": 22
+},
+{
+"w": "video?",
+"t0": 553.86,
+"t1": 554.5,
+"b": 3,
+"s": 22
+},
+{
+"w": "Escríbelo",
+"t0": 554.5,
+"t1": 555.3,
+"b": 3,
+"s": 22
+},
+{
+"w": "en",
+"t0": 555.3,
+"t1": 555.38,
+"b": 3,
+"s": 22
+},
+{
+"w": "los",
+"t0": 555.38,
+"t1": 555.54,
+"b": 3,
+"s": 22
+},
+{
+"w": "comentarios.",
+"t0": 555.54,
+"t1": 556.42,
+"b": 3,
+"s": 22
+},
+{
+"w": "Y",
+"t0": 556.42,
+"t1": 556.9,
+"b": 3,
+"s": 23
+},
+{
+"w": "si",
+"t0": 556.9,
+"t1": 557.14,
+"b": 3,
+"s": 23
+},
+{
+"w": "te",
+"t0": 557.14,
+"t1": 557.3,
+"b": 3,
+"s": 23
+},
+{
+"w": "gustó",
+"t0": 557.3,
+"t1": 557.86,
+"b": 3,
+"s": 23
+},
+{
+"w": "este",
+"t0": 557.86,
+"t1": 558.02,
+"b": 3,
+"s": 23
+},
+{
+"w": "viaje,",
+"t0": 558.02,
+"t1": 558.9,
+"b": 3,
+"s": 23
+},
+{
+"w": "suscríbete",
+"t0": 558.9,
+"t1": 559.78,
+"b": 3,
+"s": 23
+},
+{
+"w": "para",
+"t0": 559.78,
+"t1": 559.94,
+"b": 3,
+"s": 23
+},
+{
+"w": "el",
+"t0": 559.94,
+"t1": 560.1,
+"b": 3,
+"s": 23
+},
+{
+"w": "próximo",
+"t0": 560.1,
+"t1": 560.58,
+"b": 3,
+"s": 23
+},
+{
+"w": "recorrido",
+"t0": 560.58,
+"t1": 561.46,
+"b": 3,
+"s": 23
+},
+{
+"w": "por",
+"t0": 561.46,
+"t1": 561.62,
+"b": 3,
+"s": 23
+},
+{
+"w": "dentro",
+"t0": 561.62,
+"t1": 562.1,
+"b": 3,
+"s": 23
+},
+{
+"w": "de",
+"t0": 562.1,
+"t1": 562.26,
+"b": 3,
+"s": 23
+},
+{
+"w": "tu",
+"t0": 562.26,
+"t1": 562.42,
+"b": 3,
+"s": 23
+},
+{
+"w": "cuerpo.",
+"t0": 562.42,
+"t1": 562.92,
+"b": 3,
+"s": 23
+}
+]
+}
