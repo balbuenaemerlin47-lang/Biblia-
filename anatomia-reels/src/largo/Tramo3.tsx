@@ -30,7 +30,7 @@ const MasExtrano: React.FC<P> = ({t, k}) => (
 
 // ---- rana ----
 const verrugas = (x: number, y: number, z: number) => { let s = 0; for (let i = 0; i < 46; i++) { const d = V(azar(i) * 3.4 - 1.4, azar(i + 60) * 1.6 - 0.3, azar(i + 120) * 2.8 - 1.4); const r = 0.07 + 0.09 * azar(i + 9); s = Math.max(s, Math.exp(-(((x - d.x) ** 2 + (y - d.y) ** 2 + (z - d.z) ** 2) / (r * r)))); } return s; };
-const geoRana = () => unaVez('rana', () => pintar(new THREE.SphereGeometry(1, 260, 170), (p, c) => {
+const geoRana = () => unaVez('rana', () => pintar(new THREE.SphereGeometry(1, 300, 200), (p, c) => {
   const d = p.clone();
   const f = clamp(d.x); // morro
   p.set(d.x * (1.75 + 0.15 * f), d.y * (0.78 - 0.2 * f), d.z * (1.25 - 0.32 * f));
@@ -38,7 +38,7 @@ const geoRana = () => unaVez('rana', () => pintar(new THREE.SphereGeometry(1, 26
   const v = verrugas(p.x, p.y, p.z), n = ruido(p.x * 3, p.y * 3, p.z * 3);
   const arriba = clamp(d.y * 2.2 + 0.75);
   const cuenca = Math.exp(-((p.x - 0.72) ** 2 + (p.y - 0.42) ** 2 + (Math.abs(p.z) - 0.6) ** 2) / 0.13);
-  p.multiplyScalar(1 + 0.16 * cuenca + 0.075 * v * arriba - 0.045 * boca + 0.01 * ruido(p.x * 14, p.y * 14, p.z * 14) + 0.006 * Math.sin(p.x * 48) * Math.sin(p.z * 48 + p.y * 40));
+  p.multiplyScalar(1 + 0.16 * cuenca + 0.075 * v * arriba - 0.045 * boca + 0.01 * ruido(p.x * 14, p.y * 14, p.z * 14) + 0.0055 * Math.sin(p.x * 62 + 3 * ruido(p.x * 5, p.z * 5, p.y * 5)) * Math.sin(p.z * 58 + p.y * 52 + 3 * ruido(p.z * 5, p.x * 5, p.y * 4)));
   const mancha = clamp((ruido(p.x * 2.2 + 4, p.z * 2.4, p.y * 2) - 0.12) * 5);
   c.set('#d8cda0').lerp(new THREE.Color('#6f8a42'), arriba).lerp(new THREE.Color('#33401f'), 0.8 * mancha * arriba).lerp(new THREE.Color('#a5a868'), 0.5 * v * arriba);
   c.multiplyScalar((0.9 + 0.12 * n) * (1 - 0.65 * boca));
@@ -47,13 +47,13 @@ const Ojo: React.FC<{s: number; t: number}> = ({s, t}) => {
   const par = Math.exp(-(((t - 436.6) / 0.09) ** 2)); // parpadeo
   return (
     <group position={[0.78, 0.45, s * 0.66]} rotation={[0, s > 0 ? 0.75 : Math.PI - 0.75, 0]} scale={0.3}>
-      <mesh geometry={unaVez('ojoR', () => pintar(new THREE.SphereGeometry(1, 120, 90).rotateX(Math.PI / 2), (p, c) => {
+      <mesh geometry={unaVez('ojoR', () => pintar(new THREE.SphereGeometry(1, 260, 180).rotateX(Math.PI / 2), (p, c) => {
         const r = Math.hypot(p.x, p.y), a = Math.atan2(p.y, p.x);
         const pup = Math.hypot(p.x / 0.5, p.y / 0.24);
-        c.set('#e0a828').lerp(new THREE.Color('#5a3408'), clamp(0.45 + 0.45 * Math.sin(a * 37 + 5 * Math.sin(a * 9)) * r + (r - 0.55)));
+        c.set('#e0a828').lerp(new THREE.Color('#5a3408'), clamp(0.45 + 0.45 * Math.sin(a * 83 + 6 * Math.sin(a * 11 + r * 9)) * Math.min(1, r * 1.3) * 0.8 + 0.2 * Math.sin(r * 40 + 4 * Math.sin(a * 23)) + (r - 0.55)));
         if (r > 0.9 || p.z < 0) c.set('#1c1408');
         if (p.z > 0) c.lerp(new THREE.Color('#ffe070'), Math.exp(-(((pup - 1.12) / 0.09) ** 2)));
-        if (pup < 1 && p.z > 0) c.set('#030303');
+        if (p.z > 0) c.lerp(new THREE.Color('#020202'), clamp((1.03 - pup) / 0.05));
       }))}><meshPhysicalMaterial vertexColors roughness={0.08} clearcoat={1} clearcoatRoughness={0.02} /></mesh>
       <mesh scale={1.07} rotation={[-0.75 + 1.35 * par, 0, 0]} geometry={unaVez('parp', () => new THREE.SphereGeometry(1, 60, 30, 0, Math.PI * 2, 0, Math.PI * 0.42))}><Humedo color="#4a6b2c" side={THREE.DoubleSide} roughness={0.4} /></mesh>
     </group>
@@ -61,7 +61,7 @@ const Ojo: React.FC<{s: number; t: number}> = ({s, t}) => {
 };
 const Rana: React.FC<P> = ({t, k}) => (
   <>
-    <Cam pos={mez([4.6, 1.2, 4.2], [2.5, 1.0, 3.2], ease(k))} mira={mez([0.5, 0.1, 0], [0.8, 0.4, 0.4], ease(k))} fov={38} />
+    <Cam pos={mez([2.05, 0.9, 1.95], [1.75, 0.85, 1.6], ease(k))} mira={mez([0.82, 0.2, 0.5], [0.78, 0.42, 0.62], ease(k))} fov={36} />
     <Luz borde="#8fe8ff" abajo="#d8e070" />
     <group rotation={[0, -0.05, 0.08]}>
       <mesh geometry={geoRana()}><Humedo vertexColors roughness={0.5} clearcoat={0.55} clearcoatRoughness={0.3} /></mesh>
