@@ -96,3 +96,10 @@ Cuando pida un tema para un video largo, TODO el video va con el mejor acabado d
 **Técnica:** piezas en `anatomia-reels/src/largo/` (`Kit.tsx`: Escena, Cam, Humedo, Borde, Pelaje, barrido, coser, Instancias). Fotos con `scripts/fotos-largo.mjs`; render por partes con `scripts/render-largo.mjs` en 4 procesos de un navegador cada uno (cerca de 1 fotograma por segundo); unión con `scripts/montar-largo.sh`. Mallas ligeras: demasiados vértices frenan todo. El archivo para enviar por el chat debe pesar menos de 400 MB.
 
 **Entrega para YouTube:** título, descripción, capítulos con tiempos reales y créditos de los modelos 3D usados.
+
+**Miniatura y título (YouTube):**
+- Antes de proponer, investiga la competencia de ANATOMÍA (no solo del tema) y compara cada video con lo normal de su propio canal.
+- Siempre se ven órganos reales y se entiende que enseña sobre el cuerpo. Nunca una escena que parezca historia, crimen o terror (morgue, pies, sábanas).
+- La miniatura abre una pregunta y no da la respuesta; el video la contesta de verdad. Máximo 3 o 4 palabras enormes. El título no repite la miniatura.
+- Lo que más funciona en el nicho: "tus órganos" + un tiempo concreto + órganos a la vista dentro del cuerpo.
+- Entrega prompts completos para Flow con el texto incluido (texto exacto, tipografía, color, tamaño y posición), 16:9, con la esquina inferior derecha libre.
