@@ -284,15 +284,19 @@ const domGraf: React.FC<P> = ({t}) => {
   const h1 = 72 * clamp((t - 323.7) / 4.2) ** 0.9, h2 = 72 * clamp((t - 328.9) / 2.4);
   const f = {fontFamily: "'Mont', 'Montserrat', sans-serif", fontWeight: 800} as const;
   const marca = (h: number, m: number, v: number, c: string, s: string) => h > m && (
-    <g opacity={clamp((h - m) / 4)}><line x1={X(m)} x2={X(m)} y1={Y(v)} y2={Y(0)} stroke={c} strokeWidth={3} strokeDasharray="4 12" strokeLinecap="round" /><circle cx={X(m)} cy={Y(v)} r={16} fill={c} /><circle cx={X(m)} cy={Y(v)} r={30} fill="none" stroke={c} strokeWidth={3} opacity={0.5} /><text x={X(m)} y={Y(v) - 52} textAnchor="middle" fill={c} style={{...f, fontSize: 60}}>{s}</text></g>
+    <g opacity={clamp((h - m) / 4)}><line x1={X(m)} x2={X(m)} y1={Y(v)} y2={Y(0)} stroke={c} strokeWidth={3} strokeDasharray="4 12" strokeLinecap="round" /><circle cx={X(m)} cy={Y(v)} r={16} fill={c} />{[0, 0.5].map((q) => { const w = (t * 0.7 + q) % 1; return <circle key={q} cx={X(m)} cy={Y(v)} r={16 + 60 * w} fill="none" stroke={c} strokeWidth={4} opacity={0.8 * (1 - w)} />; })}<text x={X(m)} y={Y(v) - 52} textAnchor="middle" fill={c} style={{...f, fontSize: 60}}>{s}</text></g>
   );
+  const chispas = (m: number, s: number, hasta: number, esc: number, c: string) => Array.from({length: 16}, (_, i) => { const h = ((i / 16 + t * 0.13) % 1) * 72; return h < hasta && <circle key={c + i} cx={X(h)} cy={Y(camp(h, m, s) * esc)} r={9 + 3 * Math.sin(t * 6 + i)} fill="#fff" stroke={c} strokeWidth={4} />; });
+  const foco = mez([X(24)], [X(48)], paso(t, 328.7, 330.2))[0], zoom = 1 + 0.16 * paso(t, 323.4, 328.2);
   return (
-    <svg width={1920} height={1080} style={{position: 'absolute', filter: 'drop-shadow(0 0 18px rgba(255,190,60,.35))'}}>
+    <svg width={1920} height={1080} style={{position: 'absolute', transform: `scale(${zoom})`, transformOrigin: `${foco}px 890px`, filter: 'drop-shadow(0 0 18px rgba(255,190,60,.35))'}}>
       <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffd02e" stopOpacity=".45" /><stop offset="1" stopColor="#ffd02e" stopOpacity="0" /></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7fc8ff" stopOpacity=".45" /><stop offset="1" stopColor="#7fc8ff" stopOpacity="0" /></linearGradient></defs>
       <line x1={X(0)} x2={X(72)} y1={Y(0)} y2={Y(0)} stroke="#9fd0dc" strokeWidth={3} opacity={0.6} />
       {[0, 24, 48, 72].map((h) => <text key={h} x={X(h)} y={Y(0) + 54} textAnchor="middle" fill="#cfe9ef" style={{...f, fontSize: 36}}>{h === 0 ? 'MUERTE' : `${h} H`}</text>)}
       {h1 > 1 && <><path d={linea(24, 13, 0, h1) + `L${X(h1)} ${Y(0)} L${X(0)} ${Y(0)}Z`} fill="url(#g1)" /><path d={linea(24, 13, 0, h1)} stroke="#ffd02e" strokeWidth={9} fill="none" strokeLinecap="round" /></>}
       {h2 > 1 && <><path d={linea(48, 12, 0, h2) + `L${X(h2)} ${Y(0)} L${X(0)} ${Y(0)}Z`} fill="url(#g2)" /><path d={linea(48, 12, 0, h2)} stroke="#7fc8ff" strokeWidth={9} fill="none" strokeLinecap="round" /></>}
+      {chispas(24, 13, h1, 1, '#ffd02e')}
+      {chispas(48, 12, h2, 0.82, '#7fc8ff')}
       {marca(h1, 24, 1, '#ffd02e', '24 HORAS')}
       {marca(h2, 48, 0.82, '#7fc8ff', '2 DÍAS')}
     </svg>
