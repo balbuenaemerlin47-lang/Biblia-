@@ -18,11 +18,11 @@ const INT: [React.FC<{t: number}>, number, number, number, number, string][] = [
   [Alveolos, 286.2, 287.3, 291.4, 291.8, '#33101a'], [Cancha, 290.6, 291.3, 298.8, 299.9, '#1a0c16'], [Filtro, 318.6, 319.7, 328.7, 329.8, '#2a0d10'], [Lobulillo, 358.2, 359.3, 364.6, 365.7, '#2a0a08'], [Coronaria, 412.2, 413.2, 418.2, 419.3, '#2a0508'], [Neuronas, 450.6, 451.7, 460.7, 461.9, '#0b0e2c'],
 ];
 // abertura circular suave: al entrar crece hacia el espectador, al salir se cierra detrás
-const Abre: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => {
+export const Abre: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => {
   const r = 118 * k, m = `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - 16 * Math.min(1, k * 4))}%, transparent ${r + 0.01}%)`;
   return <AbsoluteFill style={k >= 1 ? {} : {maskImage: m, WebkitMaskImage: m, opacity: Math.min(1, k * 5)}}>{children}</AbsoluteFill>;
 };
-const Lona: React.FC<{children: React.ReactNode}> = ({children}) => { const {width, height} = useVideoConfig(); return <AbsoluteFill><ThreeCanvas width={width} height={height} gl={{antialias: PERF.aa, alpha: true, preserveDrawingBuffer: true}}>{children}</ThreeCanvas></AbsoluteFill>; };
+export const Lona: React.FC<{children: React.ReactNode}> = ({children}) => { const {width, height} = useVideoConfig(); return <AbsoluteFill><ThreeCanvas width={width} height={height} gl={{antialias: PERF.aa, alpha: true, preserveDrawingBuffer: true}}>{children}</ThreeCanvas></AbsoluteFill>; };
 
 // ---------- indicador ----------
 const IND: [number, number, string, string, number, string][] = [

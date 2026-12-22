@@ -2,7 +2,7 @@
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {piedra} from './Muestra';
-import {azar, barrido, C, camaraEn, clamp, curva, esferaR, Gel, Globulos, Instancias, K, Lienzo, MatCarne, mod1, Niebla, Ojo, paso, pintar, Puntos, sube, tubo, unaVez, V} from './Base2';
+import {azar, barrido, C, camaraEn, clamp, curva, esferaR, Gel, Globulos, Instancias, K, LENTE, Lienzo, MatCarne, mod1, Niebla, Ojo, paso, pintar, Puntos, sube, tubo, unaVez, V} from './Base2';
 type I = React.FC<{t: number}>;
 
 // ---------- vesícula: bilis verde, piedras que se forman y una que se atora ----------
@@ -117,7 +117,7 @@ export const Vellos: I = ({t}) => {
     <Instancias geo={g} n={N} f={(i) => { const [th, r, z] = pos(i); return {p: pt(th, r, z), r: [o(z, th, i), 0, th + o(th, z, i)], s: [1, 0.9 + 0.35 * azar(i + 50), 1]}; }}><MatCarne bulto={0.5} poro={9} brillo={0.85} borde="#ff9a80" bf={0.55} /></Instancias>
     <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[R + 0.35, R + 0.35, 40, 60, 1, true]} /><meshStandardMaterial color="#3a0a12" roughness={0.6} side={THREE.BackSide} /></mesh>
     {/* nutrientes que bajan, entran por la punta y viajan por dentro */}
-    <Instancias geo={esferaR()} n={640} f={(i) => { const [th, r, z] = pos(Math.floor(azar(i + 3) * N)), k = mod1(azar(i) + t * 0.23), a = 1.9 * (1 - Math.min(1, k * 1.6)); return {p: pt(th + 0.25 * a * Math.sin(t * 0.8 + i), r - 1.95 - a, z + 0.5 * a * Math.cos(t * 0.7 + i)), s: (0.035 + 0.04 * azar(i + 8)) * Math.min(1, k * 8) * (1 - paso(k, 0.62, 0.72)) + 1e-5, c: ['#ffd23a', '#7dff9a', '#ff9a3a', '#fff0b0'][i % 4]}; }}><meshPhysicalMaterial roughness={0.25} clearcoat={0.9} emissive="#ffb020" emissiveIntensity={0.7} /></Instancias>
+    <Instancias geo={esferaR()} n={640} f={(i) => { const [th, r, z] = pos(Math.floor(azar(i + 3) * N)), k = mod1(azar(i) + t * 0.23), a = 1.9 * (1 - Math.min(1, k * 1.6)), P = pt(th + 0.25 * a * Math.sin(t * 0.8 + i), r - 1.95 - a, z + 0.5 * a * Math.cos(t * 0.7 + i)), lejos = LENTE.k > 1 ? paso(Math.hypot(P[0] - q[0], P[1] - q[1], P[2] - q[2]), 0.9, 2) : 1; return {p: P, s: lejos * (0.035 + 0.04 * azar(i + 8)) * Math.min(1, k * 8) * (1 - paso(k, 0.62, 0.72)) + 1e-5, c: ['#ffd23a', '#7dff9a', '#ff9a3a', '#fff0b0'][i % 4]}; }}><meshPhysicalMaterial roughness={0.25} clearcoat={0.9} emissive="#ffb020" emissiveIntensity={0.7} /></Instancias>
     <Puntos n={640} tam={0.16} op={0.95} color="#ffb040" encima f={(i) => { const [th, r, z] = pos(Math.floor(azar(i + 3) * N)), k = mod1(mod1(azar(i) + t * 0.23) - 0.62) / 0.38; return k < 1 && z < q[2] - 0.5 ? pt(th, r - 1.9 + 1.9 * k, z) : [0, -50, 0]; }} brillo={(i) => 0.3 + 0.7 * azar(i)} />
   </Lienzo>;
 };

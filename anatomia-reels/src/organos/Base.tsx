@@ -32,12 +32,14 @@ export const MatCarne: React.FC<Carne> = ({bulto = 0.5, poro = 6, brillo = 0.7, 
 };
 // gota o célula con borde de luz
 export const Gel: React.FC<{color: string; emis?: number; op?: number; rug?: number}> = ({color, emis = 0.25, op = 1, rug = 0.35}) => <meshPhysicalMaterial color={color} emissive={color} emissiveIntensity={emis} roughness={rug} clearcoat={0.7} clearcoatRoughness={0.25} transparent={op < 1} opacity={op} depthWrite={op >= 1} />;
+// abre el lente en formato vertical para no perder los lados (1 = normal)
+export const LENTE = {k: 1};
 export const Ojo: React.FC<{q: number[]; t: number; near?: number}> = ({q, t, near = 0.03}) => {
   const cam = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const s = 0.014 * V(q[0] - q[3], q[1] - q[4], q[2] - q[5]).length();
   cam.position.set(q[0] + s * Math.sin(t * 0.8), q[1] + s * Math.sin(t * 1.15 + 1), q[2]);
   cam.up.set(Math.sin(0.04 * Math.sin(t * 0.3)), 1, 0); cam.lookAt(q[3], q[4], q[5]);
-  cam.fov = q[6]; cam.near = near; cam.far = 90; cam.updateProjectionMatrix();
+  cam.fov = LENTE.k === 1 ? q[6] : (Math.atan(Math.tan((q[6] * Math.PI) / 360) * LENTE.k) * 360) / Math.PI; cam.near = near; cam.far = 90; cam.updateProjectionMatrix();
   return null;
 };
 const Uno: React.FC<{children: React.ReactNode}> = ({children}) => { useUnDibujo(); return <>{children}</>; };
