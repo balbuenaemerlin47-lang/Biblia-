@@ -11,7 +11,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
   const composition = await selectComposition({serveUrl, id, puppeteerInstance: b, chromiumOptions});
   while (cola.length) {
     const t = cola.shift();
-    try { await renderStill({serveUrl, composition, puppeteerInstance: b, chromiumOptions, scale: Number(esc), imageFormat: 'jpeg', output: `${dir}/f${t.toFixed(2).padStart(6, '0')}.jpg`, frame: Math.round(t * composition.fps)}); }
+    try { await renderStill({serveUrl, composition, puppeteerInstance: b, chromiumOptions, scale: Number(esc), imageFormat: process.env.PNG ? 'png' : 'jpeg', output: `${dir}/f${t.toFixed(2).padStart(6, '0')}.${process.env.PNG ? 'png' : 'jpg'}`, frame: Math.round(t * composition.fps)}); }
     catch (e) { console.log(t, String(e).slice(0, 400)); }
   }
   await b.close({silent: true});

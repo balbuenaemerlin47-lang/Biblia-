@@ -1,0 +1,23 @@
+import {createRequire} from 'node:module';import fs from 'node:fs';const {chromium}=createRequire('/')('playwright');
+const D=process.cwd(),im=(n,s,x='')=>`<img src="file://${D}/${n}" style="position:absolute;${s};filter:${x}">`;
+const css=`@font-face{font-family:An;src:url(file://${D}/anton.ttf)}@font-face{font-family:Mo;src:url(file://${D}/montserrat-900.woff2)}*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;position:relative;font-family:An;text-transform:uppercase}.t{position:absolute;line-height:1;white-space:nowrap}.b{paint-order:stroke fill;-webkit-text-stroke:18px #000}`;
+const P=(x,w,bg)=>`<div style="position:absolute;left:${x}px;top:0;width:${w}px;height:720px;background:${bg}"></div>`;
+
+const X=(x,y)=>'';
+const A=P(0,418,'radial-gradient(circle at 50% 52%,#7dffb0,#0b9a4e 62%,#04552b)')+P(418,444,'radial-gradient(circle at 50% 52%,#ff9a72,#d8120d 58%,#7c0404)')+P(862,418,'radial-gradient(circle at 50% 52%,#fff6b0,#ffcf10 60%,#f0a400)')
+ +`<div style="position:absolute;left:412px;top:0;width:12px;height:720px;background:#fff"></div><div style="position:absolute;left:856px;top:0;width:12px;height:720px;background:#fff"></div>`
+ +im('c0.png','left:14px;top:146px;width:392px','drop-shadow(0 0 6px #fff) drop-shadow(0 14px 14px #0008)')+im('c1.png','left:492px;top:142px;height:424px','drop-shadow(0 0 6px #fff) drop-shadow(0 14px 14px #0008)')+im('c3.png','left:876px;top:210px;width:394px','brightness(0) drop-shadow(0 0 7px #fff)')
+ +`<div class="t b" style="left:1071px;top:146px;transform:translateX(-50%);font-size:440px;color:#fff;-webkit-text-stroke-width:22px">?</div>`
+ +[209,640].map((x)=>`<div class="t b" style="left:${x}px;top:24px;transform:translateX(-50%);font-size:104px;color:#fff">Sin esto</div>`).join('')
+ +`<div class="t b" style="left:209px;top:548px;transform:translateX(-50%);font-size:142px;color:#fff">Años</div><div class="t b" style="left:640px;top:562px;transform:translateX(-50%);font-size:127px;color:#ffe600">Minutos</div>`;
+const G=[['c6.png',.92,'#8b3df0'],['c0.png',1,'#12b7c9'],['c5.png',.95,'#ffc400'],['c8.png',1,'#1f6bff'],['c4.png',1.02,'#24b04b'],['c1.png',1,'#ffb300'],['c3.png',1.06,'#19c3e6'],['c7.png',1,'#e8207f']];
+const B=`<div style="position:absolute;inset:0;background:#fff"></div><div class="t" style="left:50%;top:38px;transform:translateX(-50%);font-size:150px;letter-spacing:2px;color:#0b0b0b">¿Cuál te <span style="color:#f0140f">sobra?</span></div>`
+ +G.map(([f,e,c],i)=>{const x=6+(i%4)*318,y=210+(i>>2)*254;return `<div style="position:absolute;left:${x}px;top:${y}px;width:314px;height:250px;background:radial-gradient(circle,#ffffffcc,${c} 72%);border:6px solid #0b0b0b;display:flex;align-items:center;justify-content:center"><img src="file://${D}/${f}" style="max-width:${280*e}px;max-height:${226*e}px;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 8px 7px #0007)"></div>`}).join('');
+const T=(f,x='')=>`<img src="file://${D}/${f}" style="position:absolute;left:-70px;top:-150px;width:1000px;${x}">`;
+const C=`<div style="position:absolute;inset:0;background:#02060c"></div><div style="position:absolute;left:0;top:0;width:930px;height:720px;overflow:hidden">${T('t015.png')}${T('hueco.png')}</div><div style="position:absolute;left:600px;top:0;width:680px;height:720px;background:linear-gradient(90deg,#02060c00,#02060c 42%)"></div><div style="position:absolute;left:700px;top:180px;width:660px;height:560px;background:radial-gradient(circle,#ff3b1fcc,#ff3b1f00 66%)"></div>`
+ +im('c0.png','left:846px;top:262px;width:410px;transform:rotate(6deg)','drop-shadow(0 0 5px #fff) drop-shadow(0 0 24px #ffe600)')
+ +`<svg style="position:absolute;inset:0" viewBox="0 0 1280 720"><path d="M640 500 C 690 610 780 610 826 556" fill="none" stroke="#000" stroke-width="42" stroke-linecap="round"/><path d="M790 528 L 862 510 L 852 586 Z" fill="#ffe600" stroke="#000" stroke-width="16" stroke-linejoin="round"/><path d="M640 500 C 690 610 780 610 826 556" fill="none" stroke="#ffe600" stroke-width="24" stroke-linecap="round"/><path d="M790 528 L 862 510 L 852 586 Z" fill="#ffe600"/></svg>`
+ +`<div class="t b" style="left:664px;top:32px;font-size:126px;color:#fff">¿Años o</div><div class="t b" style="left:664px;top:150px;font-size:140px;color:#ffe600">minutos?</div>`;
+const b=await chromium.launch(),p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
+for(const [n,h] of Object.entries({A,B,C})){fs.writeFileSync(`d${n}.html`,`<meta charset=utf8><style>${css}</style>${h}`);await p.goto(`file://${D}/d${n}.html`);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:`d${n}.png`});}
+await b.close();

@@ -102,4 +102,8 @@ Cuando pida un tema para un video largo, TODO el video va con el mejor acabado d
 - Siempre se ven órganos reales y se entiende que enseña sobre el cuerpo. Nunca una escena que parezca historia, crimen o terror (morgue, pies, sábanas).
 - La miniatura abre una pregunta y no da la respuesta; el video la contesta de verdad. Máximo 3 o 4 palabras enormes. El título no repite la miniatura.
 - Lo que más funciona en el nicho: "tus órganos" + un tiempo concreto + órganos a la vista dentro del cuerpo.
+- La miniatura es el cuello de botella de Emerlin: entrega 3 miniaturas TERMINADAS (no solo prompts), de ideas distintas entre sí, hechas con los órganos 3D del propio video (`src/organos/Mini.tsx` recorta cada órgano; `scripts/miniaturas-organos.mjs` arma los diseños). Recomienda una.
+- Tiene que entenderse sola, sin leer el título: dice qué falta y qué pasa ("SIN ESTO / AÑOS"), no palabras sueltas.
+- Colores vivos y distintos por panel o fondo blanco; el cuerpo azul sobre fondo oscuro con texto al lado es lo más repetido y se pierde.
+- Antes de entregar, pruébala a 168 px de ancho junto a las de la competencia, en fondo claro y oscuro, con la etiqueta de duración puesta.
 - Entrega prompts completos para Flow con el texto incluido (texto exacto, tipografía, color, tamaño y posición), 16:9, con la esquina inferior derecha libre.
