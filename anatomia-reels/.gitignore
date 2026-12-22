@@ -4,3 +4,4 @@ out/
 public/sfx/
 # clips de video pesados del usuario (se quedan solo en local)
 public/*/escena*.mp4
+public/organos/*.bin
