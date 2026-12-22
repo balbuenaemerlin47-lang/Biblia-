@@ -1,6 +1,6 @@
 ---
 name: reels-anatomia-dentro-de-ti
-description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "dame otro tema" o mande la voz de un guion para animarlo. Úsala también cuando pida un prompt, una idea o una foto de anatomía para Facebook.
+description: Guiones y videos verticales (9:16) de anatomía de 30 a 60 segundos para la página "Dentro de Ti", en el formato que ya funciona (vesícula, epiglotis, picante, hígado). Úsala cuando Emerlin pida un reel o short de anatomía, un tema del cuerpo humano, "dame otro tema" o mande la voz de un guion para animarlo. Úsala también cuando pida un video largo de anatomía (8 a 10 minutos, YouTube) o cuando pida un prompt, una idea o una foto de anatomía para Facebook.
 ---
 
 # Reels de anatomía "Dentro de Ti" (40 a 60 s, vertical)
@@ -78,3 +78,21 @@ Cuando Emerlin pida un prompt o una foto para Facebook, entrega prompts completo
 **Reglas:** datos médicos correctos; sin sangre explícita; sin "comenta SÍ" ni "comparte si...". Aquí sí se pueden repetir órganos ya usados en videos.
 
 Si el órgano sale infantil, que mande la foto del diseño y otra del órgano realista sobre fondo oscuro liso, y se unen con código (recorte con OpenCV, 1080x1350).
+
+## Videos largos para YouTube (16:9, 8 a 10 minutos)
+
+Cuando pida un tema para un video largo, TODO el video va con el mejor acabado desde el principio, no solo algunas escenas.
+
+**Movimiento (lo más importante para Emerlin):**
+- Los recorridos (entrar por la boca, viajar por una arteria, bajar del órgano a la célula) son UN solo plano continuo: la cámara entra y avanza sin cortes, sin brincos y sin reiniciarse, con velocidad suave. Puede durar 15 a 40 s; la cámara sigue el orden de la narración.
+- Para eso, construye un solo mundo 3D conectado por recorrido y mueve la cámara por una curva única. El paso de una escala a otra (órgano, tejido, célula, núcleo) ocurre dentro de la escena: atravesando una pared, un poro o un vaso, nunca con desenfoque que tape un corte.
+- Corta solo cuando la narración cambie de tema y haya que mostrar otra cosa. Planea los recorridos en el guion y dilo en la tabla de planos (RECORRIDO o CORTE).
+- Nada quieto: siempre se mueven la cámara y el sujeto. No repitas el mismo cuerpo, órgano o fondo.
+
+**Imagen:** órganos y tejidos realistas con volumen, brillo húmedo y buena luz; nada de plástico ni bolas de luz quemadas. Un solo texto corto y grande abajo (2 a 5 palabras en mayúsculas, palabra clave amarilla), sin tapar el órgano. Lo que se nombra se ve en pantalla; si el guion guarda una respuesta, la imagen no la regala.
+
+**Proceso:** guion y tabla de planos, voz de Emerlin, fotos de prueba, una muestra corta en movimiento del primer recorrido para que la apruebe, y después el render completo. Al entregar, di claramente qué es nuevo y qué no.
+
+**Técnica:** piezas en `anatomia-reels/src/largo/` (`Kit.tsx`: Escena, Cam, Humedo, Borde, Pelaje, barrido, coser, Instancias). Fotos con `scripts/fotos-largo.mjs`; render por partes con `scripts/render-largo.mjs` en 4 procesos de un navegador cada uno (cerca de 1 fotograma por segundo); unión con `scripts/montar-largo.sh`. Mallas ligeras: demasiados vértices frenan todo. El archivo para enviar por el chat debe pesar menos de 400 MB.
+
+**Entrega para YouTube:** título, descripción, capítulos con tiempos reales y créditos de los modelos 3D usados.
