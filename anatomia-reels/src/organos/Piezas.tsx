@@ -6,6 +6,7 @@ import MAN from './mallas.json';
 import {azar, barrido, clamp, coser, curva, V} from '../largo/Kit';
 
 export type Pieza = keyof typeof MAN;
+export const PERF = {aa: true, ruido: true, capa: true, solo: '', std: false, zeta: true, mide: false};
 export const E = 10; // 1 unidad = 10 cm
 type M = {v: number; i: number; n: number; c?: number; t: number; min: number[]; max: number[]};
 const geos: Partial<Record<Pieza, THREE.BufferGeometry>> = {};
@@ -40,22 +41,24 @@ float fb(vec3 p){return rn(p)*.6+rn(p*2.3+3.)*.3+rn(p*5.1+7.)*.1;}`;
 export type Est = {v?: number; dis?: number; sil?: number; luz?: number; color?: string; holo?: number; cerca?: number; corte?: number; latido?: [number, number, number, number]};
 export const Tejido: React.FC<{k: Pieza; e?: Est; brillo?: number; poro?: number; bulto?: number; pos?: [number, number, number]; esc?: number; onda?: [number, number]; orden?: number}> = ({k, e = {}, brillo = 0.5, poro = 26, bulto = 0.55, pos = [0, 0, 0], esc = 1, onda, orden = 0}) => {
   const {v = 1, dis = 0, sil = 0, luz = 0, color = '#ffb03a', holo = 0, cerca = 0, corte = 99} = e;
+  const corta = !PERF.zeta || dis > 0 || cerca > 0 || corte < 50;
   const m = useMemo(() => {
     const u = {uV: {value: 1}, uDis: {value: 0}, uSil: {value: 0}, uLuz: {value: 0}, uCol: {value: new THREE.Color()}, uHolo: {value: 0}, uCerca: {value: 0}, uCorte: {value: 99}, uOnda: {value: new THREE.Vector2()}, uCaja: {value: new THREE.Vector2((MAN[k] as M).min[1] * E, (MAN[k] as M).max[1] * E)}};
-    const q = new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.5, clearcoat: brillo, clearcoatRoughness: 0.3, sheen: 0.12, sheenColor: new THREE.Color('#ff9a80'), sheenRoughness: 0.5});
+    const q = PERF.std ? new THREE.MeshStandardMaterial({vertexColors: true, roughness: 0.4}) : new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.5, clearcoat: PERF.capa ? brillo : 0, clearcoatRoughness: 0.3, sheen: 0.12, sheenColor: new THREE.Color('#ff9a80'), sheenRoughness: 0.5});
     q.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform vec2 uOnda;`)
         .replace('#include <begin_vertex>', `vO=position; vec3 transformed=position; transformed+=normal*uOnda.x*sin(position.y*7.+position.x*4.-uOnda.y);`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform float uV,uDis,uSil,uLuz,uHolo,uCerca,uCorte; uniform vec3 uCol; uniform vec2 uCaja; ${RUIDO}`)
-        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+        .replace('#include <clipping_planes_fragment>', !corta ? '#include <clipping_planes_fragment>\n float nD=1.,cX=9.,eC=1.;' : `#include <clipping_planes_fragment>
           float nD=.02+.96*clamp(.90*(uCaja.y-vO.y)/(uCaja.y-uCaja.x)+.10*fb(vO*4.),0.,1.); if(nD<uDis) discard; float eC=${k === 'apendice' ? '.12' : '1.'}; float cX=(uCorte-vO.x)/eC+.12*fb(vO*8./eC); if(cX<0.) discard;
           float dC=length(vViewPosition); if(uCerca>0. && dC<uCerca*(.8+.4*h31(vec3(gl_FragCoord.xy,1.)))) discard;`)
-        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        .replace('#include <normal_fragment_maps>', !PERF.ruido ? '' : `#include <normal_fragment_maps>
           { float d0=length(vViewPosition); float am=${bulto.toFixed(2)}*.55*clamp(2.6/d0,.12,1.); vec3 q=vO*${poro.toFixed(1)}; float a=fb(q); float ee=.35;
             vec3 gr=vec3(fb(q+vec3(ee,0,0))-a,fb(q+vec3(0,ee,0))-a,fb(q+vec3(0,0,ee))-a)/ee; vec3 gv=(viewMatrix*vec4(gr,0.)).xyz; normal=normalize(normal-am*(gv-normal*dot(gv,normal))); }`)
         .replace('#include <opaque_fragment>', `
           float fr=pow(1.-clamp(dot(normalize(normal),normalize(vViewPosition)),0.,1.),2.4);
+          { vec3 hV=normalize(normalize((viewMatrix*vec4(-.42,.62,.66,0.)).xyz)+normalize(vViewPosition)); float hs=max(dot(normalize(normal),hV),0.); outgoingLight+=vec3(1.,.95,.9)*(pow(hs,90.)*.55+pow(hs,18.)*.07)*${PERF.std ? brillo.toFixed(2) : '0.'}; }
           outgoingLight*=uV;
           outgoingLight+=vColor.rgb*vec3(1.,.36,.24)*fr*.32*uV;
           outgoingLight+=uCol*uLuz*(fr*fr*1.3+.05);
@@ -66,13 +69,13 @@ export const Tejido: React.FC<{k: Pieza; e?: Est; brillo?: number; poro?: number
           if(uCorte<50. && eC>.5) outgoingLight+=vec3(.03,.30,.95)*1.5*pow(smoothstep(.12,0.,cX),2.);
           #include <opaque_fragment>`);
     };
-    q.customProgramCacheKey = () => (k === 'apendice' ? 'apendice' : 'organo');
+    q.customProgramCacheKey = () => (k === 'apendice' ? 'apendice' : 'organo') + corta;
     return Object.assign(q, {u});
-  }, [k]);
+  }, [k, corta]);
   const u = m.u;
   u.uV.value = v; u.uDis.value = dis >= 1 ? 2 : dis; u.uSil.value = sil; u.uLuz.value = luz; u.uCol.value.set(color); u.uHolo.value = holo; u.uCerca.value = cerca; u.uCorte.value = corte;
   u.uOnda.value.set(onda?.[0] ?? 0, onda?.[1] ?? 0);
-  if (dis >= 1) return null;
+  if (dis >= 1 || (PERF.solo && PERF.solo !== k)) return null;
   const s = e.latido;
   const c = s ? [s[0], s[1], s[2]] : (geo(k).boundingSphere!.center.toArray() as number[]);
   const S = s ? s[3] : esc;
@@ -114,11 +117,12 @@ export const esqueleto = () => una('hueso', () => {
   const base = new THREE.BufferGeometry(); base.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); base.setIndex(X); base.computeVertexNormals();
   const L: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 22; i++) { const u = i / 21, p = lomo.getPointAt(u), s = 1 - 0.42 * u; L.push(base.clone().scale(s, s * 0.92, s).translate(p.x, p.y, p.z)); }
+  // cada costilla baja hacia el frente, cabe dentro del tórax y se afina en las puntas
   for (let i = 0; i < 9; i++) for (const s of [-1, 1]) {
-    const y = 14.35 - i * 0.29, a = 0.72 + 0.86 * Math.sin(Math.min(1, (i + 1) / 7) * 1.5708) - 0.09 * Math.max(0, i - 5), cae = 0.62 + 0.09 * i, fin = i < 7 ? 1 : 0.86 - 0.12 * (i - 7);
+    const y = 14.3 - i * 0.29, a = [0.7, 0.98, 1.16, 1.27, 1.32, 1.33, 1.31, 1.27, 1.2][i], cae = 0.55 + 0.07 * i, fin = [0.8, 0.82, 0.83, 0.82, 0.8, 0.76, 0.7, 0.62, 0.54][i], prof = [0.62, 0.8, 0.92, 0.98, 1, 1, 0.98, 0.95, 0.92][i];
     const q: number[][] = [];
-    for (let j = 0; j <= 14; j++) { const f = (j / 14) * Math.PI * 0.86 * fin; q.push([s * (0.12 + a * Math.sin(f) ** 0.9), y - cae * Math.sin((f) / 2) ** 2 * 1.3, -0.88 - 0.02 * i + 0.98 * (1 - Math.cos(f)) + (i < 3 ? -0.18 * (3 - i) * (1 - Math.cos(f)) * 0.5 : 0)]); }
-    L.push(new THREE.TubeGeometry(curva(q), 40, 0.075, 8));
+    for (let j = 0; j <= 14; j++) { const f = (j / 14) * Math.PI * fin; q.push([s * (0.1 + (a - 0.1) * Math.sin(f) ** 0.85), y - cae * Math.sin(f / 2) ** 2 * 1.25, -0.92 + prof * (1 - Math.cos(f))]); }
+    L.push(barrido(curva(q), (u) => 0.068 * Math.min(1, u * 12, (1 - u) * 5) + 0.004, 44, 9, 1.5));
   }
   return unir(L);
 });

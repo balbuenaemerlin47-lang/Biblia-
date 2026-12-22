@@ -7,7 +7,7 @@ import {useThree} from '@react-three/fiber';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {useFuente} from '../Reel';
 import {azar, barrido, clamp, Instancias, Letras, mez, paso, Puntos, V} from '../largo/Kit';
-import {bacteria, coser, Cristal, EJE_AP, esqueleto, Est, geo, Pieza, Tejido, useMallas, Vaso, vasosAzules, vasosRojos} from './Piezas';
+import {bacteria, coser, Cristal, EJE_AP, esqueleto, Est, geo, PERF, Pieza, Tejido, useMallas, Vaso, vasosAzules, vasosRojos} from './Piezas';
 
 type K = [number, number[], number[], number]; // t, posición, mira, fov
 const CAM: K[] = [
@@ -81,7 +81,14 @@ const PIEZAS: Pieza[] = ['pulmones', 'corazon', 'grandes', 'higado', 'vesicula',
 const TOUR: Partial<Record<Pieza, number>> = {cerebro: 18.3, pulmones: 19.0, corazon: 19.5, grandes: 19.5, higado: 20.1, estomago: 20.5, bazo: 20.7, pancreas: 20.9, delgado: 21.3, colon: 21.6};
 
 const Mundo: React.FC<{t: number}> = ({t}) => {
-  const {size} = useThree(); void size;
+  const {gl} = useThree();
+  // r3f pide dibujar unas 10 veces por cuadro: solo se dibuja cuando la escena cambió
+  const G = gl as unknown as {sucio?: boolean; envuelto?: boolean};
+  if (!G.envuelto) {
+    G.envuelto = true; const r = gl.render.bind(gl);
+    gl.render = (a, b) => { if (gl.getRenderTarget()) return r(a, b); if (!G.sucio) return; G.sucio = false; const t0 = performance.now(); r(a, b); if (PERF.mide) console.log('render', (performance.now() - t0).toFixed(0), gl.info.render.triangles); };
+  }
+  React.useLayoutEffect(() => { G.sucio = true; });
   const parado = sube(t, 9.15, 9.6, 12.2, 13.4); // corazón detenido
   const L = lat(t) * (1 - parado) + 0.12 * parado;
   const sil = sube(t, 27.4, 28.9, 34.9, 36.6); // siluetas
@@ -167,7 +174,7 @@ const Puente: React.FC<{k: number; t: number}> = ({k, t}) => {
   const g = useMemo(() => barrido(new THREE.CatmullRomCurve3(RUTA.getPoints(60).slice(22)), (u, a) => 0.125 + 0.012 * Math.sin(u * 34) + 0.006 * Math.sin(a * 3), 90, 20), []);
   g.setDrawRange(Math.floor(90 * (1 - k)) * 120, Infinity);
   return <>{k > 0.01 && <mesh geometry={g}><meshPhysicalMaterial color="#b4574a" roughness={0.45} clearcoat={0.7} clearcoatRoughness={0.3} side={THREE.DoubleSide} emissive="#5a1c10" emissiveIntensity={0.25} /></mesh>}
-    <Puntos n={26} tam={0.13} op={0.75 * k * (1 - paso(t, 6.2, 7.6))} color="#ffd27a" encima f={(i) => { const p = RUTA.getPointAt(0.42 + 0.58 * ((azar(i) + t * 0.22) % 1)); return [p.x + (azar(i + 60) - 0.5) * 0.09, p.y, p.z + (azar(i + 90) - 0.5) * 0.09]; }} /></>;
+    <Puntos n={26} tam={0.13} op={0.75 * k * (1 - paso(t, 6.2, 7.6))} color="#ffd27a" encima f={(i) => { const p = RUTA.getPointAt(0.6 + 0.4 * ((azar(i) + t * 0.22) % 1)); return [p.x + (azar(i + 60) - 0.5) * 0.09, p.y, p.z + (azar(i + 90) - 0.5) * 0.09]; }} /></>;
 };
 // interior del apéndice: túnel vivo con bacterias buenas
 const Dentro: React.FC<{t: number}> = ({t}) => {
@@ -202,7 +209,8 @@ const TXT: [string, number, number][] = [
   ['ÓRGANO POR *ÓRGANO*', 20.0, 21.6], ['NI LOS *EXTRAÑARÍAS*', 22.4, 23.9], ['NO DAN *TIEMPO*', 24.5, 26.0],
   ['¿EL MÁS *PELIGROSO*?', 29.2, 31.1], ['FALLA SIN *AVISAR*', 33.2, 35.4], ['EL *APÉNDICE*', 41.2, 42.8], ['*BACTERIAS* BUENAS', 46.3, 49.0], ['AYUDA A TUS *DEFENSAS*', 49.8, 51.4],
 ];
-export const MuestraOrganos: React.FC = () => {
+export const MuestraOrganos: React.FC<{perf?: Partial<typeof PERF>}> = ({perf}) => {
+  Object.assign(PERF, perf ?? {});
   useFuente();
   const ok = useMallas(), f = useCurrentFrame(), {width, height, fps} = useVideoConfig(), t = f / fps;
   const sil = sube(t, 27.4, 28.9, 34.9, 36.6), den = paso(t, 45, 46.5);
@@ -211,7 +219,7 @@ export const MuestraOrganos: React.FC = () => {
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, #0d2c4a 0%, #061425 46%, #01040a 100%)'}} />
       <AbsoluteFill style={{opacity: sil, background: 'radial-gradient(ellipse at 50% 48%, #ffc23c 0%, #c98416 26%, #4a2c08 60%, #050302 100%)'}} />
       <AbsoluteFill style={{opacity: den, background: 'radial-gradient(ellipse at 50% 50%, #ffcf9a 0%, #a3483a 30%, #3a0f12 70%)'}} />
-      {ok && <AbsoluteFill><ThreeCanvas width={width} height={height} gl={{antialias: true, alpha: true}}><Mundo t={t} /></ThreeCanvas></AbsoluteFill>}
+      {ok && <AbsoluteFill><ThreeCanvas width={width} height={height} gl={{antialias: PERF.aa, alpha: true, preserveDrawingBuffer: true}}><Mundo t={t} /></ThreeCanvas></AbsoluteFill>}
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0,3,8,.62) 100%)'}} />
       <AbsoluteFill style={{background: 'linear-gradient(0deg, rgba(0,4,8,.55) 0%, transparent 22%)'}} />
       {TXT.map(([s, a, z]) => (t >= a && t < z ? <Letras key={s} texto={s} t={t - a} /> : null))}
