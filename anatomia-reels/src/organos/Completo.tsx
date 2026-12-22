@@ -19,7 +19,7 @@ const INT: [React.FC<{t: number}>, number, number, number, number, string][] = [
 ];
 // abertura circular suave: al entrar crece hacia el espectador, al salir se cierra detrás
 const Abre: React.FC<{k: number; children: React.ReactNode}> = ({k, children}) => {
-  const r = 78 * k, m = `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - 16 * Math.min(1, k * 4))}%, transparent ${r + 0.01}%)`;
+  const r = 118 * k, m = `radial-gradient(circle at 50% 50%, #000 ${Math.max(0, r - 16 * Math.min(1, k * 4))}%, transparent ${r + 0.01}%)`;
   return <AbsoluteFill style={k >= 1 ? {} : {maskImage: m, WebkitMaskImage: m, opacity: Math.min(1, k * 5)}}>{children}</AbsoluteFill>;
 };
 const Lona: React.FC<{children: React.ReactNode}> = ({children}) => { const {width, height} = useVideoConfig(); return <AbsoluteFill><ThreeCanvas width={width} height={height} gl={{antialias: PERF.aa, alpha: true, preserveDrawingBuffer: true}}>{children}</ThreeCanvas></AbsoluteFill>; };
