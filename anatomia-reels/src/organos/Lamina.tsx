@@ -33,7 +33,7 @@ export const Placa3D: React.FC<{k: 'a' | 'b'; poro?: number; t?: number; asa?: {
       Object.assign(s.uniforms, U);
       s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float asa; varying vec3 vO; varying float vP; varying float vK; uniform float uT,uA,uB,uM,uO;`)
         .replace('#include <begin_vertex>', `vO=position; vec3 transformed=position; vK=step(0.,asa); { float u=mod(asa-uA,3.2)/3.2; vP=vK*smoothstep(0.,.12,u)*smoothstep(.36,.2,u); float e=vK*smoothstep(-.05,.1,position.z);
-          transformed.z+=e*(.05*uB*vP*uO+.018*sin(asa*7.-uT*2.4)); transformed.xy+=vK*uM*.012*vec2(sin(uT*17.+asa*3.),cos(uT*15.+asa*2.)); }`);
+          transformed.z+=e*(.05*uB*vP*uO+.018*sin(asa*7.-uT*2.4)); transformed.xy+=e*uM*.012*vec2(sin(uT*17.+asa*3.),cos(uT*15.+asa*2.)); }`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; varying float vP; varying float vK; uniform float uT,uM,uO; ${RUIDO}`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           totalEmissiveRadiance+=vec3(.95,.52,.05)*vP*uO*.42*(.7+.5*fb(vO*14.)); totalEmissiveRadiance+=vec3(.75,.05,.02)*vK*uM*.08;`)

@@ -25,7 +25,7 @@ const TXT: [string, number, number][] = [
 ];
 const ona = (x: number, y: number, t: number) => 0.5 + 0.25 * Math.sin(x * 31 + t * 1.3) * Math.sin(y * 27 - t) + 0.25 * Math.sin(x * 57 - y * 43 + t * 0.7);
 const enLinea = (P: number[][], u: number): [number, number] => { const v = clamp(u) * (P.length - 1.001), i = Math.floor(v), k = v - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; };
-const FIN = 0.985, SP = 1.78;
+const FIN = 0.9, FINP = 10 + X.pan.slice(1).reduce((a, p, i) => a + (p[0] > -0.47 ? Math.hypot(p[0] - X.pan[i][0], p[1] - X.pan[i][1]) : 0), 0), SP = 1.78;
 const esf = () => unaVez('esfR', () => new THREE.SphereGeometry(1, 14, 10));
 
 // silueta de la vesícula que ya no está: aparece como recuerdo, translúcida
@@ -79,8 +79,8 @@ const Mundo: React.FC<{t: number; q: number[]}> = ({t, q}) => {
   const bil = -1.15 + 1.2 * paso(t, 3.2, 5.6) + 1.1 * paso(t, 9.0, 13.2), apretada = Math.exp(-(((t - 7.75) / 0.45) ** 2)), sale = t > 7.3 && t < 9.2 ? -0.1 + 1.3 * paso(t, 7.4, 8.7) : -9;
   const sale2 = -0.1 + 1.2 * paso(t, 7.4, 8.8), cola = -0.2 + 1.25 * paso(t, 8.4, 9.5);
   const fina = t < 11.6 ? 1 : 1 - 0.3 * paso(t, 11.6, 13.6);
-  const ducto = (s: number, d: number) => { if (s > 9) return 0; const e = Math.min(d * 1.2, (Math.max(bil, sale) - s) * 0.7, (FIN - s) * 0.9); return e <= 0 ? 0 : 0.034 * Math.sqrt(clamp(e / 0.02)) * fina * (1 + 0.14 * Math.sin(s * 34 - t * 9)); };
-  const pf = 10 + 1.05 * paso(t, 19.7, 21.1), enz = (s: number, d: number) => { if (s < 9) return 0; const e = Math.min(d * 1.2, (pf - s) * 0.7); return e <= 0 ? 0 : 0.026 * Math.sqrt(clamp(e / 0.014)) * (1 + 0.14 * Math.sin(s * 40 - t * 10)); };
+  const ducto = (s: number, d: number, x: number, y: number) => { if (s > 9 || (x < -0.415 && y < 11.034)) return 0; const e = Math.min(d * 1.2, (Math.max(bil, sale) - s) * 0.7, (FIN - s) * 0.9); return e <= 0 ? 0 : 0.034 * Math.sqrt(clamp(e / 0.02)) * fina * (1 + 0.14 * Math.sin(s * 34 - t * 9)); };
+  const pf = 10 + 1.05 * paso(t, 19.7, 21.1), enz = (s: number, d: number) => { if (s < 9) return 0; const e = Math.min(d * 1.2, (Math.min(pf, FINP) - s) * 0.7); return e <= 0 ? 0 : 0.026 * Math.sqrt(clamp(e / 0.014)) * (1 + 0.14 * Math.sin(s * 40 - t * 10)); };
   const moja = mucha ? (sana ? 0.35 + 0.55 * paso(t, 30.4, 32) : 0.34) : paso(t, 13.0, 17.2);
   const mezcla = (s: number, d: number, x: number, y: number) => { const e = Math.min(d, 0.42 * moja - Math.abs(s - SP) * 0.8 - 0.05 * ona(x, y, t)); return e <= 0 ? 0 : 0.09 * Math.sqrt(clamp(e / 0.09)) * (0.8 + 0.35 * ona(x * 0.6, y * 0.6, t)); };
   const chica = 1 - 0.5 * paso(t, 21.4, 22.6);

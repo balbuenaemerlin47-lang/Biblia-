@@ -89,7 +89,7 @@ def lamina(nom,x0,x1,y0,y1,px,CA0=None):
     pl=est*.028*ru1**.7+(1-est)*.02*ru2**.6
     db=sd(BIL);fuera=ras(CAN.buffer(WC+.004)).astype(bool)
     D,i=cKDTree(TP).query(np.c_[xx.ravel(),yy.ravel()]);arc=TS[i].reshape(Hh,W);pq=(arc>9)[...,None]
-    zb,Cb=z.copy(),C.copy();_,zfb,qb=hueco(BIL,WB,.045,.026,0,np.where(pq,hexa('#f3dfae'),hexa('#dfc46a')),np.where(pq,hexa('#94604a'),hexa('#6f7a1e')));z[fuera]=zb[fuera];C[fuera]=Cb[fuera]
+    zb,Cb=z.copy(),C.copy();_,zfb,qb=hueco(BIL,WB,.045,.026,0,np.where(pq,hexa('#f3dfae'),hexa('#dfc46a')),np.where(pq,hexa('#94604a'),hexa('#6f7a1e')));ms=s1(-G(dc,.004/px),WC+.001,WC+.012);z=z*ms+zb*(1-ms);C=C*ms[...,None]+Cb*(1-ms[...,None])
     d,zfa,q=hueco(CAN,WC,.2,.17,pl);den=s1(d,-px,px);pon(den*(est*ru1**1.5+(1-est)*ru2**1.5)*.45*s1(q,0,.3),'#f0a294')
     # papila: la bilis entra por un hueco de la pared
     pa=np.exp(-((xx+.475)**2+(yy-11.055)**2)/.03**2*1.4);z-=.07*pa*(1-den);pon(pa*1.3*(1-den),'#7d8420')
