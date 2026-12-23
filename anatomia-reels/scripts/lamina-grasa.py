@@ -17,7 +17,18 @@ DU=curva([[-.05,11.45],[-.27,11.5],[-.45,11.49],[-.6,11.33],[-.64,11.08],[-.58,1
 CAN=unary_union([E.buffer(-.05),LineString(DU[::30]).buffer(.105)]).buffer(.05).buffer(-.05)      # luz del tubo digestivo
 WC=.052
 DUCT=curva([[-.08,11.78],[-.13,11.62],[-.14,11.42],[-.19,11.24],[-.32,11.12],[-.45,11.06],[-.56,11.04]],6000)
-BIL=LineString(DUCT[::30]).buffer(.028);WB=.02
+arcL=lambda P:np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]
+TRONCO=curva([[-.08,11.78],[-.07,11.86],[-.08,11.94]],400);RAM=[(TRONCO,-0.0)];sT=-arcL(TRONCO)[-1]
+def rama(P,s,n=600):
+    c=curva(P,n);RAM.append((c,s));return c,s-arcL(c)
+D1,q1=rama([[-.08,11.94],[-.2,12.02],[-.38,12.06],[-.58,12.14],[-.78,12.12]],sT);I1,q2=rama([[-.08,11.94],[.03,12.03],[.14,12.12],[.27,12.24],[.44,12.33]],sT)
+for c,q,i,P in((D1,q1,200,[[-.09,.12],[-.13,.27]]),(D1,q1,330,[[-.12,-.09],[-.26,-.2],[-.36,-.36]]),(D1,q1,440,[[-.06,.13],[-.04,.24]]),(I1,q2,230,[[.0,.12],[.03,.25]]),(I1,q2,380,[[-.02,.1],[.02,.2]])):rama([c[i]]+[c[i]+np.array(v) for v in P],q[i])
+RAM=[(c,s,.024-.011*np.clip(-(s-arcL(c))/1.0,0,1)) for c,s in RAM]
+PAN=curva([[.24,11.27],[.1,11.23],[-.06,11.12],[-.2,11.0],[-.34,10.965],[-.46,10.985],[-.56,11.01]],6000)
+print('conducto dentro del páncreas',round(LineString(PAN[::60]).intersection(PA).length/LineString(PAN[::60]).length,2),'ramas en hígado',[round(LineString(c[::20]).intersection(H).length/LineString(c[::20]).length,2) for c,_,_ in RAM])
+BIL=unary_union([LineString(DUCT[::30]).buffer(.028),LineString(PAN[::30]).buffer(.017)]+[LineString(c[i:i+61:20]).buffer(w[i]) for c,_,w in RAM for i in range(0,len(c)-20,40)]);WB=.015
+TP=np.r_[DUCT,PAN]+0;TS=np.r_[arcL(DUCT),10+arcL(PAN)]
+for c,s,_ in RAM:TP=np.r_[TP,c];TS=np.r_[TS,s-arcL(c)]
 # asas del intestino delgado: un solo tubo continuo que sigue al duodeno
 A=[[.82,10.72],[.98,10.55]]
 for i,y in enumerate(np.linspace(10.42,9.0,7)):
@@ -77,7 +88,8 @@ def lamina(nom,x0,x1,y0,y1,px,CA0=None):
     D,i=cKDTree(DU).query(np.c_[xx.ravel(),yy.ravel()]);sl=np.r_[0,np.cumsum(np.hypot(*np.diff(DU,axis=0).T))][i].reshape(Hh,W);ru2=np.abs(np.sin(sl*44+.9*n1))
     pl=est*.028*ru1**.7+(1-est)*.02*ru2**.6
     db=sd(BIL);fuera=ras(CAN.buffer(WC+.004)).astype(bool)
-    zb,Cb=z.copy(),C.copy();_,zfb,qb=hueco(BIL,WB,.045,.026,0,'#dfc46a','#6f7a1e');z[fuera]=zb[fuera];C[fuera]=Cb[fuera]
+    D,i=cKDTree(TP).query(np.c_[xx.ravel(),yy.ravel()]);arc=TS[i].reshape(Hh,W);pq=(arc>9)[...,None]
+    zb,Cb=z.copy(),C.copy();_,zfb,qb=hueco(BIL,WB,.045,.026,0,np.where(pq,hexa('#f3dfae'),hexa('#dfc46a')),np.where(pq,hexa('#94604a'),hexa('#6f7a1e')));z[fuera]=zb[fuera];C[fuera]=Cb[fuera]
     d,zfa,q=hueco(CAN,WC,.2,.17,pl);den=s1(d,-px,px);pon(den*(est*ru1**1.5+(1-est)*ru2**1.5)*.45*s1(q,0,.3),'#f0a294')
     # papila: la bilis entra por un hueco de la pared
     pa=np.exp(-((xx+.475)**2+(yy-11.055)**2)/.03**2*1.4);z-=.07*pa*(1-den);pon(pa*1.3*(1-den),'#7d8420')
@@ -93,10 +105,10 @@ def lamina(nom,x0,x1,y0,y1,px,CA0=None):
         for (dy,dx) in ((0,1),(1,0),(1,1),(1,-1),(1,2),(2,1),(1,-2),(2,-1)):
             A_=idx[:Hh-dy,max(0,-dx):W-max(0,dx)].ravel();B_=(idx[dy:,max(0,dx):W-max(0,-dx) or None])[:Hh-dy].ravel();o=(id2[A_]>=0)&(id2[B_]>=0);I.append(id2[A_[o]]);J.append(id2[B_[o]]);V.append(np.full(o.sum(),np.hypot(dx,dy)*px))
         M=coo_matrix((np.concatenate(V),(np.concatenate(I),np.concatenate(J))),(len(k),len(k))).tocsr()
-        pt=np.c_[xx.ravel()[k],yy.ravel()[k]];src=0 if ini is None else int(np.argmin(np.hypot(*(pt-ini).T)));S=arc.ravel()[k] if arc is not None else np.zeros(len(k)) if CA0 is not None else dijkstra(M,False,src);S[~np.isfinite(S)]=99
+        pt=np.c_[xx.ravel()[k],yy.ravel()[k]];src=0 if ini is None else int(np.argmin(np.hypot(*(pt-ini).T)));S=ini2[k] if (ini2:=(None if arc is None else arc.ravel())) is not None else np.zeros(len(k)) if CA0 is not None else dijkstra(M,False,src);S[~np.isfinite(S)]=99
         qd=np.stack([idx[:-1,:-1].ravel(),idx[1:,:-1].ravel(),idx[:-1,1:].ravel(),idx[1:,1:].ravel()],1);qd=id2[qd[(id2[qd]>=0).all(1)]]
         return np.c_[pt,zz.ravel()[k],S,G(dd,.012/px).ravel()[k]+2.5*px].astype(np.float32),np.r_[qd[:,[0,1,2]],qd[:,[2,1,3]]].astype(np.uint32)
-    D,i=cKDTree(DUCT).query(np.c_[xx.ravel(),yy.ravel()]);arc=np.r_[0,np.cumsum(np.hypot(*np.diff(DUCT,axis=0).T))][i].reshape(Hh,W)
+    
     CA=canal(d>-2.5*px,d,[.62,12.2] if y1>12.3 else [-.12,11.47],zfa);CB=canal((db>-2.5*px)&~(fuera&(np.hypot(xx+.475,yy-11.055)>.075)),db,None,zfb,arc)
     pc=CA[0];arcD=np.r_[0,np.cumsum(np.hypot(*np.diff(DU,axis=0).T))]
     if CA0 is None:
@@ -104,16 +116,23 @@ def lamina(nom,x0,x1,y0,y1,px,CA0=None):
     else:
         from scipy.interpolate import LinearNDInterpolator as LI,NearestNDInterpolator as NI
         o=(CA0[:,0]>x0-.05)&(CA0[:,0]<x1+.05)&(CA0[:,1]>y0-.05)&(CA0[:,1]<y1+.05);v=LI(CA0[o,:2],CA0[o,3])(pc[:,:2]);m=np.isnan(v);v[m]=NI(CA0[o,:2],CA0[o,3])(pc[m,:2]);pc[:,3]=v
-    bl=[P.astype(np.float32),np.round(n.reshape(-1,3)[us]*32767).astype(np.int16),np.round(lin.reshape(-1,3)[us]*255).astype(np.uint8),mp[tri].astype(np.uint32),*CA,*CB];of=[];q=b''
+    bl=[P.astype(np.float32),np.round(n.reshape(-1,3)[us]*32767).astype(np.int16),np.round(lin.reshape(-1,3)[us]*255).astype(np.uint8),mp[tri].astype(np.uint32),np.where(d0<R,ar,-1).ravel()[us].astype(np.float32),*CA,*CB];of=[];q=b''
     for x in bl:
         q+=b'\0'*(-len(q)%4);of.append([len(q),int(x.size)]);q+=x.tobytes()
     open(f'public/organos/lamina-{nom}.bin','wb').write(q);print(nom,W,Hh,'tri',len(tri),'MB',round(len(q)/1e6,1),'s max',CA[0][:,3][CA[0][:,3]<99].max());return of,CA[0]
 if __name__=='__main__':
     M={};M['a'],CA=lamina('a',-1.9,1.9,8.5,13.7,.0055)
-    M['b'],_=lamina('b',-1.12,.34,10.12,12.2,.0022,CA)
+    M['b'],_=lamina('b',-1.12,.40,10.12,12.55,.0022,CA)
     s=CA[:,3];ej=[]
     for a in np.arange(.03,s[s<99].max()-.03,.05):
         o=np.abs(s-a)<.03
         if o.sum()>5:ej.append([round(float(v),4) for v in (*CA[o,:2].mean(0),CA[o,4].max(),a)])
-    M['eje']=ej;M['ducto']=[[round(float(v),4) for v in p] for p in DUCT[::240]];M['asa']=[[round(float(v),4) for v in p] for p in ASA[::8]]
+    M['eje']=ej;M['ducto']=[[round(float(v),4) for v in p] for p in DUCT[::240]];M['pan']=[[round(float(v),4) for v in p] for p in PAN[::200]]
+    from scipy.spatial import cKDTree
+    from shapely.geometry import Point
+    g=np.random.default_rng(7);o=TS<=0;T,S=TP[o],TS[o];K=cKDTree(T);N=[]
+    while len(N)<260:
+        p=g.uniform([-1.0,11.3],[.7,12.5]);dd,i=K.query(p)
+        if .03<dd<.2 and H.buffer(-.05).contains(Point(p)):N.append([round(float(v),4) for v in (*p,*T[i],S[i])])
+    M['nace']=N;M['asa']=[[round(float(v),4) for v in p] for p in ASA[::8]]
     json.dump(M,open('src/organos/lamina.json','w'))

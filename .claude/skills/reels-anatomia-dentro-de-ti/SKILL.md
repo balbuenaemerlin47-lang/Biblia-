@@ -103,6 +103,7 @@ Si el órgano sale infantil, que mande la foto del diseño y otra del órgano re
 
 - `scripts/cortes-planos.py` corta los órganos reales con un plano frontal; `scripts/lamina-grasa.py` arma la lámina en relieve (placa general `a` y placa de detalle `b`) con el canal digestivo y el conducto biliar. Requiere `pip install shapely`.
 - `src/organos/Lamina.tsx`: `Placa3D`, `Liquido` (solo existe dentro del canal, no puede salirse), `Bola`, `Gotas`, `Bilis`, `Escena`. Ejemplo: `MuestraCorte.tsx`.
+- Reel completo de ejemplo: `ReelGrasaCorte.tsx` + `scripts/lamina-vellos.py` (vellosidades) + `scripts/reel-grasa-sonido.py`. Todo líquido va como capa dentro de su conducto, nunca como bolitas sueltas entre órganos. Lo que ya no está (la vesícula) se muestra como recuerdo transparente.
 - Cámara única de frente que va de la vista general al detalle sin cortes. Para otro tema: otra lámina con el mismo método.
 
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)

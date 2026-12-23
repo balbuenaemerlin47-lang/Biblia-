@@ -19,6 +19,7 @@ import {FIN_REEL, ReelIntestino} from './organos/ReelIntestino';
 import {FIN_HUESOS, ReelHuesos} from './organos/ReelHuesos';
 import {MuestraGrasa} from './organos/ReelGrasa';
 import {MuestraCorte} from './organos/MuestraCorte';
+import {ReelGrasaCorte} from './organos/ReelGrasaCorte';
 import {MuestraXenobot} from './MuestraXenobot';
 import {Corazon} from './Corazon';
 import type {Reel as ReelT} from './tipos';
@@ -200,6 +201,7 @@ export const Root: React.FC = () => (
   <Composition id="ReelIntestino" component={ReelIntestino} width={1080} height={1920} fps={30} durationInFrames={FIN_REEL * 30} />
   <Composition id="ReelHuesos" component={ReelHuesos} width={1080} height={1920} fps={30} durationInFrames={FIN_HUESOS * 30} />
   <Composition id="MuestraGrasa" component={MuestraGrasa} width={1080} height={1920} fps={30} durationInFrames={300} />
+  <Composition id="ReelGrasaCorte" component={ReelGrasaCorte} width={1080} height={1920} fps={30} durationInFrames={1152} />
   <Composition id="MuestraCorte" component={MuestraCorte} width={1080} height={1920} fps={30} durationInFrames={390} />
   <Composition id="Mini" component={Mini} width={1920} height={1920} fps={1} durationInFrames={18} />
   <Composition id="MuestraXenobot" component={MuestraXenobot} width={1920} height={1080} fps={30} durationInFrames={310} />

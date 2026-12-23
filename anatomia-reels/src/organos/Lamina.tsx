@@ -12,9 +12,10 @@ import {RUIDO} from './Piezas';
 type Placa = {placa: THREE.BufferGeometry; canal: Float32Array; canalI: Uint32Array; ducto: Float32Array; ductoI: Uint32Array};
 const P: Record<string, Placa> = {};
 const cargar = async (k: 'a' | 'b') => {
-  const b = await (await fetch(staticFile(`organos/lamina-${k}.bin`))).arrayBuffer(), o = (L as unknown as Record<string, number[][]>)[k], g = new THREE.BufferGeometry();
+  const b = await (await fetch(staticFile(`organos/lamina-${k}.bin`))).arrayBuffer(), o = [...(L as unknown as Record<string, number[][]>)[k]], g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b, ...(o[0] as [number, number])), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array(b, ...(o[1] as [number, number])), 3, true));
   g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(b, ...(o[2] as [number, number])), 3, true)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(b, ...(o[3] as [number, number])), 1)); g.computeBoundingSphere();
+  g.setAttribute('asa', new THREE.BufferAttribute(new Float32Array(b, ...(o[4] as [number, number])), 1)); o.splice(4, 1);
   P[k] = {placa: g, canal: new Float32Array(b, ...(o[4] as [number, number])), canalI: new Uint32Array(b, ...(o[5] as [number, number])), ducto: new Float32Array(b, ...(o[6] as [number, number])), ductoI: new Uint32Array(b, ...(o[7] as [number, number]))};
 };
 export const useLamina = () => {
@@ -23,15 +24,22 @@ export const useLamina = () => {
   return ok;
 };
 // carne mate y suave con poro fino
-export const Placa3D: React.FC<{k: 'a' | 'b'; poro?: number; sale?: number}> = ({k, poro = 60}) => {
+export const Placa3D: React.FC<{k: 'a' | 'b'; poro?: number; t?: number; asa?: {av: number; bulto: number; mal: number; oro: number}}> = ({k, poro = 60, t = 0, asa}) => {
+  const U = useMemo(() => ({uT: {value: 0}, uA: {value: 0}, uB: {value: 0}, uM: {value: 0}, uO: {value: 0}}), []);
+  U.uT.value = t; if (asa) { U.uA.value = asa.av; U.uB.value = asa.bulto; U.uM.value = asa.mal; U.uO.value = asa.oro; }
   const m = useMemo(() => {
     const q = new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.52, clearcoat: 0.35, clearcoatRoughness: 0.42, sheen: 0.25, sheenColor: new THREE.Color('#ffc4ae'), sheenRoughness: 0.6});
     q.onBeforeCompile = (s) => {
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>', 'vO=position; vec3 transformed=position;');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; ${RUIDO}`)
+      Object.assign(s.uniforms, U);
+      s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute float asa; varying vec3 vO; varying float vP; varying float vK; uniform float uT,uA,uB,uM,uO;`)
+        .replace('#include <begin_vertex>', `vO=position; vec3 transformed=position; vK=step(0.,asa); { float u=mod(asa-uA,3.2)/3.2; vP=vK*smoothstep(0.,.12,u)*smoothstep(.36,.2,u); float e=vK*smoothstep(-.05,.1,position.z);
+          transformed.z+=e*(.05*uB*vP*uO+.018*sin(asa*7.-uT*2.4)); transformed.xy+=vK*uM*.012*vec2(sin(uT*17.+asa*3.),cos(uT*15.+asa*2.)); }`);
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; varying float vP; varying float vK; uniform float uT,uM,uO; ${RUIDO}`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          totalEmissiveRadiance+=vec3(.95,.52,.05)*vP*uO*.42*(.7+.5*fb(vO*14.)); totalEmissiveRadiance+=vec3(.75,.05,.02)*vK*uM*.08;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           { vec3 q=vO*${poro.toFixed(1)}; float a=fb(q),e=.35; vec3 g=vec3(fb(q+vec3(e,0,0))-a,fb(q+vec3(0,e,0))-a,fb(q+vec3(0,0,e))-a)/e; vec3 v=(viewMatrix*vec4(g,0.)).xyz; normal=normalize(normal-.16*(v-normal*dot(v,normal))); }`)
-        .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=.93+.14*fb(vO*22.);');
+        .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb*=.93+.14*fb(vO*22.); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.06,.05),vK*uM*(.72+.14*sin(uT*6.)));');
     };
     q.customProgramCacheKey = () => 'placa' + poro;
     return q;
