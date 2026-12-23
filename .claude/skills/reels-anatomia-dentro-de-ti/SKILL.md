@@ -99,6 +99,12 @@ Si el órgano sale infantil, que mande la foto del diseño y otra del órgano re
 - **Cierre:** cuerpo entero con los nervios encendiéndose de arriba abajo y la cámara entrando al pecho hasta un túnel de luz.
 - **Fallos a evitar:** anillos de la tráquea que se borran (cuadros 442 a 455) o cambian de color (511 a 517), y un cuadro negro al final (878). Pedir "every structure keeps its shape and color".
 
+### El mismo estilo hecho con código (corte plano en relieve)
+
+- `scripts/cortes-planos.py` corta los órganos reales con un plano frontal; `scripts/lamina-grasa.py` arma la lámina en relieve (placa general `a` y placa de detalle `b`) con el canal digestivo y el conducto biliar. Requiere `pip install shapely`.
+- `src/organos/Lamina.tsx`: `Placa3D`, `Liquido` (solo existe dentro del canal, no puede salirse), `Bola`, `Gotas`, `Bilis`, `Escena`. Ejemplo: `MuestraCorte.tsx`.
+- Cámara única de frente que va de la vista general al detalle sin cortes. Para otro tema: otra lámina con el mismo método.
+
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
 
 Cuando pida un tema para un video largo, TODO el video va con el mejor acabado desde el principio, no solo algunas escenas.
