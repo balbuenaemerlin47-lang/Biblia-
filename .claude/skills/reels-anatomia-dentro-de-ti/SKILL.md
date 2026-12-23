@@ -84,6 +84,7 @@ Si el órgano sale infantil, que mande la foto del diseño y otra del órgano re
 - Lo que viaja por dentro (grasa, bilis, sangre, comida) se ve DENTRO del órgano, nunca cayendo por fuera. A Emerlin no le gustó la grasa como gotas sueltas sobre un torso transparente.
 - Para lograrlo: vista en corte limpio, con las paredes gruesas a los dos lados y el líquido llenando el canal; el músculo lo empuja, no "cae" ni "flota". Decir que fuera de los órganos no hay nada.
 - En planos del cuerpo entero no poner gotas: solo un brillo dentro del órgano. Las gotas, solo en primer plano dentro del canal.
+- Flow inventa el tamaño de los órganos (sacó un estómago gigante y le puso vesícula cuando se pidió sin ella). Dar siempre una imagen inicial hecha con las mallas reales (`MuestraGrasa` en `src/organos/ReelGrasa.tsx`, `PNG=1 fotos-id.mjs`) y pedir en el prompt solo el movimiento, sin volver a describir los órganos.
 - Un prompt en inglés por escena en UN SOLO bloque para copiar una vez: la animación y, al final del mismo bloque, los negativos con "Avoid:". Nunca los negativos aparte. Un solo movimiento de cámara, sin textos en la imagen; cada clip empieza en el último cuadro del anterior.
 
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
