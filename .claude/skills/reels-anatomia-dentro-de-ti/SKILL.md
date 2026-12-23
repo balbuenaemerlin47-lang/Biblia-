@@ -87,6 +87,18 @@ Si el órgano sale infantil, que mande la foto del diseño y otra del órgano re
 - Flow inventa el tamaño de los órganos (sacó un estómago gigante y le puso vesícula cuando se pidió sin ella). Dar siempre una imagen inicial hecha con las mallas reales (`MuestraGrasa` en `src/organos/ReelGrasa.tsx`, `PNG=1 fotos-id.mjs`) y pedir en el prompt solo el movimiento, sin volver a describir los órganos.
 - Un prompt en inglés por escena en UN SOLO bloque para copiar una vez: la animación y, al final del mismo bloque, los negativos con "Avoid:". Nunca los negativos aparte. Un solo movimiento de cámara, sin textos en la imagen; cada clip empieza en el último cuadro del anterior.
 
+### Estilo de referencia: reel de la epiglotis (878 fotogramas revisados, 29,3 s, 8 clips)
+
+- **Vista:** corte anatómico plano (perfil partido por la mitad), nunca un cuerpo de cristal con todos los órganos. Una sola zona llena el cuadro; se ve el canal por dentro con sus paredes. El cuerpo entero sale solo en el cierre.
+- **Look:** tejido rosado y durazno mate, hueso crema, fondo verde azulado muy oscuro y vacío, luz suave, bordes de la figura que se desvanecen.
+- **Color con significado:** el protagonista brilla en dorado desde el primer cuadro; aire celeste, comida amarilla, gota azul, tos blanca. Un color por cosa, siempre el mismo.
+- **Movimiento:** una sola acción por escena, lenta y clara, que empieza en el primer segundo (se dobla, baja, cubre, sale). Lo que viaja sigue el canal pegado a sus paredes.
+- **Cámara:** de frente al corte y sin girar. Casi siempre acercamiento lento (x1,3 a x1,9 en 3 o 4 s); a veces quieta mientras se mueve el órgano, o bajando con lo que viaja.
+- **Escenas:** 3 a 4 s cada una. Son clips SEPARADOS, no encadenados: se unen con un zoom borroso de medio segundo hacia el centro. Cada clip abre con la zona completa y se acerca.
+- **Texto:** 2 a 4 palabras blancas abajo, letra por letra, con una chispa. Etiqueta "Dentro de ti" en la esquina inferior derecha.
+- **Cierre:** cuerpo entero con los nervios encendiéndose de arriba abajo y la cámara entrando al pecho hasta un túnel de luz.
+- **Fallos a evitar:** anillos de la tráquea que se borran (cuadros 442 a 455) o cambian de color (511 a 517), y un cuadro negro al final (878). Pedir "every structure keeps its shape and color".
+
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
 
 Cuando pida un tema para un video largo, TODO el video va con el mejor acabado desde el principio, no solo algunas escenas.
