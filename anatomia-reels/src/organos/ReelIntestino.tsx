@@ -74,7 +74,7 @@ const TXT: [string, number, number][] = [
   ['APRIETA LA *COMIDA*', 3.5, 4.75], ['LA MEZCLA CON *ÁCIDO*', 4.85, 6.4], ['QUEDA UNA *PAPILLA*', 6.8, 8.4], ['LO IMPORTANTE *NO* ES AHÍ', 11.9, 14.5], ['EL *INTESTINO*', 15.2, 17.0], ['CASI *7 METROS*', 18.8, 20.7], ['INTESTINO *DELGADO*', 20.9, 22.4],
   ['+90 % DE LOS *NUTRIENTES*', 24.0, 26.8], ['COMER *NO* ES ALIMENTARSE', 27.7, 29.7], ['TE ALIMENTAS AL *ABSORBER*', 29.9, 32.3], ['¿QUÉ OTRA *PARTE*?', 32.6, 34.5], ['*COMÉNTALO* 👇', 34.65, 36.2],
 ];
-const Texto: React.FC<{s: string; t: number; dur: number; px?: number; ya?: boolean}> = ({s, t, dur, px = 46, ya}) => {
+export const Texto: React.FC<{s: string; t: number; dur: number; px?: number; ya?: boolean}> = ({s, t, dur, px = 46, ya}) => {
   let n = ya ? 999 : Math.floor(t / 0.035);
   return <div style={{position: 'absolute', left: 80, right: 80, top: 1420, transform: 'translateY(-50%)', textAlign: 'center', fontFamily: "'Mont', sans-serif", fontWeight: 900, fontSize: px, lineHeight: 1.18, letterSpacing: '0.05em', opacity: clamp((dur - t) / 0.2), textShadow: '0 0 6px rgba(0,0,0,.95), 0 3px 16px rgba(0,0,0,.95), 0 0 40px rgba(0,0,0,.7)'}}>
     {s.split('*').map((x, i) => { const y = x.slice(0, Math.max(0, n)); n -= x.length; return <span key={i} style={{color: i % 2 ? '#ffd02e' : '#fff'}}>{y}</span>; })}</div>;

@@ -10,23 +10,27 @@ import {Ambiente, camaraEn, K, useUnDibujo} from './Muestra';
 export {azar, barrido, clamp, coser, curva, fib, geoGlobulo, Instancias, mez, paso, pintar, Puntos, unaVez, V, camaraEn};
 export type {K};
 
-export type Carne = {bulto?: number; poro?: number; brillo?: number; dentro?: boolean; emis?: string; ei?: number; borde?: string; bf?: number; ola?: [number, number, number]; tinte?: string; op?: number};
+export type Carne = {bulto?: number; poro?: number; brillo?: number; dentro?: boolean; emis?: string; ei?: number; borde?: string; bf?: number; ola?: [number, number, number]; tinte?: string; op?: number; frente?: number};
 // material húmedo con relieve; ola = [amplitud, frecuencia en z, fase]
-export const MatCarne: React.FC<Carne> = ({bulto = 0.5, poro = 6, brillo = 0.7, dentro = false, emis = '#000', ei = 0, borde = '#ff8a6a', bf = 0.35, ola = [0, 1, 0], tinte = '#fff', op = 1}) => {
+export const MatCarne: React.FC<Carne> = ({bulto = 0.5, poro = 6, brillo = 0.7, dentro = false, emis = '#000', ei = 0, borde = '#ff8a6a', bf = 0.35, ola = [0, 1, 0], tinte = '#fff', op = 1, frente}) => {
+  const conF = frente !== undefined; // solo se ve lo que ya pasó el frente (z mayor), con borde encendido
   const m = useMemo(() => {
-    const u = {uOla: {value: new THREE.Vector3()}, uB: {value: new THREE.Color()}, uBf: {value: 0}};
+    const u = {uOla: {value: new THREE.Vector3()}, uB: {value: new THREE.Color()}, uBf: {value: 0}, uFr: {value: 0}};
     const q = new THREE.MeshPhysicalMaterial({vertexColors: true, roughness: 0.46, clearcoat: brillo, clearcoatRoughness: 0.28, side: dentro ? THREE.BackSide : THREE.FrontSide, transparent: op < 1});
     q.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vO; uniform vec3 uOla;').replace('#include <begin_vertex>', 'vO=position; vec3 transformed=position+normal*uOla.x*sin(position.z*uOla.y-uOla.z);');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform vec3 uB; uniform float uBf; ${RUIDO}`)
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO; uniform vec3 uB; uniform float uBf,uFr; ${RUIDO}`)
+        .replace('#include <clipping_planes_fragment>', !conF ? '#include <clipping_planes_fragment>' : `#include <clipping_planes_fragment>
+          float dF=vO.z-uFr+2.2*(fb(vO*.9)-.5)+.5*(fb(vO*4.)-.5); if(dF<0.) discard;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
           { vec3 q=vO*${poro.toFixed(2)}; float a=fb(q),ee=.35; vec3 gr=vec3(fb(q+vec3(ee,0,0))-a,fb(q+vec3(0,ee,0))-a,fb(q+vec3(0,0,ee))-a)/ee; vec3 gv=(viewMatrix*vec4(gr,0.)).xyz; normal=normalize(normal-${bulto.toFixed(2)}*(gv-normal*dot(gv,normal))); }`)
-        .replace('#include <opaque_fragment>', `float fr=pow(1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.),2.4); outgoingLight+=uB*fr*uBf;\n#include <opaque_fragment>`);
+        .replace('#include <opaque_fragment>', `float fr=pow(1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.),2.4); outgoingLight+=uB*fr*uBf;${conF ? ' outgoingLight+=vec3(1.,.30,.08)*exp(-dF*5.)*.9;' : ''}\n#include <opaque_fragment>`);
     };
-    q.customProgramCacheKey = () => `carne${bulto}|${poro}`;
+    q.customProgramCacheKey = () => `carne${bulto}|${poro}${conF ? 'f' : ''}`;
     return Object.assign(q, {u});
-  }, [bulto, poro, brillo, dentro, op < 1]);
+  }, [bulto, poro, brillo, dentro, op < 1, conF]);
+  m.u.uFr.value = frente ?? 0;
   m.u.uOla.value.set(...ola); m.u.uB.value.set(borde); m.u.uBf.value = bf; m.emissive.set(emis); m.emissiveIntensity = ei; m.color.set(tinte); m.opacity = op;
   return <primitive object={m} attach="material" />;
 };
