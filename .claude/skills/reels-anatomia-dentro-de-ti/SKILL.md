@@ -79,6 +79,13 @@ Cuando Emerlin pida un prompt o una foto para Facebook, entrega prompts completo
 
 Si el órgano sale infantil, que mande la foto del diseño y otra del órgano realista sobre fondo oscuro liso, y se unen con código (recorte con OpenCV, 1080x1350).
 
+## Clips en Flow (prompts de video)
+
+- Lo que viaja por dentro (grasa, bilis, sangre, comida) se ve DENTRO del órgano, nunca cayendo por fuera. A Emerlin no le gustó la grasa como gotas sueltas sobre un torso transparente.
+- Para lograrlo: vista en corte limpio, con las paredes gruesas a los dos lados y el líquido llenando el canal; el músculo lo empuja, no "cae" ni "flota". Decir que fuera de los órganos no hay nada.
+- En planos del cuerpo entero no poner gotas: solo un brillo dentro del órgano. Las gotas, solo en primer plano dentro del canal.
+- Un prompt en inglés por escena con su prompt negativo, un solo movimiento de cámara, sin textos en la imagen; cada clip empieza en el último cuadro del anterior.
+
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
 
 Cuando pida un tema para un video largo, TODO el video va con el mejor acabado desde el principio, no solo algunas escenas.
