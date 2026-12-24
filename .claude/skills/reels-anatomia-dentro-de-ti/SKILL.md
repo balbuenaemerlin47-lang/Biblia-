@@ -120,6 +120,8 @@ Cuando pida "otro tema" o "otro video" de un órgano, se hace en 3D con código 
 - **Texto:** blanco con la palabra clave amarilla, 2 a 4 palabras, letra por letra, abajo. Gancho completo ya puesto en el primer cuadro.
 - **Voz:** acortar las pausas largas a medio segundo. Fondo más bajo que la voz.
 - **Publicación:** si se usan las mallas del atlas, incluir siempre "Modelo 3D: BodyParts3D © DBCLS (CC BY 4.0), adaptado."
+- **Órgano que no está en el atlas** (oído, ojo, etc.): modelarlo con campos de distancia como en `scripts/oido-mallas.py` (medidas reales, relieve y sombras por vértice) y animarlo como en `src/organos/ReelOido.tsx`.
+- **Piezas largas y finas** (huesitos, conductos): encuadrar completas, de lado y sin que la cámara se incline; revisar siempre fotogramas a tamaño grande.
 
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
 
