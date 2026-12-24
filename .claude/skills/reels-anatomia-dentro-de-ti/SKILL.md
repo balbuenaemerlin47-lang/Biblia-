@@ -11,7 +11,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - Temas que funcionan: enseñar algo de UN órgano, como un dato de estudio o curiosidad del cuerpo.
 - Siempre centrado en el órgano y su salud: qué es, dónde está, qué hace y qué pasa cuando falla. NO usar temas de síntoma o situación ("¿por qué te duele el pie?", "¿por qué te mareas?", "¿por qué se te tapan los oídos?"): esos no retienen.
 - Desde dic 2026 ya no hacemos temas de extirpación de órganos: solo enseñanza y curiosidades.
-- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides, corazón, intestino delgado (no te alimentas cuando comes), médula ósea, grasa sin vesícula (continuación de la vesícula, para Flow).
+- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides, corazón, intestino delgado (no te alimentas cuando comes), médula ósea, grasa sin vesícula (continuación de la vesícula), oído interno (células del oído; guion entregado dic 2026).
 
 ## 2. Guion
 - Duración: 35 a 45 s (máximo 60 s), unas 90 a 110 palabras.
@@ -105,6 +105,21 @@ Si el órgano sale infantil, que mande la foto del diseño y otra del órgano re
 - `src/organos/Lamina.tsx`: `Placa3D`, `Liquido` (solo existe dentro del canal, no puede salirse), `Bola`, `Gotas`, `Bilis`, `Escena`. Ejemplo: `MuestraCorte.tsx`.
 - Reel completo de ejemplo: `ReelGrasaCorte.tsx` + `scripts/lamina-vellos.py` (vellosidades) + `scripts/reel-grasa-sonido.py`. Todo líquido va como capa dentro de su conducto, nunca como bolitas sueltas entre órganos. Lo que ya no está (la vesícula) se muestra como recuerdo transparente.
 - Cámara única de frente que va de la vista general al detalle sin cortes. Para otro tema: otra lámina con el mismo método.
+
+## Estilo por defecto para otro tema: el reel de los huesos (pedido por Emerlin, dic 2026)
+
+Cuando pida "otro tema" o "otro video" de un órgano, se hace en 3D con código como "Tu sangre nace dentro de tus huesos" (`src/organos/ReelHuesos.tsx`, sonido `scripts/reel-huesos-sonido.py`). Emerlin solo manda la voz; sin Flow. El corte plano (reel de la grasa) queda para temas donde algo viaja por un canal.
+
+- **Idea:** dato sorprendente de un órgano + viaje a su interior: cuerpo, órgano, tejido, célula, y regreso al cuerpo.
+- **Cuerpo (0 a 6 s y final):** silueta de cristal azul con borde brillante sobre fondo azul oscuro, piezas anatómicas reales con textura mate, vasos rojos y azules, y lo del tema ya moviéndose desde el primer cuadro.
+- **Entrada:** la cámara rodea el órgano, se acerca a su superficie y la atraviesa; el interior se abre en círculo desde el punto tocado (`Abre`), sin corte seco.
+- **Interior (la mayor parte):** la cámara vuela hacia delante por dentro, con paredes orgánicas, húmedas y con agujeros, colores cálidos y luz al fondo; las células pasan cerca de la cámara y se transforman a la vista (crecen, cambian de color, se gastan).
+- **Cifra:** contador grande amarillo que sube mientras la pantalla se llena de lo que se cuenta.
+- **Nombrar partes:** la cámara sale al cuerpo y cada parte se enciende en dorado justo cuando la voz la dice.
+- **Cierre:** la cámara se aleja hasta el cuerpo entero con todo funcionando.
+- **Texto:** blanco con la palabra clave amarilla, 2 a 4 palabras, letra por letra, abajo. Gancho completo ya puesto en el primer cuadro.
+- **Voz:** acortar las pausas largas a medio segundo. Fondo más bajo que la voz.
+- **Publicación:** si se usan las mallas del atlas, incluir siempre "Modelo 3D: BodyParts3D © DBCLS (CC BY 4.0), adaptado."
 
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
 
