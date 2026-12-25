@@ -11,7 +11,7 @@ for (let f = P * Number(yo); f < composition.durationInFrames; f += P * Number(d
   const out = `${dir}/p-${String(f).padStart(5, '0')}.mp4`;
   if (fs.existsSync(out)) continue;
   const t0 = Date.now();
-  await renderMedia({serveUrl, composition, puppeteerInstance: b, chromiumOptions, codec: 'h264', crf: 16, imageFormat: 'jpeg', jpegQuality: 95, muted: true, concurrency: 1, frameRange: [f, Math.min(f + P, composition.durationInFrames) - 1], outputLocation: out + '.tmp.mp4', timeoutInMilliseconds: 180000});
+  await renderMedia({serveUrl, composition, puppeteerInstance: b, chromiumOptions, codec: 'h264', crf: 16, scale: Number(process.env.ESCALA ?? 1), imageFormat: 'jpeg', jpegQuality: 95, muted: true, concurrency: 1, frameRange: [f, Math.min(f + P, composition.durationInFrames) - 1], outputLocation: out + '.tmp.mp4', timeoutInMilliseconds: 180000});
   fs.renameSync(out + '.tmp.mp4', out);
   console.log(out, ((Date.now() - t0) / 1000).toFixed(0) + ' s');
 }

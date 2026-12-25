@@ -11,7 +11,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - Temas que funcionan: enseñar algo de UN órgano, como un dato de estudio o curiosidad del cuerpo.
 - Siempre centrado en el órgano y su salud: qué es, dónde está, qué hace y qué pasa cuando falla. NO usar temas de síntoma o situación ("¿por qué te duele el pie?", "¿por qué te mareas?", "¿por qué se te tapan los oídos?"): esos no retienen.
 - Desde dic 2026 ya no hacemos temas de extirpación de órganos: solo enseñanza y curiosidades.
-- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides, corazón, intestino delgado (no te alimentas cuando comes), médula ósea, grasa sin vesícula (continuación de la vesícula), oído interno (células del oído; guion entregado dic 2026).
+- Si pide "dame otro tema", no repitas los ya hechos: coágulo, picante, hipo, pulmones, cerebro, vejiga, vesícula, epiglotis, hígado, pie dormido, 12 nervios craneales, segundo cerebro, serotonina, páncreas, riñones, úvula (campanilla), bazo, apéndice, amígdalas, timo, diafragma, trompa de Eustaquio, suprarrenales, tiroides, corazón, intestino delgado (no te alimentas cuando comes), médula ósea, grasa sin vesícula (continuación de la vesícula), oído interno (caracol del oído), ojo (el mundo al revés y punto ciego, dic 2026).
 
 ## 2. Guion
 - Duración: 35 a 45 s (máximo 60 s), unas 90 a 110 palabras.
@@ -121,6 +121,8 @@ Cuando pida "otro tema" o "otro video" de un órgano, se hace en 3D con código 
 - **Voz:** acortar las pausas largas a medio segundo. Fondo más bajo que la voz.
 - **Publicación:** si se usan las mallas del atlas, incluir siempre "Modelo 3D: BodyParts3D © DBCLS (CC BY 4.0), adaptado."
 - **Órgano que no está en el atlas** (oído, ojo, etc.): modelarlo con campos de distancia como en `scripts/oido-mallas.py` (medidas reales, relieve y sombras por vértice) y animarlo como en `src/organos/ReelOido.tsx`.
+- **Adelantar trabajo sin la voz:** si pide que empiece el video, entregar el guion y armar un borrador en movimiento con tiempos calculados (unas 3 palabras por segundo). Los tiempos van en un JSON (`ojo-voz.json`: pares voz/diseño) que usan la escena y el sonido; al llegar la voz solo se cambian esos pares y se hace el render final. Ejemplo: `ReelOjo.tsx`, `scripts/ojo-texturas.py`, `scripts/reel-ojo-sonido.py`.
+- **Paisajes u objetos de fuera del cuerpo:** realistas (luz de atardecer, sombras, textura), nunca dibujo infantil.
 - **Piezas largas y finas** (huesitos, conductos): encuadrar completas, de lado y sin que la cámara se incline; revisar siempre fotogramas a tamaño grande.
 
 ## Videos largos para YouTube (16:9, 8 a 10 minutos)
