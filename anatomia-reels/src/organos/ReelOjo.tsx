@@ -14,7 +14,7 @@ import {Cristal, geo, RUIDO, Tejido, useMallas, Vaso, vasosRojos} from './Piezas
 import {Texto} from './ReelIntestino';
 
 // tiempo de la voz → tiempo del diseño (se ajusta cuando llega la grabación)
-const VOZ = TIEMPOS as [number, number][];
+const VOZ = TIEMPOS.voz as [number, number][];
 export const FIN_OJO = VOZ[VOZ.length - 1][0];
 const aDiseno = (t: number) => { let i = 0; while (i < VOZ.length - 2 && t >= VOZ[i + 1][0]) i++; const [a, x] = VOZ[i], [b, y] = VOZ[i + 1]; return x + ((t - a) / (b - a)) * (y - x); };
 
@@ -174,7 +174,7 @@ const Celulas: React.FC<{t: number}> = ({t}) => {
     {/* piso de pigmento */}
     <Instancias geo={unaVez('epr', () => pintar(new THREE.CylinderGeometry(0.29, 0.29, 0.3, 6), (v, c) => { c.set('#2a1220').lerp(C('#7a3a4a'), clamp(v.y * 3 + 0.4)); }))} n={420} f={(i) => { const iz = Math.floor((q[2] + 1) / 0.46) - Math.floor(i / 14), ix = (i % 14) - 6.5; return {p: [(ix + (iz & 1 ? 0.5 : 0)) * 0.53, -3.0, iz * 0.46]}; }}><meshPhysicalMaterial vertexColors roughness={0.5} clearcoat={0.5} /></Instancias>
     {/* luz que baja */}
-    <Instancias geo={unaVez('foton', () => new THREE.CapsuleGeometry(0.011, 0.34, 4, 8))} n={260} f={(i) => { const u = mod1(azar(i) + t * (0.5 + 0.3 * azar(i + 4))); return {p: [(azar(i + 20) - 0.5) * 5, 4.4 - 6.2 * u, q[2] + 0.4 - 11 * azar(i + 60)], s: Math.sin(Math.PI * u) * paso(t, 18.4, 19.4) + 1e-5}; }}><meshBasicMaterial color="#fff0b0" transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} /></Instancias>
+    <Instancias geo={unaVez('foton', () => new THREE.CapsuleGeometry(0.011, 0.34, 4, 8))} n={260} f={(i) => { const u = mod1(azar(i) + t * (0.5 + 0.3 * azar(i + 4))); const x = (azar(i + 20) - 0.5) * 5, y = 4.4 - 6.2 * u, dz = 0.4 - 11 * azar(i + 60); return {p: [x, y, q[2] + dz], s: paso(Math.hypot(x - q[0], y - q[1], dz), 1.6, 3) * Math.sin(Math.PI * u) * paso(t, 18.4, 19.4) + 1e-5}; }}><meshBasicMaterial color="#fff0b0" transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} /></Instancias>
     {/* señal eléctrica: sube por las células y corre por las fibras */}
     <Puntos n={1500} tam={0.1} op={sale} color="#5fe8ff" encima f={(i) => { const c = cel((i * 7) % n), u = mod1(azar(i * 1.3) + t * 0.55); return u < 0.55 ? [c.x + 0.02 * Math.sin(t * 30 + i), -0.4 + 6.0 * u, c.z] : [c.x, 3.2 + 0.1 * azar(i), c.z - (u - 0.55) * 14]; }} brillo={(i) => 0.35 + 0.65 * azar(i + 5)} />
   </Lienzo>;
@@ -219,14 +219,12 @@ const Mundo: React.FC<{t: number}> = ({t}) => {
 // paisaje al derecho; por debajo de la foto sigue la hierba
 const Valle: React.FC<{op: number}> = ({op}) => { const m = useMemo(() => new THREE.ShaderMaterial({transparent: true, depthWrite: false, uniforms: {p: {value: TX.paisaje}, o: {value: 0}}, vertexShader: 'varying vec2 u; void main(){ u=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform sampler2D p; uniform float o; varying vec2 u; void main(){ float v=(u.y-.5)*2.; if(v<0.) v=.10-abs(mod(-v,.2)-.10); vec3 c=texture2D(p,vec2(u.x,v)).rgb; c*=1.-.55*smoothstep(.5,.2,u.y); gl_FragColor=vec4(pow(c,vec3(1./2.2)),o*smoothstep(0.,.12,u.x)*smoothstep(1.,.88,u.x)); }'}), []); m.uniforms.o.value = op; return <primitive object={m} attach="material" />; };
 
-const TXT: [string, number, number][] = [
-  ['LA *CÓRNEA*', 4.7, 5.9], ['LA *PUPILA*', 6.0, 7.3], ['SE *ABRE* Y SE CIERRA', 7.5, 9.3], ['EL *CRISTALINO*', 10.7, 11.9], ['CAMBIA DE *FORMA*', 12.1, 13.9], ['LA *RETINA*', 14.8, 16.1], ['CAE DE *CABEZA*', 16.5, 18.2], ['SEÑAL *ELÉCTRICA*', 22.2, 23.6],
-  ['*NERVIO* ÓPTICO', 24.6, 26.0], ['ATRÁS DE TU *CEREBRO*', 26.4, 28.3], ['VES AL *DERECHO*', 28.9, 30.8], ['AQUÍ SALE EL *NERVIO*', 31.3, 32.7], ['SIN *CÉLULAS*', 32.9, 34.4], ['TU *PUNTO CIEGO*', 35.0, 36.7], ['TU CEREBRO LO *RELLENA*', 36.9, 38.6], ['¿QUÉ OTRA *PARTE*?', 39.1, 41.2], ['*COMÉNTALO* 👇', 41.4, 43.4],
-];
+// textos en segundos de la voz
+const TXT = TIEMPOS.textos as [string, number, number][];
 export const ReelOjo: React.FC = () => {
   LENTE.k = 1.3;
   useFuente();
-  const o1 = useMallas(), o2 = useOjo(), ok = o1 && o2, f = useCurrentFrame(), {fps} = useVideoConfig(), t = aDiseno(f / fps);
+  const o1 = useMallas(), o2 = useOjo(), ok = o1 && o2, f = useCurrentFrame(), {fps} = useVideoConfig(), tv = f / fps, t = aDiseno(tv);
   const g = Math.max(t < 25 ? 1 - paso(t, 24.4, 24.5) : 0, sube(t, 30.6, 31.5, 38.3, 39.2)), c = sube(t, 18.2, 19.0, 23.4, 24.3), m0 = t >= 23.3 && g < 1, verG = t < 19.1 || t > 30.5;
   const vi = <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 60%, rgba(0,2,6,.6) 100%)'}} />, azul = 'radial-gradient(ellipse at 50% 46%, #0f3a5c 0%, #072036 50%, #020812 100%)';
   const n = Math.round(97e6 * paso(t, 19.0, 20.5)), cu = sube(t, 18.9, 19.2, 21.7, 22.0);
@@ -236,8 +234,8 @@ export const ReelOjo: React.FC = () => {
     {ok && c > 0.002 && <Abre k={c}><AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2a1a5c 0%, #0c0620 110%)'}} /><AbsoluteFill><Celulas t={t} /></AbsoluteFill>{vi}</Abre>}
     {m0 ? null : null}
     <AbsoluteFill style={{background: 'linear-gradient(transparent 62%, rgba(0,4,10,.5) 74%, rgba(0,4,10,.35) 100%)'}} />
-    {t < 3.5 && <Texto s="TU OJO VE EL MUNDO *AL REVÉS*" t={t} dur={3.5} px={66} ya />}
-    {TXT.map(([s, x, y]) => (t >= x && t < y ? <Texto key={s} s={s} t={t - x} dur={y - x} px={50} /> : null))}
+    {tv < 3.2 && <Texto s="TU OJO VE EL MUNDO *AL REVÉS*" t={tv} dur={3.2} px={66} ya />}
+    {TXT.map(([s, x, y]) => (tv >= x && tv < y ? <Texto key={s} s={s} t={tv - x} dur={y - x} px={50} /> : null))}
     {cu > 0 && <div style={{position: 'absolute', left: 40, right: 40, top: 1400, transform: 'translateY(-50%)', textAlign: 'center', opacity: cu, fontFamily: "'Mont', sans-serif", fontWeight: 900, textShadow: '0 0 6px rgba(0,0,0,.95), 0 3px 16px rgba(0,0,0,.95), 0 0 40px rgba(0,0,0,.7)'}}><div style={{fontSize: 118, color: '#ffd02e', fontVariantNumeric: 'tabular-nums', lineHeight: 1.05}}>{String(n).replace(/\B(?=(\d{3})+$)/g, ' ')}</div><div style={{fontSize: 46, color: '#fff', letterSpacing: '0.05em'}}>CÉLULAS EN CADA OJO</div></div>}
   </AbsoluteFill>;
 };

@@ -1,7 +1,7 @@
 # Mezcla del reel del ojo (la voz es opcional: usar "-" para el borrador): voz (pausas acortadas) + efectos sincronizados. Uso: python3 scripts/reel-ojo-sonido.py <voz.wav> <salida.wav>
 import json, numpy as np, subprocess, sys
 from scipy.signal import butter, sosfilt
-F='public/sfx/';R=48000;MP=np.array(json.load(open('src/organos/ojo-voz.json')),float);D=float(MP[-1,0]);q=lambda x:float(np.interp(x,MP[:,1],MP[:,0]));N=int(D*R);t=np.arange(N)/R
+F='public/sfx/';R=48000;TI=json.load(open('src/organos/ojo-voz.json'));MP=np.array(TI['voz'],float);D=float(MP[-1,0]);q=lambda x:float(np.interp(x,MP[:,1],MP[:,0]));N=int(D*R);t=np.arange(N)/R
 def lee(f,af='anull'):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 v=np.zeros(0) if sys.argv[1]=='-' else lee(sys.argv[1],'highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=1.5,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=120,loudnorm=I=-15:TP=-1.5:LRA=8')[:N];voz=np.pad(v,(0,N-len(v)))
@@ -43,7 +43,7 @@ for s,v in((.02,.24),(9.55,.2),(16.6,.22),(27.4,.2),(29.0,.18),(34.9,.3)):pon(bo
 pr=np.argmax(np.abs(ri))/R;pon(ri,max(0,29.0-min(pr,2)),.1)
 def camp(f):x=np.arange(int(1.4*R))/R;return sum(a*np.sin(2*np.pi*f*k*x)*np.exp(-x*d) for k,a,d in((1,.6,3.4),(2.01,.25,5),(3.02,.12,8)))*np.minimum(1,x*200)
 for s,f in((.3,523),(1.6,392),(5.0,659),(6.3,784),(11.0,587),(13.4,784),(16.4,440),(20.5,784),(20.6,988),(27.4,659),(28.9,523),(29.0,659),(29.15,784),(35.0,262),(38.0,784),(41.4,784)):pon(camp(f),s,.05)
-for s,L in((4.7,.4),(6.0,.4),(7.5,.8),(10.7,.5),(12.1,.6),(14.8,.4),(16.5,.5),(22.2,.6),(24.6,.5),(26.4,.8),(28.9,.6),(31.3,.7),(32.9,.5),(35.0,.6),(36.9,.8),(39.1,.6),(41.4,.4)):x=te[:int(L*R)].copy();x[-2000:]*=np.linspace(1,0,2000);pon(x,s,.05)
+for s,L in[(float(np.interp(a,MP[:,0],MP[:,1])),min(.8,.035*len(c)))for c,a,b in TI['textos']]:x=te[:int(L*R)].copy();x[-2000:]*=np.linspace(1,0,2000);pon(x,s,.05)
 e=np.convolve(np.abs(voz)[::48],np.ones(120)/120,'same');e=np.interp(t,np.arange(len(e))*48/R,e)
 y=(voz+m*(1-.4*np.clip(e/.05,0,1)))*np.minimum(1,(D-t)/.35);y=np.tanh(y)*1.3
 subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af','alimiter=limit=0.76:level=disabled:attack=3:release=60','-ar','48000',sys.argv[2]],input=y.astype(np.float32).tobytes())
