@@ -36,6 +36,7 @@ for i in range(26):pon(chis(),rng.uniform(32,35.6),.03*rng.uniform(.3,1))
 for _ in range(30):pon(toque(rng.choice([1320,1568,1760,2093,2637])),rng.uniform(25.4,28.6),.018*rng.uniform(.4,1))   # células nuevas
 def baja(f0,f1,d):x=np.arange(int(d*R))/R;f=f0*(f1/f0)**(x/d);return np.sin(2*np.pi*np.cumsum(f)/R)*np.sin(np.pi*x/d)
 for i in range(9):pon(baja(130,210,.26),15.9+i*.34,.09)   # bombeo
+for i in range(15):pon(toque(rng.choice([523,659,784])),20.2+i*.144*2.0,.030);pon(burb(rng.uniform(300,600)),20.25+i*.288,.06)
 pon(baja(520,160,1.0),14.7,.07);pon(baja(420,210,1.0),22.6,.06);pon(baja(260,520,1.2),26.0,.05);pon(baja(300,90,1.6),32.0,.10)
 n=lambda x:x/np.abs(x).max()
 w,bo,ri,te=n(lee(F+'whoosh.wav')),n(lee(F+'boom.wav')),n(lee(F+'riser.wav')),n(lee(F+'teclas.wav'));ini=np.argmax(np.abs(w))/R
