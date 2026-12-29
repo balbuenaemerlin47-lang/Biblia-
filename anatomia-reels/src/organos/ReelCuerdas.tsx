@@ -70,7 +70,7 @@ const punto = (v: number, th: number, p: Lar, o: number[]) => {
     x = x * (1 - kc) + sg * ancho * kc;
     y += kc * g * (0.75 * p.amp * fo * Math.sin(p.fase - 0.5) + 0.05 * p.ab * s) + (p.ten < 0 ? 0.10 * p.ten * ca(v, 15.5, 17.5) * (1 - ca(v, 18, 20)) * fo - 0.06 * p.ten * Math.exp(-(((v - 14) / 1.4) ** 2)) * fo : 0.05 * p.ten * ca(v, 15.5, 17.2) * (1 - ca(v, 18, 20)) * fo);
     // nódulos
-    const nn = p.nod * Math.exp(-(((s - 0.40) / 0.040) ** 2)) * Math.exp(-(((v - 14.9) / 0.62) ** 2)); y += 0.085 * nn;
+    const nn = p.nod * Math.exp(-(((s - 0.40) / 0.040) ** 2)) * Math.exp(-(((v - 14.9) / 0.62) ** 2)); y += 0.105 * nn;
   }
   // anillos de la tráquea
   if (v > 19) { const r = 0.045 * Math.cos((y / 0.42) * 2 * Math.PI) * ca(v, 19, 20.3) * (c0 > -0.75 ? 1 : 0.2); x -= r * s0; z -= r * c0; }
@@ -102,11 +102,11 @@ const MUC = `
   float v=q.x; vec3 rosa=mix(vec3(.50,.11,.09),vec3(.80,.32,.25),fb(p*3.1)); vec3 hondo=vec3(.42,.085,.075);
   vec3 c=mix(rosa,hondo,.45*smoothstep(6.5,9.,v)*(1.-smoothstep(9.,10.,v))+.75*exp(-pow((v-11.9)/.75,2.)));
   float cu=smoothstep(12.5,13.7,v)*(1.-smoothstep(17.2,18.4,v)); vec3 per=mix(vec3(.74,.47,.38),vec3(.93,.77,.67),smoothstep(.22,.72,fb(vec3(q.x*2.6,p.y*2.,p.z*1.7))*.7+.3*fb(vec3(q.x*9.,1.,p.z*2.4)))); per*=mix(vec3(.62,.42,.38),vec3(1.),smoothstep(12.6,14.3,v));
-  per=mix(per,mix(vec3(.60,.07,.05),vec3(.82,.24,.17),fb(p*5.)),rojo*.9); c=mix(c,per,cu);
+  per=mix(per,mix(vec3(.58,.07,.055),vec3(.84,.27,.20),fb(p*5.)),rojo*(.62+.30*smoothstep(13.4,14.8,v))); c=mix(c,per,cu);
   c=mix(c,vec3(.80,.40,.33),smoothstep(18.,19.5,v)*.7); float an=.5+.5*cos(p.y/.42*6.2832); c=mix(c,vec3(.93,.74,.66),smoothstep(19.4,20.4,v)*smoothstep(.35,.8,an)*.8);
   // capilares finos
   vec3 w=p*2.2+.5*vec3(fb(p*2.),fb(p*2.+5.),fb(p*2.+9.)); float r=1.-abs(2.*rn(w*2.1+21.)-1.), r2=1.-abs(2.*rn(w*4.6+37.)-1.); float gz=smoothstep(.35,.62,fb(p*1.7+3.)); float ve=smoothstep(.945,.995,r)*.50*gz+smoothstep(.94,.995,r2)*.42*smoothstep(.4,.65,fb(p*2.4+8.))+smoothstep(.90,.99,1.-abs(2.*rn(w*10.5+2.)-1.))*.20*gz; c=mix(c,vec3(.50,.03,.04),ve*(.75-.35*cu+.35*rojo*cu));
-  float s=(1.-q.y)*.5; float n=nod*exp(-pow((s-.40)/.045,2.))*exp(-pow((v-14.9)/.75,2.)); c=mix(c,vec3(.98,.84,.66),clamp(n*1.5,0.,1.)*.8);
+  float s=(1.-q.y)*.5; float n=nod*exp(-pow((s-.40)/.045,2.))*exp(-pow((v-14.9)/.75,2.)); c=mix(c,vec3(.98,.86,.66),clamp(n*1.9,0.,1.)*.92);
   return c; }`;
 const MatLar: React.FC<{rojo?: number; nod?: number; corte?: number; oro?: number}> = ({rojo = 0, nod = 0, corte = 0, oro = 0}) => {
   const m = useMemo(() => {
@@ -114,7 +114,7 @@ const MatLar: React.FC<{rojo?: number; nod?: number; corte?: number; oro?: numbe
     q.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 rep,niv; varying vec3 vR,vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvR=rep; vQ=niv;');
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vR,vQ; uniform float uR,uN,uK,uO; ${RUIDO} ${MUC}`)
-        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(uK>.5 && vQ.y>0.) discard;')
+        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n if(uK>.5 && uK<1.5 && vQ.y>0.) discard; if(uK>1.5 && vQ.x<12.3) discard;')
         .replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb=muc(vR,vQ,uR,uN);')
         .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { float cu=smoothstep(12.5,13.7,vQ.x)*(1.-smoothstep(17.2,18.4,vQ.x)); vec3 q=vR*mix(vec3(9.),vec3(16.,8.,3.),cu); float a=fb(q),e=.35; vec3 gr=vec3(fb(q+vec3(e,0,0))-a,fb(q+vec3(0,e,0))-a,fb(q+vec3(0,0,e))-a)/e; vec3 gv=(viewMatrix*vec4(gr,0.)).xyz; normal=normalize(normal-mix(.34,.14,cu)*(gv-normal*dot(gv,normal))); }')
         .replace('#include <opaque_fragment>', 'float fr=pow(1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.),2.4); outgoingLight+=vec3(1.,.46,.34)*fr*.16; { float cu=smoothstep(13.,14.4,vQ.x)*(1.-smoothstep(16.6,17.8,vQ.x)); outgoingLight+=vec3(1.,.70,.22)*uO*cu*(.18+fr*.9); }\n#include <opaque_fragment>'); };
@@ -150,12 +150,52 @@ const cara = (p: Lar) => { const W: number[][] = [], fr2 = (i: number, k: number
   const f = new THREE.BufferGeometry(); f.setAttribute('position', new THREE.Float32BufferAttribute(fr, 3)); f.setAttribute('color', new THREE.Float32BufferAttribute(fc, 3)); f.setIndex(W.flat()); f.setAttribute('normal', new THREE.Float32BufferAttribute(fr.map((_, i) => (i % 3 === 2 ? 1 : 0)), 3));
   return {gs, f};
 };
-const Laringe: React.FC<{p: Lar; rojo?: number; corte?: boolean; oro?: number}> = ({p, rojo = 0, corte = false, oro = 0}) => {
+const Laringe: React.FC<{p: Lar; rojo?: number; corte?: boolean; oro?: number; plano?: boolean}> = ({p, rojo = 0, corte = false, oro = 0, plano = false}) => {
   const g = useMemo(crear, []); poner(g, p); const c = corte ? cara(p) : null;
-  return <><mesh geometry={g} frustumCulled={false}><MatLar rojo={rojo} nod={p.nod} corte={corte ? 1 : 0} oro={oro} /></mesh>
+  return <><mesh geometry={g} frustumCulled={false}><MatLar rojo={rojo} nod={p.nod} corte={plano ? 2 : corte ? 1 : 0} oro={oro} /></mesh>
     {c && <>{c.gs.map((q, i) => <mesh key={i} geometry={q}><MatCorte /></mesh>)}<mesh geometry={c.f}><meshPhysicalMaterial vertexColors roughness={0.35} clearcoat={0.8} side={THREE.DoubleSide} /></mesh></>}</>;
 };
 const Aire: React.FC<{n: number; r: number; f: (i: number) => [number, number, number]; b: (i: number) => number; c?: string; ojo?: number[]}> = ({n, r, f, b, c = '#7fdcff', ojo}) => <Instancias geo={unaVez('aireG', () => new THREE.SphereGeometry(1, 8, 6))} n={n} f={(i) => { const p = f(i), e = Math.max(1e-5, r * b(i) * (ojo ? paso(Math.hypot(p[0] - ojo[0], p[1] - ojo[1], p[2] - ojo[2]), 0.9, 2.0) : 1)); return {p, s: [e * 0.42, e * 3.4, e * 0.42]}; }}><meshBasicMaterial color={c} transparent opacity={0.5} depthWrite={false} toneMapped={false} /></Instancias>;
+// lámina de atlas: corte horizontal del cuello a la altura de las cuerdas (cartílago tiroides en V, músculos, aritenoides)
+const CONT = [[0, 1.62], [0.5, 1.3], [1.12, 0.6], [1.68, -0.25], [1.98, -1.05], [1.9, -1.62], [1.15, -1.82], [0, -1.78], [-1.15, -1.82], [-1.9, -1.62], [-1.98, -1.05], [-1.68, -0.25], [-1.12, 0.6], [-0.5, 1.3]];
+const NR = 26, NP = 5;
+const contorno = () => unaVez('contL', () => { const c = new THREE.CatmullRomCurve3(CONT.map(([x, z]) => V(x, 0, z)), true, 'centripetal'), P = c.getPoints(2000), out: number[] = []; for (let j = 0; j < NT; j++) { const th = ((j + 0.5) / NT) * 2 * Math.PI; let m = -9, q = P[0]; for (const a of P) { const l = Math.hypot(a.x, a.z), k = (a.x * Math.sin(th) + a.z * Math.cos(th)) / l; if (k > m) { m = k; q = a; } } out.push(q.x, q.z); } return out as unknown as THREE.BufferGeometry; }) as unknown as number[];
+const crearPlano = () => { const n = (NR + 1 + NP) * NT, g = new THREE.BufferGeometry(), idx: number[] = []; for (let i = 0; i < NR + NP; i++) for (let j = 0; j < NT; j++) { const j2 = (j + 1) % NT, a = i * NT + j, b = i * NT + j2, c = a + NT, d = b + NT; if (i !== NR) idx.push(a, c, b, b, c, d); }
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('rad', new THREE.BufferAttribute(new Float32Array(n), 1)); g.setIndex(idx); return g; };
+const Plano: React.FC<{p: Lar}> = ({p}) => {
+  const g = useMemo(crearPlano, []), P = g.attributes.position.array as Float32Array, N = g.attributes.normal.array as Float32Array, D = g.attributes.rad.array as Float32Array, o = [0, 0, 0], O = contorno();
+  for (let j = 0; j < NT; j++) { punto(12.32, ((j + 0.5) / NT) * 2 * Math.PI, p, o); const X = O[j * 2], Z = O[j * 2 + 1], L = Math.hypot(X, Z);
+    for (let i = 0; i <= NR; i++) { const k = i / NR, m = i * NT + j; P[m * 3] = o[0] + (X - o[0]) * k; P[m * 3 + 1] = o[1] + (0.2 - o[1]) * Math.min(1, k * 6) - 0.05 * Math.max(0, (k - 0.93) / 0.07) ** 2; P[m * 3 + 2] = o[2] + (Z - o[2]) * k; const e = Math.max(0, (k - 0.93) / 0.07); N[m * 3] = (X / L) * e; N[m * 3 + 1] = 1; N[m * 3 + 2] = (Z / L) * e; D[m] = Math.hypot(X - o[0], Z - o[2]) * k; }
+    for (let i = 0; i < NP; i++) { const m = (NR + 1 + i) * NT + j, q = i / (NP - 1), f = 1 - 0.10 * q; P[m * 3] = X * f; P[m * 3 + 1] = 0.15 - 1.5 * q; P[m * 3 + 2] = Z * f; N[m * 3] = X / L; N[m * 3 + 1] = 0.1; N[m * 3 + 2] = Z / L; D[m] = -1; } }
+  for (const k of ['position', 'normal', 'rad']) g.attributes[k].needsUpdate = true;
+  const mat = useMemo(() => { const u = {uA: {value: 0}}, q = new THREE.MeshPhysicalMaterial({color: '#fff', roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.25, side: THREE.DoubleSide});
+    q.onBeforeCompile = (h) => { Object.assign(h.uniforms, u);
+      h.vertexShader = h.vertexShader.replace('#include <common>', '#include <common>\nattribute float rad; varying float vD; varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvO=position; vD=rad;');
+      h.fragmentShader = h.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vD; varying vec3 vO; uniform float uA; ${RUIDO}
+          float cap(vec2 p,vec2 a,vec2 b,float r){ vec2 q=p-a,d=b-a; float h=clamp(dot(q,d)/dot(d,d),0.,1.); return length(q-d*h)-r; }
+          float tri(vec2 p,vec2 a,vec2 b,vec2 c,float r){ return min(min(cap(p,a,b,r),cap(p,b,c,r)),min(cap(p,c,a,r),length(p-(a+b+c)/3.)-r*1.5)); }`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+          vec3 cart=mix(vec3(.26,.42,.52),vec3(.66,.80,.86),fb(vO*vec3(5.,2.,5.))*.75+.25*fb(vO*17.));
+          if(vD<0.){ diffuseColor.rgb=mix(cart*.9,vec3(.55,.12,.09),smoothstep(-1.0,-1.35,vO.y)); } else {
+          vec2 p=vec2(abs(vO.x),vO.z); p+=.035*(vec2(fb(vO*3.5),fb(vO*3.5+9.))-.5);
+          float lam=min(cap(p,vec2(0.,1.40),vec2(.98,.52),.115),min(cap(p,vec2(.98,.52),vec2(1.62,-.50),.115),cap(p,vec2(1.62,-.50),vec2(1.78,-1.42),.12)));
+          vec3 grasa=mix(vec3(.62,.32,.10),vec3(.84,.56,.24),fb(vO*9.));
+          float fi=smoothstep(.3,.7,rn(vec3(p.x*34.+3.*fb(vO*3.),p.y*3.,1.))*.7+.3*rn(vec3(p*22.,3.)));
+          vec3 mus=mix(vec3(.55,.115,.08),vec3(.30,.018,.02),fi)*(.7+.6*fb(vO*4.));
+          vec3 c=mix(mus,grasa,smoothstep(.20,.12,lam)*.85);
+          // detrás: músculos que juntan las cuerdas, con fibras cruzadas
+          float at=smoothstep(-1.12,-1.24,p.y); float f2=smoothstep(.3,.7,rn(vec3(p.x*3.,p.y*36.,5.))); c=mix(c,mix(vec3(.55,.125,.085),vec3(.30,.02,.022),f2),at*smoothstep(.10,.16,lam));
+          c=mix(c,vec3(.93,.80,.72),smoothstep(.045,.02,lam)); c=mix(c,cart,smoothstep(.012,-.012,lam));
+          // aritenoides: giran y se separan al abrir
+          vec2 a0=vec2(.13+.36*uA,-.80),b0=vec2(.20+.34*uA,-1.16),c0=vec2(.56+.22*uA,-1.04); float ar=tri(p,a0,b0,c0,.085); c=mix(c,vec3(.93,.80,.72),smoothstep(.04,.015,ar)); c=mix(c,cart*1.04,smoothstep(.012,-.012,ar));
+          // forro húmedo del canal
+          c=mix(vec3(.66,.20,.15),c,smoothstep(.05,.09,vD));
+          diffuseColor.rgb=c; }`)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n { vec3 q=vO*11.; float a=fb(q),e=.35; vec3 gr=vec3(fb(q+vec3(e,0,0))-a,fb(q+vec3(0,e,0))-a,fb(q+vec3(0,0,e))-a)/e; vec3 gv=(viewMatrix*vec4(gr,0.)).xyz; normal=normalize(normal-.28*(gv-normal*dot(gv,normal))); }')
+        .replace('#include <opaque_fragment>', 'float fr=pow(1.-clamp(abs(dot(normalize(normal),normalize(vViewPosition))),0.,1.),2.4); outgoingLight+=vec3(.35,.65,1.)*fr*(vD<0.?.55:.10);\n#include <opaque_fragment>'); };
+    q.customProgramCacheKey = () => 'planol'; return Object.assign(q, {u}); }, []);
+  mat.u.uA.value = p.ab; return <mesh geometry={g} frustumCulled={false}><primitive object={mat} attach="material" /></mesh>;
+};
 // cámara con "arriba" propio: en la vista desde arriba, el frente del cuello queda arriba
 const Cam: React.FC<{C: K[]; t: number; up?: [number, number, number]; bra?: number; near?: number}> = ({C: c, t, up = [0, 1, 0], bra = 0.012, near = 0.03}) => {
   const cam = useThree((s) => s.camera) as THREE.PerspectiveCamera, q = camaraEn(c, t);
@@ -172,30 +212,31 @@ const estado = (t: number): Lar => {
   return {ab: 0.03 + 0.97 * abre, fase: faseEn(t), amp: vib * (0.062 - 0.030 * ag + 0.040 * gr + 0.022 * gri - 0.012 * nod), nod, ten: ag - gr};
 };
 const ARR: K[] = [
-  [4.4, [0, 4.3, -1.3], [0, 0.4, -0.30], 58], [6.2, [0, 3.0, -0.95], [0, 0.1, -0.32], 58], [9.0, [0.05, 2.15, -0.75], [0, 0.05, -0.30], 58], [10.4, [0.24, 1.75, -0.62], [-0.04, 0.05, 0.02], 58], [11.5, [0.20, 1.95, -0.70], [0, 0.05, -0.28], 56], [13.0, [0, 2.15, -0.65], [0, 0.05, -0.30], 56], [14.8, [0, 2.6, -0.85], [0, 0.0, -0.32], 58], [16.4, [0, 1.45, -0.45], [0, -0.6, -0.24], 60], [17.6, [0, 2.3, -0.75], [0, 0.05, -0.30], 58], [19.2, [0, 1.95, -0.7], [0, 0.05, -0.30], 58],
+  [4.4, [0, 8.6, -4.6], [0, 0, -0.55], 46], [6.2, [0.2, 6.2, -3.2], [0, 0, -0.45], 46], [9.0, [0.1, 4.3, -2.0], [0, 0, -0.35], 46], [10.6, [1.2, 3.7, -2.7], [0, 0, -0.38], 46], [11.8, [0.3, 4.1, -1.8], [0, 0.05, -0.36], 46], [13.0, [0, 4.2, -1.6], [0, 0, -0.35], 46], [14.8, [-0.3, 4.6, -2.2], [0, 0, -0.42], 46], [16.4, [0, 3.4, -1.3], [0, -0.3, -0.34], 46], [17.6, [0.2, 4.2, -2.0], [0, 0, -0.40], 46], [19.2, [0, 3.6, -1.7], [0, 0, -0.35], 46],
 ];
-const ARR2: K[] = [[22.2, [-0.35, 2.2, -0.9], [0, 0.05, -0.30], 58], [23.4, [0, 1.95, -0.6], [0, 0.05, -0.28], 58], [24.8, [0.25, 1.95, -0.7], [0, 0.05, -0.28], 58], [26.0, [0.05, 1.95, -0.8], [0, 0.05, -0.28], 58], [27.2, [0, 2.2, -0.75], [0, 0.05, -0.30], 58], [29.6, [0, 3.4, -1.0], [0, 0.4, -0.34], 58]];
-const ARR3: K[] = [[31.8, [0, 2.6, -0.85], [0, 0.05, -0.30], 58], [33.6, [0.1, 1.85, -0.7], [0, 0.05, -0.26], 58], [35.2, [0.32, 1.25, -0.55], [0, 0.10, -0.04], 56], [37.2, [-0.26, 1.2, -0.55], [0, 0.10, -0.06], 56], [38.6, [0, 1.8, -0.7], [0, 0.05, -0.26], 58], [40.2, [0, 2.9, -0.9], [0, 0.1, -0.30], 58]];
+const ARR2: K[] = [[22.2, [-0.9, 4.3, -2.4], [0, 0, -0.38], 46], [23.6, [-0.2, 3.7, -1.6], [0, 0, -0.35], 46], [24.8, [0.4, 3.7, -1.7], [0, 0, -0.35], 46], [26.0, [0.6, 3.6, -1.9], [0, 0, -0.35], 46], [27.2, [0.1, 4.3, -2.1], [0, 0, -0.40], 46], [29.6, [0, 7.2, -3.6], [0, 0.2, -0.5], 46]];
+const ARR3: K[] = [[31.8, [0.4, 5.4, -2.8], [0, 0, -0.42], 46], [33.6, [0.3, 3.9, -1.9], [0, 0, -0.34], 46], [35.4, [1.1, 3.25, -2.1], [0, 0, -0.28], 46], [37.2, [-0.9, 3.2, -2.1], [0, 0, -0.28], 46], [38.6, [0, 3.7, -1.8], [0, 0, -0.32], 46], [40.2, [0, 7.0, -3.4], [0, 0, -0.5], 46]];
 const Anillos: React.FC<{t: number; a: number; z: number; cada: number; color?: string}> = ({t, a, z, cada, color = '#1f8fe0'}) => { // ondas de sonido que suben desde las cuerdas
   const k = sube(t, a, a + 0.4, z - 0.4, z), v = 1.5; if (k <= 0) return null;
   return <Instancias geo={unaVez('aro', () => new THREE.TorusGeometry(1, 0.012, 8, 72).rotateX(Math.PI / 2))} n={16} f={(i) => { const u = mod1(t * (v / (cada * 16)) + i / 16) * cada * 16, y = 0.15 + u, r = 0.10 + 0.42 * Math.pow(u, 0.8); return {p: [0, y, -0.02 - 0.1 * u], s: u < 2.2 ? [r * 0.8, 1 + r, r * 1.3] : 1e-5, c: H(color).multiplyScalar(k * paso(u, 0, 0.15) * (1 - paso(u, 0.6, 1.8)) * 0.42)}; }}><meshBasicMaterial transparent blending={THREE.AdditiveBlending} depthWrite={false} depthTest={false} toneMapped={false} /></Instancias>;
 };
 const Arriba: React.FC<{t: number}> = ({t}) => {
   const p = estado(t), C1 = t < 20.6 ? ARR : t < 30.6 ? ARR2 : ARR3, q = camaraEn(C1, t), rojo = paso(t, 32.2, 34.0), aire = sube(t, 13.8, 14.6, 16.6, 17.2), med = sube(t, 11.3, 11.9, 12.8, 13.3), fuga = sube(t, 37.2, 38, 40, 41), ch = Math.pow(Math.max(0, -Math.sin(p.fase - 0.72)), 6) * (p.ab < 0.1 ? 1 : 0) * clamp(p.amp / 0.05);
-  const largo = 0.83 * 2 * paso(t, 11.4, 12.2);
+  const dq = Math.hypot(q[0] - q[3], q[1] - q[4], q[2] - q[5]), largo = 0.83 * 2 * paso(t, 11.4, 12.2);
   return <Lienzo amb={0.20}>
-    <Cam C={C1} t={t} up={[0, 0.12, 1]} />
-    <ambientLight intensity={0.12} color="#ffd8c8" />
-    <pointLight position={[q[0] + 0.35, q[1] + 0.25, q[2] + 0.1]} intensity={(2.6 + 2.0 * q[1]) * 0.50} color="#fff3e6" distance={9} decay={1.6} /><pointLight position={[-0.9, 1.9, 0.3]} intensity={0.6} color="#ffb59a" distance={4} /><pointLight position={[0, -1.6, 0]} intensity={2.4 * p.ab} color="#ff9a80" distance={3.4} />
-    <Laringe p={p} rojo={rojo} oro={sube(t, 4.9, 5.4, 6.2, 6.9) * 0.8 + med * 0.5} />
+    <Cam C={C1} t={t} up={[0, 0.25, 1]} />
+    <ambientLight intensity={0.08} color="#cfe4ff" /><directionalLight position={[4.5, 5, 4]} intensity={1.15} color="#ffeedd" /><directionalLight position={[-6, 2, -4]} intensity={0.9} color="#3fb2ff" /><pointLight position={[q[0] * 0.6, 1.9, -0.9]} intensity={0.7} color="#fff3e6" distance={5} /><pointLight position={[0, -1.6, 0]} intensity={2.4 * p.ab} color="#ff9a80" distance={3.4} />
+    <Laringe p={p} plano rojo={rojo} oro={sube(t, 4.9, 5.4, 6.2, 6.9) * 0.8 + med * 0.5} /><Plano p={p} />
+    {/* el cuello alrededor */}
+    <group scale={10} position={[0.65, -148.25, -0.85]}><Cristal g={G.piel2} f={0.75} cerca={[dq * 1.0, dq * 1.35]} orden={6} /><Cristal g={G.columna} f={0.4} color="#bcd8ff" pot={1.5} cerca={[dq * 0.9, dq * 1.25]} orden={5} /></group>
     {/* el aire entra y sale entre las cuerdas abiertas */}
-    {aire > 0.01 && <Aire ojo={q} n={620} r={0.020 * aire} f={(i) => { const u = mod1(azar(i) - (t - 13.8) * (0.42 + 0.2 * azar(i + 9))), y = -5 + 8.5 * u, an = azar(i + 40) * 6.283, r = Math.sqrt(azar(i + 80)), g = Math.exp(-((y / 0.55) ** 2)); return [r * Math.cos(an) * (0.55 - 0.36 * g), y, -0.12 - 0.16 * g + r * Math.sin(an) * (0.6 - 0.12 * g)]; }} b={(i) => 0.35 + 0.65 * azar(i + 7)} />}
-    {fuga > 0.01 && <Aire ojo={q} n={260} r={0.013 * fuga} f={(i) => { const u = mod1(azar(i) + t * (0.7 + 0.4 * azar(i + 9))), lado = i % 2, an = azar(i + 40) * 6.283; return [0.02 * Math.cos(an) + u * u * 0.55 * Math.cos(an), 0.05 + 1.5 * u, (lado ? -0.36 : 0.52) + 0.2 * (azar(i + 3) - 0.5) + u * u * 0.4 * Math.sin(an)]; }} b={(i) => 0.3 + 0.7 * azar(i + 7)} />}
+    {aire > 0.01 && <Aire ojo={q} n={620} r={0.020 * aire} f={(i) => { const u = mod1(azar(i) - (t - 13.8) * (0.42 + 0.2 * azar(i + 9))), y = -5 + 6.4 * u, an = azar(i + 40) * 6.283, r = Math.sqrt(azar(i + 80)), g = Math.exp(-((y / 0.55) ** 2)); return [r * Math.cos(an) * (y > 0 ? 0.20 + 0.10 * y : 0.55 - 0.36 * g), y, -0.12 - 0.16 * g + r * Math.sin(an) * (y > 0 ? 0.46 : 0.6 - 0.12 * g)]; }} b={(i) => (0.35 + 0.65 * azar(i + 7)) * (1 - paso(mod1(azar(i) - (t - 13.8) * (0.42 + 0.2 * azar(i + 9))), 0.86, 1))} />}
+    {fuga > 0.01 && <Aire ojo={q} n={260} r={0.013 * fuga} f={(i) => { const u = mod1(azar(i) + t * (0.7 + 0.4 * azar(i + 9))), lado = i % 2, an = azar(i + 40) * 6.283; return [0.02 * Math.cos(an) + u * u * 0.10 * Math.cos(an), 0.05 + 0.55 * u, (lado ? -0.36 : 0.40) + 0.2 * (azar(i + 3) - 0.5) + u * u * 0.08 * Math.sin(an)]; }} b={(i) => (0.3 + 0.7 * azar(i + 7)) * (1 - paso(mod1(azar(i) + t * (0.7 + 0.4 * azar(i + 9))), 0.6, 1))} />}
     {/* chispa al chocar */}
     {ch > 0.02 && <Puntos n={70} tam={0.09} color={rojo > 0.4 ? '#ff8a5a' : '#ffe2a0'} op={ch * 0.22} f={(i) => [0, 0.10, 0.72 - 1.36 * (i / 69)]} brillo={(i) => Math.sin((Math.PI * i) / 69) * (p.nod > 0.5 ? Math.exp(-(((i / 69 - 0.42) / 0.12) ** 2)) : 1)} />}
     {/* medida */}
     {med > 0.01 && <group position={[0.34, 0.44, 0]}><mesh position={[0, 0, 0.83 - largo / 2]}><boxGeometry args={[0.022, 0.006, Math.max(0.001, largo)]} /><meshBasicMaterial color="#ffd23a" transparent opacity={med} toneMapped={false} /></mesh>{Array.from({length: 17}, (_, i) => i / 16).map((u) => (u * 1.66 <= largo + 1e-3 ? <mesh key={u} position={[0.045, 0, 0.83 - u * 1.66]}><boxGeometry args={[u === 0 || u === 1 ? 0.16 : Math.round(u * 16) % 5 ? 0.05 : 0.09, 0.006, 0.016]} /><meshBasicMaterial color="#ffd23a" transparent opacity={med} toneMapped={false} /></mesh> : null))}</group>}
-    <Anillos t={t} a={22.9} z={24.9} cada={0.16} color="#1f8fe0" /><Anillos t={t} a={25.2} z={27.1} cada={0.55} color="#e07a18" /><Anillos t={t} a={27.3} z={29.9} cada={0.3} color="#d89a20" />
+    <Anillos t={t} a={22.9} z={24.9} cada={0.24} color="#1f8fe0" /><Anillos t={t} a={25.2} z={27.1} cada={0.55} color="#e07a18" /><Anillos t={t} a={27.3} z={29.9} cada={0.3} color="#d89a20" />
   </Lienzo>;
 };
 
@@ -263,7 +304,7 @@ export const ReelCuerdas: React.FC = () => {
   const o1 = useMallas(), o2 = useHuesos(), ok = o1 && o2, f = useCurrentFrame(), {fps} = useVideoConfig(), tv = f / fps, t = aDiseno(tv);
   const vi = <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 56%, rgba(2,0,4,.62) 100%)'}} />, azul = 'radial-gradient(ellipse at 50% 46%, #0f3a5c 0%, #072036 50%, #020812 100%)', carne = '#2a0a0a';
   // capas: [componente, entra a..b, sale z, fondo]
-  const CAP: [React.FC<{t: number}>, number, number, number, string, boolean][] = [[Mundo, -2, -1, 5.3, azul, true], [Arriba, 4.4, 5.2, 19.3, carne, false], [Mundo, 18.5, 19.2, 20.9, azul, true], [Corte, 20.0, 20.8, 23.1, carne, false], [Arriba, 22.3, 23.0, 29.7, carne, false], [Mundo, 28.9, 29.6, 32.8, azul, true], [Arriba, 32.0, 32.7, 40.1, carne, false], [Mundo, 39.3, 40.0, 99, azul, true]];
+  const CAP: [React.FC<{t: number}>, number, number, number, string, boolean][] = [[Mundo, -2, -1, 5.3, azul, true], [Arriba, 4.4, 5.2, 19.3, azul, false], [Mundo, 18.5, 19.2, 20.9, azul, true], [Corte, 20.0, 20.8, 23.1, carne, false], [Arriba, 22.3, 23.0, 29.7, azul, false], [Mundo, 28.9, 29.6, 32.8, azul, true], [Arriba, 32.0, 32.7, 40.1, azul, false], [Mundo, 39.3, 40.0, 99, azul, true]];
   const n = Math.round(100 * paso(t, 6.3, 7.7)), cu = sube(t, 6.45, 6.8, 9.0, 9.4);
   return <AbsoluteFill style={{background: '#02060c'}}>
     {ok && CAP.map(([Q, a, b, z, fo, lona], i) => { const k = paso(t, a, b); return t >= a && t < z && k > 0.002 ? <Abre key={i} k={k}><AbsoluteFill style={{background: fo}} /><AbsoluteFill>{lona ? <Lona><Q t={t} /></Lona> : <Q t={t} />}</AbsoluteFill>{vi}</Abre> : null; })}
