@@ -51,15 +51,15 @@ const cara = (x: number, y: number) => 1.42 + 0.62 * Math.max(0, -x - 3.7) ** 1.
 const frente = (x: number, y: number) => smax(esfera(x * 0.93, y * 0.93, 3.36), cara(x, y), 0.8);
 export const supOjo = (x: number, y: number) => frente(x, y);
 const NS = 74, pasoS = (j: number) => (j < 9 ? -1 + j / 8 : 0.045 * (j - 8) + 0.0031 * (j - 8) ** 2); // <0 = canto húmedo del párpado
-export const margen = (a: number, cierre: number, m: number): THREE.Vector3 => { const [x, y] = borde(a, cierre), n = V(x * 0.62, (y - 0.0) * 1.5, 0).normalize(), X = x + n.x * 0.15 * m, Y = y + n.y * 0.15 * m; return V(X, Y, frente(X, Y) - 0.02 - 0.34 * (1 - m) ** 1.4 * 1); };
+export const margen = (a: number, cierre: number, m: number): THREE.Vector3 => { const [x, y] = borde(a, cierre), n = V(x * 0.62, borde(a, 0)[1] * 1.5, 0).normalize(), X = x + n.x * 0.15 * m, Y = y + n.y * 0.15 * m; return V(X, Y, frente(X, Y) - 0.02 - 0.34 * (1 - m) ** 1.4 * 1); };
 export const lidA = (i: number) => (i / NA) * 2; export const LID = {NA, NS};
 const parpG = () => unaVez('parpG', () => { const g = new THREE.BufferGeometry(), I: number[] = [], C: number[] = []; for (let i = 0; i <= NA; i++) for (let j = 0; j <= NS; j++) { const s = pasoS(j), a = (i / NA) * 2, w = borde(a, 0)[2]; // color por zona: canto rosado, párpado más oscuro, mejilla
     const c = H('#b9805e').lerp(H('#a06a4e'), Math.exp(-(((s - 0.5) / 0.8) ** 2)) * 0.8); if (s < 0.12) c.lerp(H('#c96a60'), clamp((0.12 - s) / 0.2) * 0.9); c.lerp(H('#c0705e'), 0.5 * Math.exp(-((w / 0.12) ** 2)) * Math.exp(-((s / 0.9) ** 2))); C.push(c.r, c.g, c.b);
     if (i < NA && j < NS) { const m = i * (NS + 1) + j; I.push(m, m + NS + 1, m + 1, m + 1, m + NS + 1, m + NS + 2); } }
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((NA + 1) * (NS + 1) * 3), 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); return g; });
-const colocaLid = (g: THREE.BufferGeometry, cierre: number) => { const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i <= NA; i++) { const a = (i / NA) * 2, [x0, y0, w] = borde(a, cierre), sup = a <= 1, n = V(x0 * 0.62, y0 * 1.5, 0).normalize();
+const colocaLid = (g: THREE.BufferGeometry, cierre: number) => { const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i <= NA; i++) { const a = (i / NA) * 2, [x0, y0, w] = borde(a, cierre), ya = borde(a, 0)[1], sup = a <= 1, n = V(x0 * 0.62, ya * 1.5, 0).normalize();
       const an = 1 - Math.exp(-((Math.min(w, 1 - w) / 0.10) ** 2)); for (let j = 0; j <= NS; j++) { const s = pasoS(j); if (s <= 0) { const q = margen(a, cierre, 1 + s); p.setXYZ(i * (NS + 1) + j, q.x, q.y, q.z); continue; }
-        const d = n.clone().lerp(V(x0, y0 * 0.9, 0).normalize(), clamp(s / 3)).normalize(), x = x0 + n.x * 0.15 + d.x * s * 1.25, y = y0 + n.y * 0.15 + d.y * s * 1.25; let z = frente(x, y);
+        const d = n.clone().lerp(V(x0, ya * 0.9, 0).normalize(), clamp(s / 3)).normalize(), x = x0 + n.x * 0.15 + d.x * s * 1.25, y = y0 + n.y * 0.15 + d.y * s * 1.25; let z = frente(x, y);
         z -= 0.02 * Math.exp(-((s / 0.06) ** 2)); if (sup) z -= (0.24 * (1 - 0.6 * cierre)) * an * Math.exp(-(((s - 0.95 - 0.5 * cierre) / 0.10) ** 2)) - 0.10 * an * Math.exp(-(((s - 1.25 - 0.5 * cierre) / 0.22) ** 2)); else z -= 0.07 * an * Math.exp(-(((s - 0.75) / 0.12) ** 2)) + 0.05 * an * Math.exp(-(((s - 1.6) / 0.2) ** 2));
         p.setXYZ(i * (NS + 1) + j, x, y, z); } } p.needsUpdate = true; g.computeVertexNormals(); };
 export const lidP = (i: number, j: number): [number, number, number, number] => { const p = unaVez('lidFijo', () => { const g = parpG().clone(); colocaLid(g, 0); return g; }).attributes.position, m = i * (NS + 1) + j; return [p.getX(m), p.getY(m), p.getZ(m), pasoS(j)]; };
@@ -101,7 +101,7 @@ const Mucosa: React.FC<{color: string}> = ({color}) => { const m = useMemo(() =>
 export const A_HUECO = (sup: boolean) => { const w = 0.112, u = Math.acos(1 - 2 * w) / Math.PI; return sup ? u : 2 - u; };
 export const Hueco: React.FC<{sup: boolean; cierre: number; luz: number}> = ({sup, cierre, luz}) => {
   const p = margen(A_HUECO(sup), cierre, 0.42), n = V(0.12, sup ? -0.45 : 0.45, 0.86).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), n);
-  const g = unaVez('volcan', () => { const P = [[0.0, -0.10], [0.030, -0.09], [0.040, -0.02], [0.046, 0.030], [0.062, 0.046], [0.085, 0.040], [0.115, 0.012], [0.16, -0.03], [0.21, -0.07]].map((k) => new THREE.Vector2(k[0], k[1])); return new THREE.LatheGeometry(new THREE.SplineCurve(P).getPoints(40), 50); });
+  const g = unaVez('volcan', () => { const P = [[0.0, -0.10], [0.030, -0.09], [0.040, -0.02], [0.046, 0.030], [0.062, 0.046], [0.085, 0.040], [0.112, 0.008], [0.145, -0.05], [0.17, -0.14]].map((k) => new THREE.Vector2(k[0], k[1])); return new THREE.LatheGeometry(new THREE.SplineCurve(P).getPoints(40), 50); });
   return <group position={p} quaternion={q}><mesh geometry={g}><meshPhysicalMaterial color="#d87468" roughness={0.35} clearcoat={1} clearcoatRoughness={0.15} side={THREE.DoubleSide} /></mesh><mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, 0]}><circleGeometry args={[0.042, 30]} /><meshBasicMaterial color="#120203" /></mesh>
     {luz > 0.01 && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]} renderOrder={20}><ringGeometry args={[0.165, 0.182, 80]} /><meshBasicMaterial color="#ffc93a" transparent opacity={luz} {...SUMA} depthWrite={false} depthTest={false} toneMapped={false} /></mesh>}</group>;
 };
