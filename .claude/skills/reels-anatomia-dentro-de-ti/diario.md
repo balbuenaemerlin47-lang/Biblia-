@@ -19,4 +19,4 @@ Cubre: escoger tema, generar la voz, hacer el video y programarlo en la página 
 | Fecha | Tema | Publicación | Enlace |
 |---|---|---|---|
 | 2026-12-29 | Conducto lagrimal | a4b38918-de60-45d9-9bef-8184b7dbe0b3 | https://www.facebook.com/reel/1179782854454901 |
-| 2026-12-30 | Discos de la columna (más alto por la mañana, hernia) | 4a9b052f-e2ba-4ca8-a615-9a145036b52a | programado 7 p. m. |
+| 2026-12-30 | Discos de la columna (más alto por la mañana, hernia) | 4a9b052f-e2ba-4ca8-a615-9a145036b52a | https://www.facebook.com/reel/1835600964160342 |
