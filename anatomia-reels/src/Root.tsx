@@ -24,6 +24,7 @@ import {FIN_OIDO, ReelOido} from './organos/ReelOido';
 import {FIN_OJO, ReelOjo} from './organos/ReelOjo';
 import {FIN_ESTOMAGO, ReelEstomago} from './organos/ReelEstomago';
 import {FIN_CUERDAS, ReelCuerdas} from './organos/ReelCuerdas';
+import {FIN_DISCOS, ReelDiscos} from './organos/ReelDiscos';
 import {FIN_LAGRIMAL, ReelLagrimal} from './organos/ReelLagrimal';
 import {MuestraXenobot} from './MuestraXenobot';
 import {Corazon} from './Corazon';
@@ -208,6 +209,7 @@ export const Root: React.FC = () => (
   <Composition id="MuestraGrasa" component={MuestraGrasa} width={1080} height={1920} fps={30} durationInFrames={300} />
   <Composition id="ReelEstomago" component={ReelEstomago} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIN_ESTOMAGO * 30)} />
   <Composition id="ReelCuerdas" component={ReelCuerdas} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIN_CUERDAS * 30)} />
+  <Composition id="ReelDiscos" component={ReelDiscos} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIN_DISCOS * 30)} />
   <Composition id="ReelLagrimal" component={ReelLagrimal} width={1080} height={1920} fps={30} durationInFrames={Math.round(FIN_LAGRIMAL * 30)} />
   <Composition id="ReelOjo" component={ReelOjo} width={1080} height={1920} fps={30} durationInFrames={FIN_OJO * 30} />
   <Composition id="ReelOido" component={ReelOido} width={1080} height={1920} fps={30} durationInFrames={FIN_OIDO * 30} />
