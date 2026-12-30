@@ -12,6 +12,7 @@ Todo en español neutro, claro y cercano, hablándole al espectador de tú.
 - **Qué es un dato curioso para Emerlin (corrección, 29 dic 2026):** una PARTE real del cuerpo, qué trabajo hace y qué pasa cuando falla. Modelos: la epiglotis (se abre al respirar y se cierra al tragar) y la vesícula (guarda la bilis para la grasa). NO son datos curiosos los trucos o rarezas ("puedes tragar de cabeza"): ese tema fue rechazado. Prueba rápida: si el gancho no nombra o señala una parte y su función, no sirve.
 - Antes de gastar créditos de voz, dile el tema y el gancho en una línea y espera su visto bueno.
 - "Hazlo con esa voz" significa un tema NUEVO, nunca rehacer uno ya subido.
+- **Tarea diaria automática (permiso del 30 dic 2026):** ver `diario.md` en esta carpeta. Dentro de esa tarea no se pide permiso para el tema, la voz ni la publicación.
 - **Voz confirmada:** El Faraón 4 (ElevenLabs `8mBRP99B2Ng2QwsJMFQl`), modelo `eleven_multilingual_v2`, speed 1.2 (el máximo), stability 0.4, similarity 0.85, style 0.35, speaker boost. Sin etiquetas entre corchetes. Dos tomas de unas 110 palabras gastan unos 600 créditos y duran unos 35 s.
 - Siempre centrado en el órgano y su salud: qué es, dónde está, qué hace y qué pasa cuando falla. NO usar temas de síntoma o situación ("¿por qué te duele el pie?", "¿por qué te mareas?", "¿por qué se te tapan los oídos?"): esos no retienen.
 - Desde dic 2026 ya no hacemos temas de extirpación de órganos: solo enseñanza y curiosidades.
