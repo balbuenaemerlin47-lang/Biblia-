@@ -54,8 +54,8 @@ const CM2: K[] = [[10.6, [0.8, 1.6, 15], [0, 1.0, Z0], 30], [12.1, [-0.6, 1.8, 1
 const CM3: K[] = [[13.5, [10, 20, 30], [0, 3.0, 0], 30], [15.2, [2, 18, 23], [-0.4, 4.2, 0.4], 30]];
 const CM4: K[] = [[16.4, [-1.6, 8.0, 14.5], [-1.0, 4.2, Z0], 30], [18.4, [-1.0, 5.6, 13], [-1.1, 3.9, Z0], 30], [20.3, [1.2, 4.2, 30], [-0.2, 1.4, Z0], 30], [21.8, [0.4, 3.8, 22], [-0.7, 2.4, Z0], 30], [23.2, [-1.6, 3.6, 11.5], [-1.5, 3.0, Z0], 30], [24.9, [-1.9, 2.6, 13], [-1.6, 2.0, Z0], 30]];
 const CM5: K[] = [[25.6, [-5, 34, 24], [-0.6, 3.4, 0.6], 30], [27.2, [-2.5, 29, 15], [-0.9, 4.0, 0.8], 30], [29.2, [2, 31, 19], [-0.5, 3.6, 0.5], 30]];
-const Muela: React.FC<{t: number}> = ({t}) => {
-  const e = t < 10 ? 0 : t < 13.45 ? 1 : t < 16 ? 2 : t < 25.3 ? 3 : 4;
+const Muela: React.FC<{t: number; fase?: number}> = ({t, fase}) => {
+  const e = fase ?? (t < 10 ? 0 : t < 13.45 ? 1 : t < 16 ? 2 : t < 25.3 ? 3 : 4);
   const d: EM = {t, corte: e === 0 ? tr(t, [[6.0, 8.2], [7.4, Z0]]) : e === 1 || e === 3 ? Z0 : 99, hueco: e === 3 ? tr(t, [[16.8, 0], [18.5, 0.42], [20, 0.42], [22.2, 0.55], [22.6, 0.56], [24.0, 1]]) : e === 4 ? 1 : 0, ancho: e === 4 ? 1 : 0, rojo: e === 3 ? paso(t, 23.8, 24.4) : 0, jarabe: e === 2 ? tr(t, [[13.7, 8.5], [15.0, 1.6]]) : 99, tubos: e === 0 ? paso(t, 8.0, 8.7) : 0, esm: e === 0 ? sube(t, 3.7, 4.2, 5.8, 6.4) * 0.6 : 0};
   return <><Camara c={[CM1, CM2, CM3, CM4, CM5][e]} t={t} bra={0.05} sube={0.05} near={0.5} far={160} />
     <hemisphereLight intensity={0.42} color="#e6f2ff" groundColor="#3a1a18" /><directionalLight position={[14, 26, 22]} intensity={2.1} color="#fff2e2" /><directionalLight position={[-18, 8, -14]} intensity={1.3} color="#5ab4ff" /><directionalLight position={[-14, 10, 20]} intensity={0.5} color="#ffd0b0" />
@@ -72,7 +72,7 @@ export const ReelMuela: React.FC = () => {
   useFuente();
   const o1 = useMallas(), o2 = useCraneo(), o3 = useMuela(), ok = o1 && o2 && o3, f = useCurrentFrame(), {fps} = useVideoConfig(), tv = f / fps, t = aDiseno(tv);
   const vi = <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(0,2,6,.6) 100%)'}} />, azul = 'radial-gradient(ellipse at 50% 46%, #0f3a5c 0%, #072036 50%, #020812 100%)', verde = 'radial-gradient(ellipse at 50% 46%, #0d3b46 0%, #06202b 55%, #020a10 100%)';
-  const CAP: [React.FC<{t: number}>, number, number, number, string, boolean][] = [[Cabeza, -2, -1, 3.45, azul, true], [Muela, 2.65, 3.4, 9.75, verde, false], [Micro, 9.0, 9.7, 11.45, verde, false], [Muela, 10.75, 11.4, 14.2, verde, false], [Dulce, 13.5, 14.15, 15.55, verde, false], [Bacterias, 14.85, 15.5, 17.3, verde, false], [Hueco, 16.6, 17.25, 24.95, verde, false], [Cabeza, 24.25, 24.9, 26.55, azul, true], [Fin, 25.85, 26.5, 29.25, verde, false], [Cabeza, 28.5, 29.2, 99, azul, true]];
+  const CAP: [React.FC<{t: number}>, number, number, number, string, boolean][] = [[Cabeza, -2, -1, 3.45, azul, true], [Muela, 2.65, 3.4, 9.75, verde, false], [Micro, 9.0, 9.7, 11.45, verde, false], [Pulpa, 10.75, 11.4, 14.2, verde, false], [Dulce, 13.5, 14.15, 15.55, verde, false], [Bacterias, 14.85, 15.5, 17.3, verde, false], [Hueco, 16.6, 17.25, 24.95, verde, false], [Cabeza, 24.25, 24.9, 26.55, azul, true], [Fin, 25.85, 26.5, 29.25, verde, false], [Cabeza, 28.5, 29.2, 99, azul, true]];
   return <AbsoluteFill style={{background: '#02060c'}}>
     {ok && CAP.map(([Q, a, b, z, fo, lona], i) => { const k = paso(t, a, b); return t >= a && t < z && k > 0.002 ? <Abre key={i} k={k}><AbsoluteFill style={{background: fo}} /><AbsoluteFill>{lona ? <Lona><Q t={t} /></Lona> : <Lienzo amb={0.42}><Q t={t} /></Lienzo>}</AbsoluteFill>{vi}</Abre> : null; })}
     <AbsoluteFill style={{background: 'linear-gradient(transparent 62%, rgba(0,4,10,.5) 74%, rgba(0,4,10,.35) 100%)'}} />
@@ -82,3 +82,4 @@ export const ReelMuela: React.FC = () => {
 const Dulce: React.FC<{t: number}> = ({t}) => <Muela t={Math.max(13.5, t)} />;
 const Hueco: React.FC<{t: number}> = ({t}) => <Muela t={Math.max(16.05, t)} />;
 const Fin: React.FC<{t: number}> = ({t}) => <Muela t={Math.max(25.35, t)} />;
+const Pulpa: React.FC<{t: number}> = ({t}) => <Muela t={t} fase={1} />;
