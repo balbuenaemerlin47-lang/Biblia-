@@ -6,3 +6,4 @@ public/sfx/
 public/*/escena*.mp4
 public/organos/*.bin
 __pycache__/
+public/muela/*.bin
