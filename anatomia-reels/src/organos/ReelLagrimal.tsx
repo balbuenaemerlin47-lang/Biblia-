@@ -157,3 +157,12 @@ export const ReelLagrimal: React.FC = () => {
     {TXT.map(([s, x, y], i) => (tv >= x && tv < y ? <Texto key={s} s={s} t={tv - x} dur={y - x} px={i ? 50 : 60} ya={!i} /> : null))}
   </AbsoluteFill>;
 };
+// rostro completo y sano, sin ventana, para otros reels: se le da la cámara
+export const usePiezasRostro = usePiezas;
+export const Rostro: React.FC<{t: number; c: K[]; mira?: [number, number]}> = ({t, c, mira = [0, 0]}) => { useUnDibujo();
+  return <><Cam C={c} t={t} bra={0.004} near={0.05} /><Ambiente i={0.5} />
+    <ambientLight intensity={0.3} color="#cfe0ff" /><directionalLight position={[3, 19, 8]} intensity={2.3} color="#fff0de" /><directionalLight position={[-6, 16, 1]} intensity={1.6} color="#4fb0ff" /><pointLight position={[0.3, 15.8, 1.1]} intensity={0.12} color="#ffd9a0" distance={2} />
+    {[[EX, 1], [-0.311, -1]].map(([x, s]) => <group key={s} position={[x, EY, EZ]} scale={EE}><Globo mira={mira} rojo={0.05} /><group scale={[s, 1, 1]}><Rincon /></group></group>)}
+    {[true, false].map((z) => <React.Fragment key={String(z)}><Piel ven={0} parche={z ? 'i' : 'd'} /><Instancias geo={PES()} n={810} f={(i) => pelos(z)[i]}><meshStandardMaterial color="#150c08" roughness={0.5} /></Instancias></React.Fragment>)}
+    <Piel ven={0} /><Cristal g={G.piel2} f={0.5} cerca={[0.6, 1.6]} orden={2} />
+  </>; };
